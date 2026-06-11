@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trilha 1 — Padrões de System Prompts</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'dark-900': '#111827',
+            'dark-800': '#1f2937',
+            'dark-700': '#374151',
+            'dark-600': '#4b5563',
+            'dark-500': '#6b7280',
+            'primary': '#FACC15',
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .dark body { background-color: #111827; }
+    .topic-explanation { display: none; }
+    .topic-explanation.active { display: block; }
+
+    /* Dark mode - bordas suavizadas (OBRIGATORIO) */
+    .dark .border-dark-600 { border-color: #374151; }
+    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
+
+    /* SVG pulse animation */
+    @keyframes sp-pulse { 0%,100% { opacity:.55 } 50% { opacity:1 } }
+    @media (prefers-reduced-motion: no-preference) {
+      .sp-a { animation: sp-pulse 2.6s ease-in-out infinite; }
+      .sp-a:nth-child(2){animation-delay:.3s} .sp-a:nth-child(3){animation-delay:.6s}
+      .sp-a:nth-child(4){animation-delay:.9s} .sp-a:nth-child(5){animation-delay:1.2s}
+      .sp-a:nth-child(6){animation-delay:1.5s}
+    }
+
+    /* Light mode - Parte 1: Base */
+    html:not(.dark) body { background-color: #f8fafc; }
+    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
+    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
+    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
+    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
+    html:not(.dark) .text-neutral-100 { color: #111827; }
+    html:not(.dark) .text-neutral-300 { color: #4b5563; }
+    html:not(.dark) .text-neutral-400 { color: #6b7280; }
+    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
+    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
+    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
+
+    /* Light mode - Parte 2: Cores de acento emerald (T1) */
+    html:not(.dark) .text-emerald-400 { color: #059669; }
+    html:not(.dark) .bg-emerald-500\/20 { background-color: rgba(5, 150, 105, 0.12); }
+    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(5, 150, 105, 0.08); }
+    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5, 150, 105, 0.25); }
+    html:not(.dark) .hover\:bg-emerald-500\/30:hover { background-color: rgba(5, 150, 105, 0.18); }
+    html:not(.dark) .hover\:border-emerald-500\/30:hover { border-color: rgba(5, 150, 105, 0.25); }
+    html:not(.dark) .group:hover .group-hover\:text-emerald-400 { color: #059669; }
+
+    /* Light mode - Parte 3: Remove gradientes e cores especiais */
+    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
+    html:not(.dark) .text-primary { color: #a16207; }
+    html:not(.dark) .bg-primary\/10 { background-color: rgba(161, 98, 7, 0.08); }
+    html:not(.dark) .border-primary\/40 { border-color: rgba(161, 98, 7, 0.25); }
+    html:not(.dark) .text-sky-400 { color: #0369a1; }
+    html:not(.dark) .text-yellow-400 { color: #a16207; }
+    html:not(.dark) .hover\:text-sky-300:hover { color: #0284c7; }
+    html:not(.dark) .hover\:text-yellow-300:hover { color: #854d0e; }
+
+    /* Light mode - Parte 4: Navbar */
+    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
+
+    /* Light mode - SVG adapt */
+    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
+  </style>
+</head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen">
+
+  <!-- NAVIGATION -->
+  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-14">
+        <!-- Logo + INEMA.CLUB -->
+        <div class="flex items-center space-x-4">
+          <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300 transition-colors">
+            <span class="text-2xl">📜</span>
+            <span class="font-bold text-lg hidden sm:inline">System Prompts</span>
+          </a>
+          <span class="text-neutral-600">|</span>
+          <a href="https://inema.club" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium transition-colors">INEMA.CLUB</a>
+        </div>
+
+        <!-- Botoes de trilha/modulos + Theme Toggle -->
+        <div class="flex items-center space-x-1 sm:space-x-2">
+          <!-- Trilha (ATIVO) -->
+          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30">
+            <span class="sm:hidden">T1</span>
+            <span class="hidden sm:inline">Trilha</span>
+          </a>
+          <!-- Modulo 1.1 -->
+          <a href="modulo-1-1.html" class="px-3 py-1.5 rounded-lg text-sm font-medium text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors">
+            <span class="sm:hidden">1.1</span>
+            <span class="hidden sm:inline">1.1 Anatomia</span>
+          </a>
+          <!-- Modulo 1.2 -->
+          <a href="modulo-1-2.html" class="px-3 py-1.5 rounded-lg text-sm font-medium text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors">
+            <span class="sm:hidden">1.2</span>
+            <span class="hidden sm:inline">1.2 Catálogo</span>
+          </a>
+          <!-- Modulo 1.3 -->
+          <a href="modulo-1-3.html" class="px-3 py-1.5 rounded-lg text-sm font-medium text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors">
+            <span class="sm:hidden">1.3</span>
+            <span class="hidden sm:inline">1.3 Diffs</span>
+          </a>
+
+          <!-- Theme Toggle -->
+          <button id="theme-toggle" class="ml-2 p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors">
+            <svg id="theme-toggle-dark-icon" class="hidden w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+            </svg>
+            <svg id="theme-toggle-light-icon" class="hidden w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HEADER DA TRILHA -->
+  <header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4 border border-emerald-500/30">
+        TRILHA 1
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-bold mb-4">🧬 Padrões de System Prompts</h1>
+      <p class="text-lg text-neutral-400 max-w-3xl">
+        Anatomia, catálogo e evolução real de system prompts — aprenda a ler, classificar e construir prompts robustos a partir do maior acervo público de prompts de produção.
+      </p>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
+        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
+          <div class="text-xl font-bold text-emerald-400">5</div>
+          <div class="text-xs text-neutral-400">Módulos</div>
+        </div>
+        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
+          <div class="text-xl font-bold text-emerald-400">32</div>
+          <div class="text-xs text-neutral-400">Tópicos</div>
+        </div>
+        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
+          <div class="text-xl font-bold text-emerald-400">~3h</div>
+          <div class="text-xs text-neutral-400">Duração</div>
+        </div>
+        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
+          <div class="text-xl font-bold text-emerald-400">Iniciante</div>
+          <div class="text-xs text-neutral-400">Nível</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SVG -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+    <div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 overflow-hidden p-2">
+      <!-- Hero SVG: camadas de um system prompt (blocos empilhados) -->
+      <svg viewBox="0 0 1000 320" class="w-full h-auto" role="img" aria-label="Diagrama das 6 camadas de um system prompt: identidade, capacidades, segurança, formato, ferramentas e contexto dinâmico, conectadas por fluxo de cima para baixo com glow emerald e ciano">
+        <defs>
+          <!-- Gradiente emerald para blocos principais -->
+          <linearGradient id="sp-grad-em" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/>
+          </linearGradient>
+          <!-- Gradiente ciano para destaque -->
+          <linearGradient id="sp-grad-cy" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0284c7"/>
+          </linearGradient>
+          <!-- Glow filter emerald -->
+          <filter id="sp-glow-em" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="1.8" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <!-- Glow filter ciano -->
+          <filter id="sp-glow-cy" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="2.2" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <!-- Grid de pontos de fundo -->
+          <pattern id="sp-grid" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="1" fill="#10b981" opacity="0.12"/>
+          </pattern>
+          <!-- Seta emerald -->
+          <marker id="sp-ah" markerWidth="9" markerHeight="9" refX="6.5" refY="4.5" orient="auto">
+            <path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#10b981"/>
+          </marker>
+          <!-- Seta ciano -->
+          <marker id="sp-ahc" markerWidth="9" markerHeight="9" refX="6.5" refY="4.5" orient="auto">
+            <path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#38bdf8"/>
+          </marker>
+        </defs>
+
+        <!-- Fundo com grid -->
+        <rect x="0" y="0" width="1000" height="320" fill="url(#sp-grid)"/>
+        <rect x="0" y="0" width="1000" height="320" fill="#111827" opacity="0.6"/>
+
+        <!-- Título "System Prompt" no topo -->
+        <text x="500" y="28" text-anchor="middle" fill="#d1d5db" font-family="Inter,sans-serif" font-weight="600" font-size="13" opacity="0.7">SYSTEM PROMPT — 6 CAMADAS UNIVERSAIS</text>
+
+        <!-- CAMADA 1 - Identidade (emerald, central) -->
+        <g filter="url(#sp-glow-em)">
+          <rect x="80" y="45" width="840" height="42" rx="8" fill="#0a1a12" stroke="#10b981" stroke-width="2"/>
+        </g>
+        <text x="500" y="72" text-anchor="middle" fill="#10b981" font-family="Inter,sans-serif" font-weight="600" font-size="14">🧬  IDENTIDADE — Persona, modelo, data de corte, tom</text>
+
+        <!-- Seta de ligacao 1→2 -->
+        <line x1="500" y1="87" x2="500" y2="97" stroke="#10b981" stroke-width="1.5" marker-end="url(#sp-ah)" opacity="0.6"/>
+
+        <!-- CAMADA 2 - Capacidades -->
+        <g filter="url(#sp-glow-em)">
+          <rect x="120" y="98" width="760" height="40" rx="8" fill="#0a1812" stroke="#10b981" stroke-width="1.8" opacity="0.9"/>
+        </g>
+        <text x="500" y="123" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-weight="600" font-size="13">🛠  CAPACIDADES — Ferramentas permitidas, escopo e limites</text>
+
+        <!-- Seta de ligacao 2→3 -->
+        <line x1="500" y1="138" x2="500" y2="148" stroke="#10b981" stroke-width="1.5" marker-end="url(#sp-ah)" opacity="0.6"/>
+
+        <!-- CAMADA 3 - Seguranca (destaque ciano) -->
+        <g filter="url(#sp-glow-cy)">
+          <rect x="160" y="149" width="680" height="40" rx="8" fill="#061420" stroke="#38bdf8" stroke-width="2" class="sp-a"/>
+        </g>
+        <text x="500" y="174" text-anchor="middle" fill="#38bdf8" font-family="Inter,sans-serif" font-weight="600" font-size="13">🔒  SEGURANÇA — Contratos ALWAYS/NEVER, regras com porquê</text>
+
+        <!-- Seta de ligacao 3→4 -->
+        <line x1="500" y1="189" x2="500" y2="199" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#sp-ahc)" opacity="0.6"/>
+
+        <!-- CAMADA 4 - Formato -->
+        <g filter="url(#sp-glow-em)">
+          <rect x="200" y="200" width="600" height="40" rx="8" fill="#0a1812" stroke="#10b981" stroke-width="1.8" opacity="0.85"/>
+        </g>
+        <text x="500" y="225" text-anchor="middle" fill="#6ee7b7" font-family="Inter,sans-serif" font-weight="600" font-size="13">📐  FORMATO — Orçamento de concisão, estrutura de saída</text>
+
+        <!-- Seta de ligacao 4→5 -->
+        <line x1="500" y1="240" x2="500" y2="250" stroke="#10b981" stroke-width="1.5" marker-end="url(#sp-ah)" opacity="0.6"/>
+
+        <!-- CAMADA 5 - Ferramentas -->
+        <g filter="url(#sp-glow-cy)">
+          <rect x="240" y="251" width="520" height="38" rx="8" fill="#061420" stroke="#38bdf8" stroke-width="1.6" class="sp-a"/>
+        </g>
+        <text x="500" y="275" text-anchor="middle" fill="#7dd3fc" font-family="Inter,sans-serif" font-weight="600" font-size="13">⚙️  FERRAMENTAS — Contratos de chamada, ordem, agrupamento</text>
+
+        <!-- Seta de ligacao 5→6 -->
+        <line x1="500" y1="289" x2="500" y2="298" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#sp-ahc)" opacity="0.6"/>
+
+        <!-- CAMADA 6 - Contexto Dinamico (menor, pontilhada) -->
+        <rect x="280" y="299" width="440" height="12" rx="4" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="5,4" opacity="0.6"/>
+        <text x="500" y="310" text-anchor="middle" fill="#38bdf8" font-family="Inter,sans-serif" font-weight="500" font-size="10" opacity="0.7">💡  CONTEXTO DINÂMICO — injetado pelo harness em runtime</text>
+      </svg>
+    </div>
+    <p class="text-xs text-neutral-500 text-center mt-2">Diagrama ilustrativo — as 6 seções que todo system prompt de produção contém</p>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <!-- MAPA DA TRILHA (OBRIGATORIO) -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-6">Mapa da trilha</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+        <!-- Card 1.1 -->
+        <a href="#modulo-1-1" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-emerald-500/30 p-5 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-emerald-400 font-bold text-sm">1.1</span>
+            <span class="text-xs text-neutral-500">~40 min</span>
+          </div>
+          <h3 class="font-semibold mb-1 group-hover:text-emerald-400 transition-colors">🧬 Anatomia de um System Prompt</h3>
+          <p class="text-xs text-neutral-400">Seis seções, um prompt.</p>
+        </a>
+
+        <!-- Card 1.2 -->
+        <a href="#modulo-1-2" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-emerald-500/30 p-5 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-emerald-400 font-bold text-sm">1.2</span>
+            <span class="text-xs text-neutral-500">~50 min</span>
+          </div>
+          <h3 class="font-semibold mb-1 group-hover:text-emerald-400 transition-colors">🃏 O Catálogo de Padrões</h3>
+          <p class="text-xs text-neutral-400">12 padrões, 5 armadilhas.</p>
+        </a>
+
+        <!-- Card 1.3 -->
+        <a href="#modulo-1-3" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-emerald-500/30 p-5 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-emerald-400 font-bold text-sm">1.3</span>
+            <span class="text-xs text-neutral-500">~45 min</span>
+          </div>
+          <h3 class="font-semibold mb-1 group-hover:text-emerald-400 transition-colors">🔬 Aprendendo com Diffs</h3>
+          <p class="text-xs text-neutral-400">Cada mudança conta uma história.</p>
+        </a>
+
+        <!-- Card 1.4 -->
+        <a href="#modulo-1-4" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-dark-600 p-5 transition-all opacity-70 cursor-default">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-emerald-400 font-bold text-sm">1.4</span>
+            <span class="text-xs text-neutral-500">~40 min</span>
+          </div>
+          <h3 class="font-semibold mb-1">🧭 Filosofias e Especialização</h3>
+          <p class="text-xs text-neutral-400">Anthropic, OpenAI, Google, xAI.</p>
+        </a>
+
+        <!-- Card 1.5 -->
+        <a href="#modulo-1-5" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-dark-600 p-5 transition-all opacity-70 cursor-default">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-emerald-400 font-bold text-sm">1.5</span>
+            <span class="text-xs text-neutral-500">~45 min</span>
+          </div>
+          <h3 class="font-semibold mb-1">🛠️ Construindo o Seu</h3>
+          <p class="text-xs text-neutral-400">Mínimo viável → robusto por diff.</p>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- DIVISOR -->
+    <h2 class="text-2xl font-bold mb-6">Conteúdo detalhado</h2>
+
+    <!-- ===================== MODULO 1.1 ===================== -->
+    <div id="modulo-1-1" class="bg-dark-800 rounded-xl border border-dark-600 mb-6">
+      <!-- Header -->
+      <div class="p-6 border-b border-dark-600">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-emerald-400 font-bold">1.1</span>
+          <span class="text-xs text-neutral-500">~40 min</span>
+        </div>
+        <h3 class="text-2xl font-bold mb-2">🧬 Anatomia de um System Prompt</h3>
+        <p class="text-neutral-400 text-sm">Disseque qualquer prompt em 6 seções funcionais. Com esse mapa você vai de leitor confuso a analista confiante — em um módulo.</p>
+      </div>
+
+      <!-- Topicos -->
+      <div class="divide-y divide-dark-600">
+
+        <!-- Topico 1 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
+            <span class="text-lg">🧬</span>
+            <div>
+              <span class="font-medium">Bloco de Identidade</span>
+              <span class="text-neutral-500 text-sm ml-2">— Quem é o modelo</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">A seção de abertura que ancora persona, modelo, versão e data de corte. Tipicamente "You are X, an AI assistant…" seguido de qualificadores.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">Sem identidade clara, o modelo oscila de persona entre turnos. Identificar esse bloco revela imediatamente para quem o prompt foi escrito e qual o grau de especialização.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Persona explícita vs. implícita; data de corte; modelo-alvo; âncora de comportamento padrão.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 2 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
+            <span class="text-lg">🛠</span>
+            <div>
+              <span class="font-medium">Declaração de Capacidades</span>
+              <span class="text-neutral-500 text-sm ml-2">— O que pode (e o que não pode)</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">Lista estruturada de ferramentas, plugins ou habilidades disponíveis — geralmente com escopo (quando usar) e limites (quando não usar).</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">Essa seção diz ao modelo o que está no cardápio. Prompts sem ela sofrem de alucinação de capacidade — o modelo inventa ferramentas que não existem.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Escopo positivo ("pode fazer X") vs. negativo ("não pode fazer Y"); lista estruturada vs. prosa; exemplo em Microsoft Copilot e Cursor.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 3 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
+            <span class="text-lg">🔒</span>
+            <div>
+              <span class="font-medium">Contratos de Segurança</span>
+              <span class="text-neutral-500 text-sm ml-2">— Regras invioláveis</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">Blocos de restrições críticas — ALWAYS/NEVER em caps, regras com justificativa, proteções de conteúdo sensível. Geralmente posicionados no início ou no final do prompt.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">Saber localizar essa seção explica por que um modelo recusa determinados pedidos. Diferencia restrição técnica de limitação de treinamento.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Padrão ALWAYS/NEVER; regra com porquê vs. proibição seca; proteções de child safety; diferença entre regra-mecânica e princípio.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 4 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
+            <span class="text-lg">📐</span>
+            <div>
+              <span class="font-medium">Regras de Formato</span>
+              <span class="text-neutral-500 text-sm ml-2">— Como responder</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">Instruções de estrutura de saída: comprimento, tom, uso de markdown, headers, listas, código. Inclui o "orçamento de concisão" — quando ser breve vs. detalhado.</p></div>
+              <div><span class="text-emerald-400 font-semibond">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">Essa seção separa modelos que "vomitam markdown" dos que calibram o formato ao contexto. Prompts bem formatados produzem respostas mais utilizáveis.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Orçamento de concisão; prosa-primeiro vs. lista-primeiro; calibração por canal (chat vs. API vs. voz).</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 5 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
+            <span class="text-lg">⚙️</span>
+            <div>
+              <span class="font-medium">Contratos de Ferramentas</span>
+              <span class="text-neutral-500 text-sm ml-2">— Quando e como chamar</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">Instruções sobre quando acionar ferramentas (busca, código, APIs), em que ordem, como agrupar chamadas paralelas e o que fazer com resultados.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">Prompts de agentes modernos são controlados por essa seção. Sem ela, o modelo faz chamadas redundantes ou esquece de usar ferramentas disponíveis.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Contrato de ferramenta; chamadas paralelas; pré-confirmação; ordenação; exemplos em Notion AI e Claude Code.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 6 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
+            <span class="text-lg">💡</span>
+            <div>
+              <span class="font-medium">Contexto Dinâmico</span>
+              <span class="text-neutral-500 text-sm ml-2">— Injetado em runtime</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">Seção reservada para dados que mudam por sessão: data atual, nome do usuário, assinatura, preferências, avisos legais. Injetada pelo harness, não escrita no prompt base.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">Misturar contexto dinâmico com comportamento estável é o antipadrão "tudo-no-prompt". Identificar essa separação revela a maturidade arquitetural do sistema.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Padrão Lembrete de Sistema; harness de injeção; camada estável vs. dinâmica; exemplo Anthropic Claude.</p></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Botoes ESQUERDA -->
+      <div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
+        <button onclick="openModal('modal-1-1')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">
+          Ver em Modal
+        </button>
+        <a href="modulo-1-1.html" class="px-4 py-2 text-sm bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition-colors">
+          Ver Completo
+        </a>
+      </div>
+    </div>
+
+    <!-- ===================== MODULO 1.2 ===================== -->
+    <div id="modulo-1-2" class="bg-dark-800 rounded-xl border border-dark-600 mb-6">
+      <!-- Header -->
+      <div class="p-6 border-b border-dark-600">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-emerald-400 font-bold">1.2</span>
+          <span class="text-xs text-neutral-500">~50 min</span>
+        </div>
+        <h3 class="text-2xl font-bold mb-2">🃏 O Catálogo de Padrões</h3>
+        <p class="text-neutral-400 text-sm">12 padrões nomeados extraídos dos maiores prompts de produção públicos — agrupados em 6 famílias. Mais 5 antipadrões para saber o que nunca fazer.</p>
+      </div>
+
+      <!-- Topicos -->
+      <div class="divide-y divide-dark-600">
+
+        <!-- Topico 1 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
+            <span class="text-lg">👤</span>
+            <div>
+              <span class="font-medium">Família Identidade</span>
+              <span class="text-neutral-500 text-sm ml-2">— Padrões 1 e 2</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm"><strong>P1 Bloco de Identidade</strong> — "You are X" que ancora persona e modelo. <strong>P2 Declaração de Capacidades</strong> — lista estruturada de ferramentas com escopo e limites.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">São os alicerces. Qualquer prompt sem eles oscila de comportamento. Presentes em 100% dos prompts do acervo.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Âncora de persona; escopo positivo/negativo; exemplos em Claude, Cursor, Notion, Microsoft.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 2 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
+            <span class="text-lg">📋</span>
+            <div>
+              <span class="font-medium">Família Regras</span>
+              <span class="text-neutral-500 text-sm ml-2">— Padrões 3 e 4</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm"><strong>P3 Regra com Porquê</strong> — instrução + justificativa que generaliza melhor. <strong>P4 Contraste ALWAYS/NEVER</strong> — caps para comportamentos críticos e invioláveis.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">Regras sem porquê são contornadas. ALWAYS/NEVER em caps sinaliza ao modelo o nível de rigidez esperado — importante para fine-tuning e RLHF.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Generalização por princípio vs. proibição mecânica; semântica de caps; exemplos Fable 5 e Cursor.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 3 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
+            <span class="text-lg">🏗</span>
+            <div>
+              <span class="font-medium">Família Estrutura</span>
+              <span class="text-neutral-500 text-sm ml-2">— Padrões 5 e 6</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm"><strong>P5 Compartimento XML</strong> — tags &lt;bloco&gt; flat para modularidade lógica. <strong>P6 Regra por Exemplo</strong> — schema/exemplo inline que elimina ambiguidade.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">XML organiza prompts longos sem perda de contexto. Exemplos inline são mais eficazes que descrições abstratas — o modelo aprende por demonstração.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Compartimentalização flat vs. aninhada; schema JSON inline; exemplos em Anthropic, Google, Microsoft.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 4 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
+            <span class="text-lg">✂️</span>
+            <div>
+              <span class="font-medium">Família Saída</span>
+              <span class="text-neutral-500 text-sm ml-2">— Padrões 7 e 9</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm"><strong>P7 Orçamento de Concisão</strong> — instrução explícita de brevidade e formato. <strong>P9 Preservação de Fonte</strong> — citações e textos externos intocados.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">Sem orçamento, o modelo padrão vira markdown verboso. Sem preservação de fonte, respostas de RAG introduzem paráfrases que alteram o sentido original.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Verbosidade calibrada; prosa vs. lista; fidelidade de citação; xAI Grok e Perplexity como casos de estudo.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 5 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
+            <span class="text-lg">⚙️</span>
+            <div>
+              <span class="font-medium">Família Agência</span>
+              <span class="text-neutral-500 text-sm ml-2">— Padrões 8, 10 e 11</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm"><strong>P8 Contrato de Ferramenta</strong> — quando e como chamar. <strong>P10 Lembrete de Sistema</strong> — camada dinâmica separada. <strong>P11 Hierarquia de Prioridade</strong> — quem manda em conflito.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">São os padrões que separam prompts de chat de prompts de agente. Fundamentais para sistemas com múltiplas ferramentas, plugins e contextos dinâmicos.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Orquestração de ferramentas; injeção por harness; usuário &gt; skill &gt; default; Claude Code como exemplo canônico.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 6 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
+            <span class="text-lg">🚫</span>
+            <div>
+              <span class="font-medium">5 Antipadrões</span>
+              <span class="text-neutral-500 text-sm ml-2">— O que nunca fazer</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">Prompt-cebola (só cresce), Proibição sem porquê (contornada), Regra-mecânica de segurança (ensina a burlar), Formatação como muleta (esqueleto sem prosa), Tudo-no-prompt (mistura dinâmico com estável).</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">Todo prompt legado comete ao menos 2 antipadrões. Reconhecê-los é o primeiro passo para uma rodada de consolidação (P12) que reduz o prompt sem perder funcionalidade.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Padrão 12 (Princípio Consolidado) como antídoto ao Prompt-cebola; diff 4.8→Fable 5 como caso real de desinflação.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 7 (bonus: P12 Principio Consolidado) -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">7</span>
+            <span class="text-lg">🔄</span>
+            <div>
+              <span class="font-medium">P12 — Princípio Consolidado</span>
+              <span class="text-neutral-500 text-sm ml-2">— O anti-inchaço</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">Fusão de blocos redundantes em um único princípio enxuto. Exemplo canônico: dois blocos "CRITICAL" sobre copyright em Claude 4.8 foram consolidados em um princípio narrativo no Fable 5.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">Prompts crescem organicamente e acumulam redundância. Consolidar periodicamente reduz tokens, melhora aderência e revela a intenção original.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Rodada de consolidação; desinflação intencional; versionamento semântico do prompt; diff como evidência de evolução.</p></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Botoes ESQUERDA -->
+      <div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
+        <button onclick="openModal('modal-1-2')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">
+          Ver em Modal
+        </button>
+        <a href="modulo-1-2.html" class="px-4 py-2 text-sm bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition-colors">
+          Ver Completo
+        </a>
+      </div>
+    </div>
+
+    <!-- ===================== MODULO 1.3 ===================== -->
+    <div id="modulo-1-3" class="bg-dark-800 rounded-xl border border-dark-600 mb-6">
+      <!-- Header -->
+      <div class="p-6 border-b border-dark-600">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-emerald-400 font-bold">1.3</span>
+          <span class="text-xs text-neutral-500">~45 min</span>
+        </div>
+        <h3 class="text-2xl font-bold mb-2">🔬 Aprendendo com Diffs</h3>
+        <p class="text-neutral-400 text-sm">A evolução real Opus 4.8 → Fable 5, mudança a mudança. Cada linha removida ou adicionada conta uma história de problema real resolvido.</p>
+      </div>
+
+      <!-- Topicos -->
+      <div class="divide-y divide-dark-600">
+
+        <!-- Topico 1 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
+            <span class="text-lg">📖</span>
+            <div>
+              <span class="font-medium">Como ler um diff de prompt</span>
+              <span class="text-neutral-500 text-sm ml-2">— Método de análise</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">Técnica de análise de diffs de texto aplicada a prompts: identificar o que foi adicionado (+), removido (-) e movido, e formular a hipótese do problema que motivou cada mudança.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">Diffs são autobiografias de engenharia. Ler um diff revela decisões que nenhuma documentação externa registra — é o método mais honesto de aprender com quem já resolveu o problema.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Pergunta-guia: "que problema do mundo real motivou isso?"; diff semântico vs. diff textual; hipótese de mudança.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 2 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
+            <span class="text-lg">🧒</span>
+            <div>
+              <span class="font-medium">Child Safety: 4 → 7 regras</span>
+              <span class="text-neutral-500 text-sm ml-2">— De termos para padrões</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">Uma das mudanças mais visíveis entre Opus 4.8 e Fable 5: as proteções de segurança infantil passaram de listagem de termos proibidos para descrição de padrões a detectar.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">Ilustra perfeitamente a diferença entre regra-mecânica (antipadrão) e princípio orientador (P3). Listar termos ensina a contornar; descrever padrões é mais robusto.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Regra-mecânica vs. princípio; evolução de 4 para 7 regras com qualidade superior; adversarial robustness.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 3 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
+            <span class="text-lg">©️</span>
+            <div>
+              <span class="font-medium">Copyright: 2 blocos → 1 princípio</span>
+              <span class="text-neutral-500 text-sm ml-2">— Consolidação real</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">Dois blocos "CRITICAL" separados sobre copyright no Opus 4.8 foram fundidos em um único princípio narrativo no Fable 5 — exemplo canônico do Padrão 12.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">Demonstra que consolidação não significa perda de rigor. O princípio resultante é mais claro, mais curto e mais generalizável que as duas regras originais juntas.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Padrão 12 em ação; desinflação sem perda funcional; princípio narrativo vs. lista de regras.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 4 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
+            <span class="text-lg">🤖</span>
+            <div>
+              <span class="font-medium">Nova seção: autonomia e comunicação</span>
+              <span class="text-neutral-500 text-sm ml-2">— Claude Code ganha voz</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">O Fable 5 adicionou uma seção inteiramente nova sobre autonomia operacional e comunicação proativa — ausente em versões anteriores, reflexo do crescimento do uso em contextos agentic.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">Novas seções em diffs marcam pivôs de produto. Esta indica que a Anthropic passou a levar seriamente o Claude como agente autônomo, não só como assistente de chat.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Autonomia operacional; comunicação proativa; pivô de produto via diff; agentic system prompts.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 5 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
+            <span class="text-lg">🧵</span>
+            <div>
+              <span class="font-medium">A linhagem completa: 4.6 → 4.7 → 4.8 → Fable 5</span>
+              <span class="text-neutral-500 text-sm ml-2">— Evolução incremental</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">Visão do arco completo de 4 versões: cada transição tem um tema dominante — refinamento de segurança (4.6→4.7), expansão agentic (4.7→4.8), consolidação e clareza (4.8→Fable 5).</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">Prompts bem gerenciados têm fases: expansão, refinamento, consolidação. Reconhecer o ciclo ajuda a decidir quando adicionar vs. quando consolidar no seu próprio prompt.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Ciclo expansão-consolidação; tema dominante por versão; links para Diffchecker no repositório.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 6 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
+            <span class="text-lg">🏋️</span>
+            <div>
+              <span class="font-medium">Atividade: escreva a história de 3 mudanças</span>
+              <span class="text-neutral-500 text-sm ml-2">— Prática guiada</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">Exercício: abrir o diff 4.8→Fable 5 no Diffchecker, escolher 3 mudanças e escrever para cada uma: (a) o que mudou, (b) por que provavelmente, (c) qual padrão ilustra.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">A escrita força a análise. Quem consegue articular "por que essa mudança aconteceu" entendeu o padrão — não apenas o exemplo.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Metodologia: o quê → por quê → qual padrão; entregável: 3 análises de mudança; link para o repositório.</p></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Botoes ESQUERDA -->
+      <div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
+        <button onclick="openModal('modal-1-3')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">
+          Ver em Modal
+        </button>
+        <a href="modulo-1-3.html" class="px-4 py-2 text-sm bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition-colors">
+          Ver Completo
+        </a>
+      </div>
+    </div>
+
+    <!-- ===================== MODULO 1.4 ===================== -->
+    <div id="modulo-1-4" class="bg-dark-800 rounded-xl border border-dark-600 mb-6 opacity-80">
+      <!-- Header -->
+      <div class="p-6 border-b border-dark-600">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-emerald-400 font-bold">1.4</span>
+          <span class="text-xs text-neutral-500">~40 min</span>
+        </div>
+        <h3 class="text-2xl font-bold mb-2">🧭 Filosofias e Especialização</h3>
+        <p class="text-neutral-400 text-sm">Anthropic, OpenAI, Google, xAI, Microsoft — cada fornecedor tem uma filosofia distinta de prompt. Aprenda a reconhecê-las e extrair o melhor de cada uma.</p>
+      </div>
+
+      <!-- Topicos -->
+      <div class="divide-y divide-dark-600">
+
+        <!-- Topico 1 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
+            <span class="text-lg">🔵</span>
+            <div>
+              <span class="font-medium">Anthropic — Princípio narrativo</span>
+              <span class="text-neutral-500 text-sm ml-2">— Prosa com intenção</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">Prompts Anthropic preferem prosa narrativa com justificativas embutidas. A evolução ao Fable 5 consolida listas em princípios — filosofia de "ensinar a pensar, não a obedecer".</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">Entender a filosofia permite adaptar técnicas Anthropic para outros fornecedores — e vice-versa.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Prosa-princípio; compartimentos XML; consolidação periódica; Fable 5 como referência.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 2 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
+            <span class="text-lg">🟢</span>
+            <div>
+              <span class="font-medium">OpenAI/Microsoft — Lista estruturada</span>
+              <span class="text-neutral-500 text-sm ml-2">— Clareza operacional</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">Prompts OpenAI/Copilot tendem a listas numeradas, caps e exemplos inline. Clareza operacional — cada instrução é atômica e testável.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">O estilo lista é mais fácil de manter por equipes não-técnicas. Conhecer as trocas (clareza vs. rigidez) ajuda a escolher o estilo certo para o contexto.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Lista atômica; instrução testável; ALWAYS/NEVER em caps; GPT-5, Copilot como exemplos.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 3 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
+            <span class="text-lg">🔴</span>
+            <div>
+              <span class="font-medium">Google — Compartimentalização XML</span>
+              <span class="text-neutral-500 text-sm ml-2">— Modularidade máxima</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">Prompts Google Gemini usam tags XML para separar seções com precisão cirúrgica. Cada bloco é independente e pode ser atualizado sem afetar os demais.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">A compartimentalização XML facilita testes A/B por seção — você pode testar uma seção sem reescrever o prompt inteiro.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">XML flat vs. aninhado; seção independente; A/B por bloco; Gemini como caso de estudo.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 4 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
+            <span class="text-lg">⚡</span>
+            <div>
+              <span class="font-medium">xAI/Perplexity — Concisão agressiva</span>
+              <span class="text-neutral-500 text-sm ml-2">— Menos é mais</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">Grok e Perplexity usam prompts muito curtos com orçamento de concisão explícito. A filosofia é: se pode ser implícito, não ponha no prompt.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">Prompts curtos são mais fáceis de manter, mas exigem que o modelo base já tenha os comportamentos desejados. Entender quando usar concisão é uma habilidade avançada.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Orçamento de concisão (P7); implícito vs. explícito; prompts curtos para modelos fortes; Grok, Perplexity como referências.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 5 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
+            <span class="text-lg">🔀</span>
+            <div>
+              <span class="font-medium">Hibridização de filosofias</span>
+              <span class="text-neutral-500 text-sm ml-2">— Combine o melhor</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">Como combinar compartimentos XML (Google) com princípios narrativos (Anthropic) e instruções atômicas (OpenAI) num prompt único e coerente.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">Prompts de produção raramente são puristas. Hibridizar conscientemente — em vez de acidentalmente — é o que distingue um engenheiro de prompts sênior.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Hibridização intencional; seção XML + princípio narrativo; consistência de tom; quando NÃO hibridizar.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 6 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
+            <span class="text-lg">🗺</span>
+            <div>
+              <span class="font-medium">Mapa comparativo dos fornecedores</span>
+              <span class="text-neutral-500 text-sm ml-2">— Guia de referência rápida</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">Tabela síntese: fornecedor × estilo dominante × padrões principais × pontos fortes × limitações — para consulta rápida ao mudar de modelo.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">Mudar de modelo sem adaptar o prompt é um erro comum. Este mapa evita retrabalho e mostra quais técnicas são portáveis.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Portabilidade de padrões; adaptação cross-model; técnicas universais vs. idiomáticas.</p></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Badge Em breve (sem botao de link) -->
+      <div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
+        <span class="px-4 py-2 text-sm bg-dark-600 text-neutral-400 rounded-lg border border-dark-600 cursor-default">
+          🔒 Em breve
+        </span>
+      </div>
+    </div>
+
+    <!-- ===================== MODULO 1.5 ===================== -->
+    <div id="modulo-1-5" class="bg-dark-800 rounded-xl border border-dark-600 mb-6 opacity-80">
+      <!-- Header -->
+      <div class="p-6 border-b border-dark-600">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-emerald-400 font-bold">1.5</span>
+          <span class="text-xs text-neutral-500">~45 min</span>
+        </div>
+        <h3 class="text-2xl font-bold mb-2">🛠️ Construindo o Seu: Robusto e Simples</h3>
+        <p class="text-neutral-400 text-sm">Do prompt mínimo viável ao prompt de produção versionado. Método iterativo com consolidação periódica — o seu próprio repositório de evolução.</p>
+      </div>
+
+      <!-- Topicos -->
+      <div class="divide-y divide-dark-600">
+
+        <!-- Topico 1 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
+            <span class="text-lg">🌱</span>
+            <div>
+              <span class="font-medium">Prompt Mínimo Viável (PMV)</span>
+              <span class="text-neutral-500 text-sm ml-2">— Comece pequeno</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">O menor prompt que funciona: só identidade + 1 contrato. Tudo além disso é hipótese — a ser validada por falha real, não por antecipação.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">Prompts que começam grandes tendem a acumular lixo desde o início. PMV força clareza sobre o que é realmente necessário vs. o que é ansiedade de cobertura.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Identidade mínima; contrato único; hipótese de cobertura; iteração guiada por falha.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 2 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
+            <span class="text-lg">🔁</span>
+            <div>
+              <span class="font-medium">Ciclo: falha → padrão → adição</span>
+              <span class="text-neutral-500 text-sm ml-2">— Evolução controlada</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">A cada falha observada: (1) identificar o padrão do catálogo que resolve; (2) adicionar apenas esse padrão; (3) nunca "mais uma regra solta". Cada adição tem justificativa.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">Adições ad-hoc são a causa #1 do Prompt-cebola. O ciclo disciplinado mantém o prompt rastreável e o changelog significativo.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Falha como gatilho; padrão como remédio; uma adição por ciclo; changelog justificado.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 3 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
+            <span class="text-lg">🧹</span>
+            <div>
+              <span class="font-medium">Rodada de consolidação a cada 3 adições</span>
+              <span class="text-neutral-500 text-sm ml-2">— Higiene de prompt</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">A cada 3 adições, uma rodada obrigatória: fundir redundâncias em princípios (P12), remover regras que nunca dispararam, verificar conflitos entre seções.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">Imitando 4.8→Fable 5: crescimento seguido de consolidação deliberada. O ciclo evita que o prompt dobre de tamanho a cada trimestre.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Consolidação periódica; regra nunca disparada; conflito entre seções; gatilho "3 adições".</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 4 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
+            <span class="text-lg">📝</span>
+            <div>
+              <span class="font-medium">Versionando em git</span>
+              <span class="text-neutral-500 text-sm ml-2">— Seu próprio repo de evolução</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">Cada versão do prompt em um commit com mensagem que referencia o padrão usado e o problema resolvido. O histórico vira o changelog — igual ao que a Anthropic fez com Claude.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">Git + prompts permite reversão, diff semântico e rastreabilidade. Transforma prompt engineering de arte informal em disciplina de engenharia.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Commit de prompt; mensagem com padrão referenciado; diff semântico; versionamento semântico de prompt (v1.0, v1.1…).</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 5 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
+            <span class="text-lg">🎯</span>
+            <div>
+              <span class="font-medium">Entregável final do curso</span>
+              <span class="text-neutral-500 text-sm ml-2">— Prompt versionado com changelog</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">Um system prompt real para um caso de uso do aluno, versionado em git, com changelog que justifica cada mudança pelo padrão usado — pronto para produção.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">O entregável é a prova de que você internalizou o método — não só as técnicas. Um prompt com changelog defendível é o portfólio de um prompt engineer.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Prompt de produção; changelog por padrão; portfólio de prompt engineer; critério de "pronto".</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topico 6 -->
+        <div class="topic-item">
+          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
+            <span class="text-lg">🔮</span>
+            <div>
+              <span class="font-medium">E depois? Cultura de evolução contínua</span>
+              <span class="text-neutral-500 text-sm ml-2">— Além da trilha</span>
+            </div>
+          </button>
+          <div class="topic-explanation px-6 pb-4">
+            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
+              <div><span class="text-emerald-400 font-semibold">O que é:</span>
+                <p class="text-neutral-300 text-sm">Rituais para manter o prompt vivo: revisão mensal, análise de novos leaks do repositório, atualização do catálogo próprio de padrões.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span>
+                <p class="text-neutral-300 text-sm">Um prompt bom hoje pode ser obsoleto em 6 meses — modelos evoluem, produtos mudam. A cultura de revisão é o que separa prompts vivos de prompts legados.</p></div>
+              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span>
+                <p class="text-neutral-300 text-sm">Revisão mensal; catálogo pessoal de padrões; acompanhar novos leaks; prompt engineering como prática, não projeto.</p></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Badge Em breve -->
+      <div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
+        <span class="px-4 py-2 text-sm bg-dark-600 text-neutral-400 rounded-lg border border-dark-600 cursor-default">
+          🔒 Em breve
+        </span>
+      </div>
+    </div>
+
+    <!-- NAVEGACAO RODAPE -->
+    <div class="flex justify-between items-center pt-8 border-t border-dark-600 mt-12">
+      <a href="../../index.html" class="flex items-center space-x-2 text-neutral-400 hover:text-neutral-100 transition-colors">
+        <span>←</span>
+        <span>Início do Curso</span>
+      </a>
+      <a href="modulo-1-1.html" class="flex items-center space-x-2 text-emerald-400 hover:text-emerald-300 transition-colors">
+        <span>Começar: 1.1 Anatomia</span>
+        <span>→</span>
+      </a>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-dark-600 mt-16 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
+      <p>Padrões de System Prompts — <a href="https://inema.club" target="_blank" class="text-sky-400 hover:text-sky-300">INEMA.CLUB</a></p>
+    </div>
+  </footer>
+
+  <!-- MODAIS COM IFRAME -->
+  <div id="modal-1-1" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()">
+    <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
+      <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0">
+        <div class="flex items-center space-x-3">
+          <span class="text-emerald-400 font-bold">1.1</span>
+          <span class="font-semibold">Anatomia de um System Prompt</span>
+        </div>
+        <button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <iframe src="modulo-1-1.html" class="flex-1 w-full rounded-b-xl"></iframe>
+    </div>
+  </div>
+
+  <div id="modal-1-2" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()">
+    <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
+      <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0">
+        <div class="flex items-center space-x-3">
+          <span class="text-emerald-400 font-bold">1.2</span>
+          <span class="font-semibold">O Catálogo de Padrões</span>
+        </div>
+        <button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <iframe src="modulo-1-2.html" class="flex-1 w-full rounded-b-xl"></iframe>
+    </div>
+  </div>
+
+  <div id="modal-1-3" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()">
+    <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
+      <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0">
+        <div class="flex items-center space-x-3">
+          <span class="text-emerald-400 font-bold">1.3</span>
+          <span class="font-semibold">Aprendendo com Diffs</span>
+        </div>
+        <button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <iframe src="modulo-1-3.html" class="flex-1 w-full rounded-b-xl"></iframe>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Toggle de topicos
+    function toggleTopic(button) {
+      const topicItem = button.closest('.topic-item');
+      const explanation = topicItem.querySelector('.topic-explanation');
+      const moduleCard = button.closest('.bg-dark-800');
+
+      // Fecha outros topicos do mesmo modulo
+      moduleCard.querySelectorAll('.topic-explanation.active').forEach(exp => {
+        if (exp !== explanation) {
+          exp.classList.remove('active');
+        }
+      });
+
+      // Toggle do topico atual
+      explanation.classList.toggle('active');
+    }
+
+    // Modal
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeModal() {
+      document.querySelectorAll('.modal').forEach(modal => {
+        modal.classList.add('hidden');
+      });
+      document.body.style.overflow = 'auto';
+    }
+
+    // Fechar com ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Theme toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+    const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+    const html = document.documentElement;
+
+    // Inicializa icone correto
+    if (localStorage.getItem('theme') === 'light' || (!localStorage.getItem('theme') && !html.classList.contains('dark'))) {
+      themeToggleDarkIcon.classList.remove('hidden');
+      html.classList.remove('dark');
+    } else {
+      themeToggleLightIcon.classList.remove('hidden');
+    }
+
+    // Click handler
+    themeToggle.addEventListener('click', () => {
+      themeToggleDarkIcon.classList.toggle('hidden');
+      themeToggleLightIcon.classList.toggle('hidden');
+      html.classList.toggle('dark');
+      localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    });
+  </script>
+
+</body>
+</html>
