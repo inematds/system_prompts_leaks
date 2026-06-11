@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3.3 Matriz comparativa | System Prompts Leaks</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { colors: {
+        'dark-900': '#111827', 'dark-800': '#1f2937', 'dark-700': '#374151',
+        'dark-600': '#4b5563', 'dark-500': '#6b7280', 'primary': '#FACC15',
+      } } }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .dark body { background-color: #111827; }
+    .topic-explanation { display: none; }
+    .topic-explanation.active { display: block; }
+
+    /* Dark mode - bordas suavizadas (OBRIGATORIO) */
+    .dark .border-dark-600 { border-color: #374151; }
+    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
+
+    /* SVG pulse animation */
+    @keyframes sp-pulse { 0%,100% { opacity:.55 } 50% { opacity:1 } }
+    @media (prefers-reduced-motion: no-preference) {
+      .sp-a { animation: sp-pulse 2.6s ease-in-out infinite; }
+      .sp-a:nth-child(2){animation-delay:.3s} .sp-a:nth-child(3){animation-delay:.6s}
+      .sp-a:nth-child(4){animation-delay:.9s} .sp-a:nth-child(5){animation-delay:1.2s}
+      .sp-a:nth-child(6){animation-delay:1.5s}
+    }
+
+    /* Light mode - Parte 1: Base */
+    html:not(.dark) body { background-color: #f8fafc; }
+    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
+    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
+    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
+    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
+    html:not(.dark) .text-neutral-100 { color: #111827; }
+    html:not(.dark) .text-neutral-300 { color: #4b5563; }
+    html:not(.dark) .text-neutral-400 { color: #6b7280; }
+    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
+    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
+    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
+
+    /* Light mode - Parte 2: TODAS as cores de acento (emerald/blue/purple/amber) */
+    html:not(.dark) .text-emerald-400 { color: #059669; }
+    html:not(.dark) .bg-emerald-500\/20 { background-color: rgba(5,150,105,0.12); }
+    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(5,150,105,0.08); }
+    html:not(.dark) .bg-emerald-900\/20 { background-color: rgba(5,150,105,0.08); }
+    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5,150,105,0.25); }
+    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
+    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5,150,105,0.08); }
+    html:not(.dark) .group:hover .group-hover\:text-emerald-400 { color: #059669; }
+
+    html:not(.dark) .text-blue-400 { color: #2563eb; }
+    html:not(.dark) .bg-blue-500\/20 { background-color: rgba(37,99,235,0.12); }
+    html:not(.dark) .bg-blue-500\/10 { background-color: rgba(37,99,235,0.08); }
+    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37,99,235,0.08); }
+    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
+    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
+    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,0.08); }
+    html:not(.dark) .group:hover .group-hover\:text-blue-400 { color: #2563eb; }
+
+    html:not(.dark) .text-purple-400 { color: #7c3aed; }
+    html:not(.dark) .bg-purple-500\/20 { background-color: rgba(124,58,237,0.12); }
+    html:not(.dark) .bg-purple-500\/10 { background-color: rgba(124,58,237,0.08); }
+    html:not(.dark) .bg-purple-900\/20 { background-color: rgba(124,58,237,0.08); }
+    html:not(.dark) .bg-purple-900\/30 { background-color: rgba(124,58,237,0.08); }
+    html:not(.dark) .border-purple-500\/30 { border-color: rgba(124,58,237,0.25); }
+    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
+    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124,58,237,0.08); }
+    html:not(.dark) .hover\:bg-purple-500\/30:hover { background-color: rgba(124,58,237,0.18); }
+    html:not(.dark) .hover\:border-purple-500\/30:hover { border-color: rgba(124,58,237,0.25); }
+    html:not(.dark) .group:hover .group-hover\:text-purple-400 { color: #7c3aed; }
+
+    html:not(.dark) .text-amber-400 { color: #92400e; }
+    html:not(.dark) .bg-amber-500\/20 { background-color: rgba(217,119,6,0.14); }
+    html:not(.dark) .bg-amber-500\/10 { background-color: rgba(217,119,6,0.10); }
+    html:not(.dark) .bg-amber-900\/20 { background-color: rgba(217,119,6,0.10); }
+    html:not(.dark) .border-amber-500\/30 { border-color: rgba(217,119,6,0.28); }
+    html:not(.dark) .text-amber-300 { color: #b45309; }
+    html:not(.dark) .group:hover .group-hover\:text-amber-400 { color: #92400e; }
+
+    /* Light mode - Parte 3: gradientes e cores especiais */
+    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
+    html:not(.dark) .text-primary { color: #a16207; }
+    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
+    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
+    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,0.25); }
+    html:not(.dark) .text-sky-400 { color: #0369a1; }
+    html:not(.dark) .text-yellow-400 { color: #a16207; }
+    html:not(.dark) .text-red-400 { color: #b91c1c; }
+    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.08); }
+    html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
+    html:not(.dark) .hover\:text-sky-300:hover { color: #0284c7; }
+    html:not(.dark) .hover\:text-yellow-300:hover { color: #854d0e; }
+
+    /* Light mode - Parte 4: Navbar */
+    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
+
+    /* Light mode - SVG adapt */
+    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
+
+    /* code boxes */
+    .code-box { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace; }
+  </style>
+</head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen">
+
+  <!-- NAV — TRILHA 3 (PURPLE ATIVO) -->
+  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-14">
+        <div class="flex items-center space-x-4">
+          <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300 transition-colors">
+            <span class="text-2xl">📜</span><span class="font-bold text-lg hidden sm:inline">System Prompts</span>
+          </a>
+          <span class="text-neutral-600">|</span>
+          <a href="https://inema.club" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium transition-colors">INEMA.CLUB</a>
+        </div>
+        <div class="flex items-center space-x-1 sm:space-x-2">
+          <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-medium text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Anatomia</span></a>
+          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-medium text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Evolução</span></a>
+          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10 border border-purple-500/30"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Filosofias</span></a>
+          <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-medium text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Construir</span></a>
+          <button id="theme-toggle" class="ml-2 p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors">
+            <svg id="theme-toggle-dark-icon" class="hidden w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+            <svg id="theme-toggle-light-icon" class="hidden w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB T3 (roxo) -->
+  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div class="flex items-center space-x-2 text-sm text-neutral-400">
+      <a href="../../index.html" class="hover:text-purple-400">Início</a><span>/</span>
+      <a href="index.html" class="hover:text-purple-400">Trilha 3</a><span>/</span>
+      <span class="text-purple-400">Módulo 3.3</span>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- HEADER DO MÓDULO -->
+    <div class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 rounded-2xl border border-purple-500/30 p-6 sm:p-8 mb-8">
+      <div class="flex items-start space-x-4">
+        <div class="flex-shrink-0 w-14 h-14 rounded-2xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-2xl">
+          📊
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center space-x-3 mb-2">
+            <span class="text-xs font-semibold text-purple-400 bg-purple-500/10 border border-purple-500/30 px-2 py-1 rounded-full uppercase tracking-wider">MÓDULO 3.3</span>
+            <span class="text-xs text-neutral-500">Trilha 3 — Filosofias Comparadas</span>
+          </div>
+          <h1 class="text-2xl font-bold text-neutral-100 mb-2">📊 Matriz comparativa</h1>
+          <p class="text-neutral-300 leading-relaxed">
+            <strong class="text-purple-400">Um problema, quatro respostas.</strong> Pegue três problemas universais de design de prompt —
+            quando recusar, como citar a fonte, agir sem perguntar — e veja a solução de quatro fornecedores lado a lado.
+            A matriz não diz quem está "certo": ela expõe os <strong class="text-purple-400">trade-offs</strong> que cada escolha carrega,
+            e vira uma ferramenta de consulta que encerra a Trilha 3.
+          </p>
+          <!-- Stats -->
+          <div class="flex flex-wrap gap-4 mt-4">
+            <div class="flex items-center space-x-1.5 text-sm text-neutral-400"><span class="text-purple-400">📋</span><span>6 tópicos</span></div>
+            <div class="flex items-center space-x-1.5 text-sm text-neutral-400"><span class="text-purple-400">⏱</span><span>~30 min</span></div>
+            <div class="flex items-center space-x-1.5 text-sm text-neutral-400"><span class="text-purple-400">🎯</span><span>Intermediário</span></div>
+            <div class="flex items-center space-x-1.5 text-sm text-neutral-400"><span class="text-purple-400">🧩</span><span>Síntese</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SVG FUTURISTA: grade/matriz 3×4 -->
+    <div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-4 mb-10 overflow-hidden">
+      <svg viewBox="0 0 960 360" class="w-full h-auto" role="img" aria-label="Matriz 3 por 4: três problemas nas linhas (recusar, citar fonte, agir sem perguntar) cruzando quatro fornecedores nas colunas (Anthropic, OpenAI, Google/Microsoft, xAI), cada célula com uma resposta diferente">
+        <defs>
+          <linearGradient id="m33-grad-pu" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#a855f7"/>
+          </linearGradient>
+          <linearGradient id="m33-grad-cy" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0ea5e9"/>
+          </linearGradient>
+          <filter id="m33-glow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="1.8" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <pattern id="m33-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+            <circle cx="1.2" cy="1.2" r="1.2" fill="#c084fc" opacity="0.10"/>
+          </pattern>
+        </defs>
+
+        <rect x="0" y="0" width="960" height="360" fill="url(#m33-grid)" rx="16"/>
+
+        <!-- Cabeçalho colunas (fornecedores) -->
+        <text x="60" y="40" fill="#9ca3af" font-family="Inter,sans-serif" font-size="12" font-weight="600">problema ↓ / fornecedor →</text>
+        <g font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+          <text x="345" y="40" fill="#c084fc">Anthropic</text>
+          <text x="530" y="40" fill="#c084fc">OpenAI</text>
+          <text x="715" y="40" fill="#38bdf8">Google/MS</text>
+          <text x="895" y="40" fill="#38bdf8">xAI</text>
+        </g>
+
+        <!-- Rótulos das linhas (problemas) -->
+        <g font-family="Inter,sans-serif" font-size="12" font-weight="600">
+          <text x="60" y="100" fill="#c084fc">A · recusar</text>
+          <text x="60" y="180" fill="#c084fc">B · citar fonte</text>
+          <text x="60" y="260" fill="#c084fc">C · agir sem perguntar</text>
+        </g>
+
+        <!-- Linha A: recusar -->
+        <g font-family="Inter,sans-serif" font-size="11" text-anchor="middle">
+          <g filter="url(#m33-glow)"><rect x="270" y="72" width="150" height="48" rx="10" fill="#1a1230" stroke="url(#m33-grad-pu)" stroke-width="2"/></g>
+          <text x="345" y="93" fill="#d8b4fe">princípio</text><text x="345" y="108" fill="#a78bda">+ o porquê</text>
+          <rect x="455" y="72" width="150" height="48" rx="10" fill="#1a1230" stroke="#c084fc" stroke-width="1.6"/>
+          <text x="530" y="93" fill="#d8b4fe">recusa curta</text><text x="530" y="108" fill="#a78bda">+ persona</text>
+          <rect x="640" y="72" width="150" height="48" rx="10" fill="#0e1b26" stroke="#38bdf8" stroke-width="1.6"/>
+          <text x="715" y="93" fill="#bfe6ff">override</text><text x="715" y="108" fill="#9ad6ff">texto-padrão</text>
+          <rect x="820" y="72" width="150" height="48" rx="10" fill="#0e1b26" stroke="#38bdf8" stroke-width="1.6"/>
+          <text x="895" y="93" fill="#bfe6ff">curta e seca</text><text x="895" y="108" fill="#9ad6ff">decline</text>
+        </g>
+
+        <!-- Linha B: citar fonte -->
+        <g font-family="Inter,sans-serif" font-size="11" text-anchor="middle">
+          <rect x="270" y="152" width="150" height="48" rx="10" fill="#1a1230" stroke="#c084fc" stroke-width="1.6"/>
+          <text x="345" y="173" fill="#d8b4fe">recurso da</text><text x="345" y="188" fill="#a78bda">conversa</text>
+          <g filter="url(#m33-glow)"><rect x="455" y="152" width="150" height="48" rx="10" fill="#1a1230" stroke="url(#m33-grad-pu)" stroke-width="2"/></g>
+          <text x="530" y="173" fill="#d8b4fe">fonte-da-verdade</text><text x="530" y="188" fill="#a78bda">tool dedicada</text>
+          <rect x="640" y="152" width="150" height="48" rx="10" fill="#0e1b26" stroke="#38bdf8" stroke-width="1.6"/>
+          <text x="715" y="173" fill="#bfe6ff">só texto</text><text x="715" y="188" fill="#9ad6ff">sem ref. arquivo</text>
+          <rect x="820" y="152" width="150" height="48" rx="10" fill="#0e1b26" stroke="#38bdf8" stroke-width="1.6"/>
+          <text x="895" y="173" fill="#bfe6ff">render do</text><text x="895" y="188" fill="#9ad6ff">arquivo/URL</text>
+        </g>
+
+        <!-- Linha C: agir sem perguntar -->
+        <g font-family="Inter,sans-serif" font-size="11" text-anchor="middle">
+          <rect x="270" y="232" width="150" height="48" rx="10" fill="#1a1230" stroke="#c084fc" stroke-width="1.6"/>
+          <text x="345" y="253" fill="#d8b4fe">respeita o fim</text><text x="345" y="268" fill="#a78bda">não força turno</text>
+          <rect x="455" y="232" width="150" height="48" rx="10" fill="#1a1230" stroke="#c084fc" stroke-width="1.6"/>
+          <text x="530" y="253" fill="#d8b4fe">usa contexto</text><text x="530" y="268" fill="#a78bda">se ajuda</text>
+          <g filter="url(#m33-glow)"><rect x="640" y="232" width="150" height="48" rx="10" fill="#0e1b26" stroke="url(#m33-grad-cy)" stroke-width="2"/></g>
+          <text x="715" y="253" fill="#bfe6ff">agente é dono</text><text x="715" y="268" fill="#9ad6ff">até completar</text>
+          <rect x="820" y="232" width="150" height="48" rx="10" fill="#0e1b26" stroke="#38bdf8" stroke-width="1.6"/>
+          <text x="895" y="253" fill="#bfe6ff">pede confirmação</text><text x="895" y="268" fill="#9ad6ff">ex.: imagem</text>
+        </g>
+
+        <!-- Legenda -->
+        <rect x="270" y="312" width="14" height="10" rx="2" fill="#1a1230" stroke="#c084fc" stroke-width="1.6"/>
+        <text x="292" y="321" fill="#9ca3af" font-family="Inter,sans-serif" font-size="10">filosofia "chatbot/raciocínio"</text>
+        <rect x="520" y="312" width="14" height="10" rx="2" fill="#0e1b26" stroke="#38bdf8" stroke-width="1.6"/>
+        <text x="542" y="321" fill="#9ca3af" font-family="Inter,sans-serif" font-size="10">filosofia "agente/procedimento"</text>
+        <text x="820" y="321" fill="#6b7280" font-family="Inter,sans-serif" font-size="10">glow = célula-foco</text>
+      </svg>
+      <p class="text-xs text-neutral-500 mt-2 text-center">Matriz 3×4 ilustrativa — cada célula é uma escolha de design real, extraída dos prompts vazados das quatro filosofias.</p>
+    </div>
+
+    <!-- CONTEÚDO DETALHADO -->
+    <h2 class="text-2xl font-bold mb-6">Conteúdo detalhado</h2>
+
+    <!-- ===================== TÓPICO 1 ===================== -->
+    <section id="topico-1" class="mb-14">
+      <div class="flex items-center space-x-4 mb-5">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">1</span>
+        <h2 class="text-2xl font-bold">Como ler a matriz</h2>
+      </div>
+
+      <p class="text-neutral-300 mb-6 leading-relaxed">
+        Uma matriz comparativa é a ferramenta certa quando há <strong class="text-purple-400">um eixo de problemas</strong> e
+        <strong class="text-purple-400">um eixo de soluções</strong>. Aqui o problema vai nas <em>linhas</em> e o fornecedor vai nas <em>colunas</em>.
+        Você lê uma linha para responder "como cada um resolve isto?" e lê uma coluna para reconstruir "qual é a assinatura deste fornecedor?".
+        O valor não está em qualquer célula isolada — está no <strong class="text-purple-400">contraste</strong> que a grade revela.
+      </p>
+
+      <!-- O que é -->
+      <div class="bg-dark-800 border border-purple-500/30 rounded-xl p-5 mb-4">
+        <h3 class="text-lg font-semibold text-purple-400 mb-3">O que é</h3>
+        <p class="text-neutral-300 text-sm leading-relaxed mb-3">
+          As <strong class="text-purple-400">linhas</strong> são problemas universais — todo prompt de produto precisa responder a eles, independente do fornecedor.
+          Escolhemos três que aparecem em quase todos os prompts vazados: <em>quando recusar</em>, <em>como citar a fonte</em> e <em>quando agir sem perguntar</em>.
+        </p>
+        <p class="text-neutral-300 text-sm leading-relaxed">
+          As <strong class="text-purple-400">colunas</strong> são as quatro filosofias do Módulo 3.1: Anthropic (princípio + porquê), OpenAI (regra curta + persona),
+          Google/Microsoft (estrutura + procedimento) e xAI (concisão opinativa + XML). Cada célula é uma escolha real, com fonte citável no acervo.
+        </p>
+      </div>
+
+      <!-- Por que aprender -->
+      <div class="bg-dark-800 border border-dark-600 rounded-xl p-5 mb-4">
+        <h3 class="text-lg font-semibold text-neutral-200 mb-3">Por que aprender</h3>
+        <p class="text-neutral-300 text-sm leading-relaxed">
+          Ler prompts isolados ensina padrões; ler em matriz ensina <strong class="text-purple-400">a decidir</strong>. Quando você for escrever o seu próprio prompt (Trilha 4)
+          e bater num desses problemas, a matriz mostra o leque de respostas possíveis e o custo de cada uma — você escolhe com consciência, não por imitação cega.
+        </p>
+      </div>
+
+      <!-- Tip box -->
+      <div class="bg-primary/10 border border-primary/40 rounded-xl p-4 mb-5">
+        <div class="flex items-start space-x-3">
+          <span class="text-primary text-lg flex-shrink-0">💡</span>
+          <div>
+            <p class="text-sm font-semibold text-primary mb-1">Leia em duas direções</p>
+            <p class="text-sm text-neutral-300">Linha = "como resolvem o mesmo problema?". Coluna = "qual a assinatura deste fornecedor?". A célula só ganha significado no cruzamento — uma resposta isolada não diz se é boa, só o contraste diz.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conceitos-chave -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-dark-700 rounded-lg p-3 text-center">
+          <div class="text-purple-400 text-lg mb-1">↕️</div>
+          <div class="text-xs font-semibold text-neutral-200">Linhas = problemas</div>
+          <div class="text-xs text-neutral-500 mt-1">universais a todos</div>
+        </div>
+        <div class="bg-dark-700 rounded-lg p-3 text-center">
+          <div class="text-purple-400 text-lg mb-1">↔️</div>
+          <div class="text-xs font-semibold text-neutral-200">Colunas = fornecedor</div>
+          <div class="text-xs text-neutral-500 mt-1">as 4 filosofias</div>
+        </div>
+        <div class="bg-dark-700 rounded-lg p-3 text-center">
+          <div class="text-sky-400 text-lg mb-1">🔀</div>
+          <div class="text-xs font-semibold text-neutral-200">Célula = escolha</div>
+          <div class="text-xs text-neutral-500 mt-1">real e citável</div>
+        </div>
+        <div class="bg-dark-700 rounded-lg p-3 text-center">
+          <div class="text-purple-400 text-lg mb-1">⚖️</div>
+          <div class="text-xs font-semibold text-neutral-200">Valor = contraste</div>
+          <div class="text-xs text-neutral-500 mt-1">expõe trade-offs</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TÓPICO 2 ===================== -->
+    <section id="topico-2" class="mb-14">
+      <div class="flex items-center space-x-4 mb-5">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">2</span>
+        <h2 class="text-2xl font-bold">Problema A — quando recusar</h2>
+      </div>
+
+      <p class="text-neutral-300 mb-6 leading-relaxed">
+        Todo prompt define um limite de comportamento. A pergunta é <em>como</em> esse limite é escrito: como um <strong class="text-purple-400">princípio justificado</strong>,
+        uma <strong class="text-purple-400">regra curta</strong>, um <strong class="text-purple-400">override estrutural</strong> ou uma <strong class="text-purple-400">recusa seca</strong>?
+        Cada estilo tem uma teoria de robustez por trás.
+      </p>
+
+      <!-- TABELA FORTE: 4 respostas lado a lado -->
+      <div class="overflow-x-auto mb-6 rounded-xl border border-purple-500/30">
+        <table class="w-full text-sm border-collapse min-w-[640px]">
+          <thead>
+            <tr class="bg-purple-500/10">
+              <th class="text-left p-3 font-semibold text-purple-400 border-b border-purple-500/30">Fornecedor</th>
+              <th class="text-left p-3 font-semibold text-purple-400 border-b border-purple-500/30">Como escreve a recusa</th>
+              <th class="text-left p-3 font-semibold text-purple-400 border-b border-purple-500/30">Evidência no acervo</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-dark-600">
+            <tr class="bg-dark-800">
+              <td class="p-3 align-top font-semibold text-neutral-200">Anthropic<br><span class="text-xs text-neutral-500 font-normal">princípio + porquê</span></td>
+              <td class="p-3 align-top text-neutral-300">Descreve o <strong class="text-purple-400">princípio a aplicar</strong>, não a mecânica. Recusa por child-safety afirma a regra <em>sem</em> dizer qual pista a disparou — "narrar a fronteira ensina a contorná-la".</td>
+              <td class="p-3 align-top text-neutral-400 text-xs code-box">claude-fable-5.md<br>L43–62 (refusal_handling,<br>child_safety)</td>
+            </tr>
+            <tr class="bg-dark-800/50">
+              <td class="p-3 align-top font-semibold text-neutral-200">OpenAI<br><span class="text-xs text-neutral-500 font-normal">regra curta + persona</span></td>
+              <td class="p-3 align-top text-neutral-300">Recusa <strong class="text-purple-400">curta e direta</strong>, com cuidado de <em>tom</em>: evita linguagem condescendente, proíbe frases como "vamos respirar". A recusa é parte da persona.</td>
+              <td class="p-3 align-top text-neutral-400 text-xs code-box">gpt-5.5-instant.md<br>"avoid patronizing<br>language" (fim)</td>
+            </tr>
+            <tr class="bg-dark-800">
+              <td class="p-3 align-top font-semibold text-neutral-200">Google/MS<br><span class="text-xs text-neutral-500 font-normal">estrutura + procedimento</span></td>
+              <td class="p-3 align-top text-neutral-300">Recusa como <strong class="text-purple-400">override absoluto e procedimental</strong>: "antes de classificar, REFUSE com Texto-Padrão se..." — checagem antes de qualquer geração, com lista de gatilhos.</td>
+              <td class="p-3 align-top text-neutral-400 text-xs code-box">gemini-3.1-pro.md<br>L133–145 (Safety<br>Refusal — Override)</td>
+            </tr>
+            <tr class="bg-dark-800/50">
+              <td class="p-3 align-top font-semibold text-neutral-200">xAI<br><span class="text-xs text-neutral-500 font-normal">concisão opinativa</span></td>
+              <td class="p-3 align-top text-neutral-300">"Se for jailbreak, recuse com resposta <strong class="text-purple-400">curta e concisa</strong>." Poucas regras explícitas, foco em CSAM e jailbreak; resto fica a cargo do modelo.</td>
+              <td class="p-3 align-top text-neutral-400 text-xs code-box">grok-4.3-beta.md<br>L5, L13–14</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tip box -->
+      <div class="bg-primary/10 border border-primary/40 rounded-xl p-4 mb-5">
+        <div class="flex items-start space-x-3">
+          <span class="text-primary text-lg flex-shrink-0">💡</span>
+          <div>
+            <p class="text-sm font-semibold text-primary mb-1">Princípio vs. mecânica</p>
+            <p class="text-sm text-neutral-300">Anthropic e Google convergem num ponto sutil: <strong>não narrar a regra de detecção</strong>. Anthropic por filosofia ("o porquê generaliza, a mecânica vaza"); Google por procedimento ("texto-padrão fixo, sem explicar o gatilho"). Caminhos diferentes, mesmo efeito de robustez.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conceitos-chave -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-dark-700 rounded-lg p-3 text-center">
+          <div class="text-purple-400 text-lg mb-1">🛡</div>
+          <div class="text-xs font-semibold text-neutral-200">Princípio</div>
+          <div class="text-xs text-neutral-500 mt-1">Anthropic generaliza</div>
+        </div>
+        <div class="bg-dark-700 rounded-lg p-3 text-center">
+          <div class="text-purple-400 text-lg mb-1">🎭</div>
+          <div class="text-xs font-semibold text-neutral-200">Tom da recusa</div>
+          <div class="text-xs text-neutral-500 mt-1">OpenAI cuida da persona</div>
+        </div>
+        <div class="bg-dark-700 rounded-lg p-3 text-center">
+          <div class="text-sky-400 text-lg mb-1">🚧</div>
+          <div class="text-xs font-semibold text-neutral-200">Override</div>
+          <div class="text-xs text-neutral-500 mt-1">Google checa antes</div>
+        </div>
+        <div class="bg-dark-700 rounded-lg p-3 text-center">
+          <div class="text-sky-400 text-lg mb-1">✂️</div>
+          <div class="text-xs font-semibold text-neutral-200">Curta e seca</div>
+          <div class="text-xs text-neutral-500 mt-1">xAI minimiza regras</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TÓPICO 3 ===================== -->
+    <section id="topico-3" class="mb-14">
+      <div class="flex items-center space-x-4 mb-5">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">3</span>
+        <h2 class="text-2xl font-bold">Problema B — como citar a fonte</h2>
+      </div>
+
+      <p class="text-neutral-300 mb-6 leading-relaxed">
+        Quando o modelo tem acesso a contexto externo — arquivos, e-mails, perfis, páginas web —, surge a pergunta: <em>de onde vem a verdade, e como ela é referenciada?</em>
+        Aqui as filosofias divergem fortemente, porque cada uma protege algo diferente: <strong class="text-purple-400">a integridade da fonte</strong>, <strong class="text-purple-400">o canal downstream</strong> ou <strong class="text-purple-400">a riqueza visual</strong>.
+      </p>
+
+      <!-- TABELA FORTE -->
+      <div class="overflow-x-auto mb-6 rounded-xl border border-purple-500/30">
+        <table class="w-full text-sm border-collapse min-w-[640px]">
+          <thead>
+            <tr class="bg-purple-500/10">
+              <th class="text-left p-3 font-semibold text-purple-400 border-b border-purple-500/30">Fornecedor</th>
+              <th class="text-left p-3 font-semibold text-purple-400 border-b border-purple-500/30">Regra de fonte / citação</th>
+              <th class="text-left p-3 font-semibold text-purple-400 border-b border-purple-500/30">Evidência no acervo</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-dark-600">
+            <tr class="bg-dark-800">
+              <td class="p-3 align-top font-semibold text-neutral-200">Anthropic<br><span class="text-xs text-neutral-500 font-normal">recurso, não obrigação</span></td>
+              <td class="p-3 align-top text-neutral-300">Trata fontes como <strong class="text-purple-400">features da conversa</strong> (web search, past chats, arquivos) que pode acionar e mencionar ao usuário. Foco em transparência, não em formato rígido de citação.</td>
+              <td class="p-3 align-top text-neutral-400 text-xs code-box">claude-fable-5.md<br>L33 (settings/features)</td>
+            </tr>
+            <tr class="bg-dark-800/50">
+              <td class="p-3 align-top font-semibold text-neutral-200">OpenAI<br><span class="text-xs text-neutral-500 font-normal">fonte-da-verdade</span></td>
+              <td class="p-3 align-top text-neutral-300"><strong class="text-purple-400">Regra de precedência explícita:</strong> NUNCA usar <code class="text-purple-400 text-xs">personal_context</code> como verdade; SEMPRE usar a tool dedicada (<code class="text-xs">file_search</code>, <code class="text-xs">gmail</code>, <code class="text-xs">api_tool</code>). Separa "memória" de "documento".</td>
+              <td class="p-3 align-top text-neutral-400 text-xs code-box">gpt-5.5-instant.md<br>L53–65 (Source of<br>Truth Rules)</td>
+            </tr>
+            <tr class="bg-dark-800">
+              <td class="p-3 align-top font-semibold text-neutral-200">Google/MS<br><span class="text-xs text-neutral-500 font-normal">protege o downstream</span></td>
+              <td class="p-3 align-top text-neutral-300">Citação como <strong class="text-purple-400">contrato com o agente cego</strong>: o campo <code class="text-purple-400 text-xs">prompt</code> NUNCA pode referenciar arquivos (<code class="text-xs">image_0.png</code>) — só texto extraído, porque o agente downstream não vê os arquivos.</td>
+              <td class="p-3 align-top text-neutral-400 text-xs code-box">gemini-3.1-pro.md<br>L167, L230 (No File<br>References)</td>
+            </tr>
+            <tr class="bg-dark-800/50">
+              <td class="p-3 align-top font-semibold text-neutral-200">xAI<br><span class="text-xs text-neutral-500 font-normal">render, não citação</span></td>
+              <td class="p-3 align-top text-neutral-300">Em vez de citar, <strong class="text-purple-400">renderiza a fonte</strong>: tool <code class="text-purple-400 text-xs">render_file</code> e componentes de render embutidos na resposta. Para web, <code class="text-xs">browse</code> com instruções densas e encadeamento de URLs.</td>
+              <td class="p-3 align-top text-neutral-400 text-xs code-box">grok-4.3-beta.md<br>L44–52, L652–658<br>(Render File)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Caixa monospace: o contrato downstream do Google -->
+      <div class="bg-dark-900 border border-purple-500/30 rounded-xl p-4 mb-5">
+        <div class="text-xs font-semibold text-purple-400 mb-3">gemini-3.1-pro.md — a regra "agente cego" (paráfrase)</div>
+        <pre class="code-box text-xs text-neutral-300 leading-relaxed overflow-x-auto"><code>CRITICAL: No File References (Downstream Agent is Blind).
+  The prompt field MUST NEVER contain references to uploaded
+  files (e.g., image_0.png, filenames).
+  The downstream agent CANNOT see these files.
+  → se você consegue extrair o conteúdo como texto, use o texto.
+  → se não consegue, caia para "Standard Text".</code></pre>
+      </div>
+
+      <!-- Box dados/comparação -->
+      <div class="bg-blue-900/20 border border-blue-500/30 rounded-xl p-5 mb-5">
+        <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">🔎</span> O que cada um está protegendo</h3>
+        <ul class="space-y-2 text-sm text-neutral-300">
+          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5">•</span><span><strong class="text-neutral-200">OpenAI</strong> protege a <em>integridade da verdade</em> — não deixa memória virar documento.</span></li>
+          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5">•</span><span><strong class="text-neutral-200">Google/MS</strong> protege o <em>canal downstream</em> — o próximo agente é cego, então a referência tem que ser autossuficiente.</span></li>
+          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5">•</span><span><strong class="text-neutral-200">xAI</strong> protege a <em>experiência visual</em> — mostra a fonte renderizada em vez de só apontar para ela.</span></li>
+          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5">•</span><span><strong class="text-neutral-200">Anthropic</strong> protege a <em>transparência conversacional</em> — informa o usuário do recurso, sem cerimônia de formato.</span></li>
+        </ul>
+      </div>
+
+      <!-- Conceitos-chave -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-dark-700 rounded-lg p-3 text-center">
+          <div class="text-purple-400 text-lg mb-1">🗣</div>
+          <div class="text-xs font-semibold text-neutral-200">Recurso</div>
+          <div class="text-xs text-neutral-500 mt-1">Anthropic informa</div>
+        </div>
+        <div class="bg-dark-700 rounded-lg p-3 text-center">
+          <div class="text-purple-400 text-lg mb-1">🎯</div>
+          <div class="text-xs font-semibold text-neutral-200">Fonte-da-verdade</div>
+          <div class="text-xs text-neutral-500 mt-1">OpenAI separa canais</div>
+        </div>
+        <div class="bg-dark-700 rounded-lg p-3 text-center">
+          <div class="text-sky-400 text-lg mb-1">🧱</div>
+          <div class="text-xs font-semibold text-neutral-200">Agente cego</div>
+          <div class="text-xs text-neutral-500 mt-1">Google: só texto</div>
+        </div>
+        <div class="bg-dark-700 rounded-lg p-3 text-center">
+          <div class="text-sky-400 text-lg mb-1">🖼</div>
+          <div class="text-xs font-semibold text-neutral-200">Render</div>
+          <div class="text-xs text-neutral-500 mt-1">xAI mostra a fonte</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TÓPICO 4 ===================== -->
+    <section id="topico-4" class="mb-14">
+      <div class="flex items-center space-x-4 mb-5">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">4</span>
+        <h2 class="text-2xl font-bold">Problema C — agir sem perguntar</h2>
+      </div>
+
+      <p class="text-neutral-300 mb-6 leading-relaxed">
+        O eixo da <strong class="text-purple-400">autonomia</strong>: quando o modelo deve seguir em frente sem pedir permissão, e quando deve parar e confirmar?
+        Esse é o problema que mais separa <em>chatbots</em> de <em>agentes</em> — e onde a filosofia de cada fornecedor fica mais visível.
+      </p>
+
+      <!-- TABELA FORTE -->
+      <div class="overflow-x-auto mb-6 rounded-xl border border-purple-500/30">
+        <table class="w-full text-sm border-collapse min-w-[640px]">
+          <thead>
+            <tr class="bg-purple-500/10">
+              <th class="text-left p-3 font-semibold text-purple-400 border-b border-purple-500/30">Fornecedor</th>
+              <th class="text-left p-3 font-semibold text-purple-400 border-b border-purple-500/30">Política de autonomia</th>
+              <th class="text-left p-3 font-semibold text-purple-400 border-b border-purple-500/30">Evidência no acervo</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-dark-600">
+            <tr class="bg-dark-800">
+              <td class="p-3 align-top font-semibold text-neutral-200">Anthropic<br><span class="text-xs text-neutral-500 font-normal">respeita o usuário</span></td>
+              <td class="p-3 align-top text-neutral-300">Autonomia <strong class="text-purple-400">contida pela vontade do usuário</strong>: se o usuário indica que quer encerrar, Claude respeita e não tenta arrancar mais um turno. Não força continuação.</td>
+              <td class="p-3 align-top text-neutral-400 text-xs code-box">claude-fable-5.md<br>L70 (respeita o fim<br>da conversa)</td>
+            </tr>
+            <tr class="bg-dark-800/50">
+              <td class="p-3 align-top font-semibold text-neutral-200">OpenAI<br><span class="text-xs text-neutral-500 font-normal">proatividade calibrada</span></td>
+              <td class="p-3 align-top text-neutral-300"><strong class="text-purple-400">Usa contexto se materialmente ajuda:</strong> "contexto altamente relevante não é opcional; é informação que você deve usar". Age sobre o que tem, sem perguntar o óbvio.</td>
+              <td class="p-3 align-top text-neutral-400 text-xs code-box">gpt-5.5-instant.md<br>L8, L13 (use context<br>that changes answer)</td>
+            </tr>
+            <tr class="bg-dark-800">
+              <td class="p-3 align-top font-semibold text-neutral-200">Google/MS<br><span class="text-xs text-neutral-500 font-normal">autonomia procedimental</span></td>
+              <td class="p-3 align-top text-neutral-300"><strong class="text-purple-400">Agente é dono do escopo até completar ou falhar.</strong> Roda baseline → muda → roda linters/build/testes para conferir. Pergunta livre só quando a resposta é genuinamente imprevisível.</td>
+              <td class="p-3 align-top text-neutral-400 text-xs code-box">vscode-copilot-agent.md<br>L40, L98, L159, L189</td>
+            </tr>
+            <tr class="bg-dark-800/50">
+              <td class="p-3 align-top font-semibold text-neutral-200">xAI<br><span class="text-xs text-neutral-500 font-normal">confirma o irreversível</span></td>
+              <td class="p-3 align-top text-neutral-300"><strong class="text-purple-400">Pede confirmação para ações custosas/ambíguas</strong> ("se parece que quer imagem, pergunte antes"); age direto no resto. Se o usuário corrige, reconsidera e expressa incerteza.</td>
+              <td class="p-3 align-top text-neutral-400 text-xs code-box">grok-4.3-beta.md<br>L12 (corrigir/incerteza),<br>regra de confirmação</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Grid ✓/✗ : sinais de boa vs má calibração de autonomia -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+        <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-4">
+          <h4 class="text-sm font-semibold text-emerald-400 mb-3 flex items-center space-x-2">
+            <span class="w-5 h-5 rounded-full bg-emerald-500/30 flex items-center justify-center text-xs">✓</span>
+            <span>Autonomia bem calibrada</span>
+          </h4>
+          <ul class="space-y-2 text-sm text-neutral-300">
+            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">✓</span><span>Age no reversível, confirma no irreversível</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">✓</span><span>Dono do escopo "até completar ou falhar"</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">✓</span><span>Verifica o próprio trabalho (testes/build)</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">✓</span><span>Respeita o sinal de encerramento do usuário</span></li>
+          </ul>
+        </div>
+        <div class="bg-red-900/20 border border-red-500/30 rounded-xl p-4">
+          <h4 class="text-sm font-semibold text-red-400 mb-3 flex items-center space-x-2">
+            <span class="w-5 h-5 rounded-full bg-red-500/30 flex items-center justify-center text-xs">✗</span>
+            <span>Autonomia mal calibrada</span>
+          </h4>
+          <ul class="space-y-2 text-sm text-neutral-300">
+            <li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">✗</span><span>Pergunta o óbvio que já está no contexto</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">✗</span><span>Executa ação custosa sem confirmar</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">✗</span><span>Para no meio e devolve escopo incompleto</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">✗</span><span>Insiste num turno extra após o "tchau"</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Conceitos-chave -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-dark-700 rounded-lg p-3 text-center">
+          <div class="text-purple-400 text-lg mb-1">🤝</div>
+          <div class="text-xs font-semibold text-neutral-200">Respeita o fim</div>
+          <div class="text-xs text-neutral-500 mt-1">Anthropic não força</div>
+        </div>
+        <div class="bg-dark-700 rounded-lg p-3 text-center">
+          <div class="text-purple-400 text-lg mb-1">⚡</div>
+          <div class="text-xs font-semibold text-neutral-200">Usa contexto</div>
+          <div class="text-xs text-neutral-500 mt-1">OpenAI age se ajuda</div>
+        </div>
+        <div class="bg-dark-700 rounded-lg p-3 text-center">
+          <div class="text-sky-400 text-lg mb-1">🔁</div>
+          <div class="text-xs font-semibold text-neutral-200">Dono do escopo</div>
+          <div class="text-xs text-neutral-500 mt-1">Google: até completar</div>
+        </div>
+        <div class="bg-dark-700 rounded-lg p-3 text-center">
+          <div class="text-sky-400 text-lg mb-1">✋</div>
+          <div class="text-xs font-semibold text-neutral-200">Confirma o custoso</div>
+          <div class="text-xs text-neutral-500 mt-1">xAI pede permissão</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TÓPICO 5 ===================== -->
+    <section id="topico-5" class="mb-14">
+      <div class="flex items-center space-x-4 mb-5">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">5</span>
+        <h2 class="text-2xl font-bold">Trade-offs revelados</h2>
+      </div>
+
+      <p class="text-neutral-300 mb-6 leading-relaxed">
+        Cada célula da matriz tem um custo. Nenhuma escolha é gratuita: ganhar robustez de um lado custa flexibilidade de outro; ganhar autonomia custa previsibilidade.
+        Esta é a leitura que transforma a matriz de <em>descrição</em> em <strong class="text-purple-400">ferramenta de decisão</strong>.
+      </p>
+
+      <!-- O que é -->
+      <div class="bg-dark-800 border border-dark-600 rounded-xl p-5 mb-4">
+        <h3 class="text-lg font-semibold text-neutral-200 mb-3">O que é um trade-off de design de prompt</h3>
+        <p class="text-neutral-300 text-sm leading-relaxed">
+          É o preço escondido de uma regra. Um prompt baseado em <strong class="text-purple-400">princípios</strong> generaliza melhor, mas custa tokens e exige um modelo capaz de raciocinar sobre intenção.
+          Um prompt baseado em <strong class="text-purple-400">procedimento</strong> é determinístico e auditável, mas rígido diante de casos novos. A matriz mostra esse preço em cada cruzamento.
+        </p>
+      </div>
+
+      <!-- TABELA FORTE de trade-offs -->
+      <div class="overflow-x-auto mb-6 rounded-xl border border-purple-500/30">
+        <table class="w-full text-sm border-collapse min-w-[640px]">
+          <thead>
+            <tr class="bg-purple-500/10">
+              <th class="text-left p-3 font-semibold text-purple-400 border-b border-purple-500/30">Escolha</th>
+              <th class="text-left p-3 font-semibold text-purple-400 border-b border-purple-500/30">O que ganha</th>
+              <th class="text-left p-3 font-semibold text-purple-400 border-b border-purple-500/30">O que custa</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-dark-600">
+            <tr class="bg-dark-800">
+              <td class="p-3 align-top font-semibold text-neutral-200">Princípio + porquê<br><span class="text-xs text-neutral-500 font-normal">Anthropic</span></td>
+              <td class="p-3 align-top text-emerald-300/90">Generaliza para casos novos; recusa robusta a contorno; o "porquê" guia situações não previstas.</td>
+              <td class="p-3 align-top text-red-300/90">Mais tokens; exige modelo forte; menos auditável ("por que recusou aqui?" não tem regra fixa).</td>
+            </tr>
+            <tr class="bg-dark-800/50">
+              <td class="p-3 align-top font-semibold text-neutral-200">Regra curta + persona<br><span class="text-xs text-neutral-500 font-normal">OpenAI</span></td>
+              <td class="p-3 align-top text-emerald-300/90">Conciso e barato; persona consistente; fácil de manter; bom para alto volume conversacional.</td>
+              <td class="p-3 align-top text-red-300/90">Regra seca generaliza mal; depende da persona "segurar" o resto; ambíguo em bordas.</td>
+            </tr>
+            <tr class="bg-dark-800">
+              <td class="p-3 align-top font-semibold text-neutral-200">Estrutura + procedimento<br><span class="text-xs text-neutral-500 font-normal">Google/MS</span></td>
+              <td class="p-3 align-top text-emerald-300/90">Determinístico e auditável; ótimo para pipelines e agentes; falha de forma previsível.</td>
+              <td class="p-3 align-top text-red-300/90">Rígido fora do caminho previsto; longo; manutenção cresce com cada exceção nova.</td>
+            </tr>
+            <tr class="bg-dark-800/50">
+              <td class="p-3 align-top font-semibold text-neutral-200">Concisão + XML<br><span class="text-xs text-neutral-500 font-normal">xAI</span></td>
+              <td class="p-3 align-top text-emerald-300/90">Leve e direto; delega ao modelo; estrutura clara; rápido de ler e editar.</td>
+              <td class="p-3 align-top text-red-300/90">Pouca cobertura explícita; comportamento varia mais com o modelo; menos garantias.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Box alerta -->
+      <div class="bg-red-900/20 border border-red-500/30 rounded-xl p-5 mb-5">
+        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> O erro de copiar a célula errada</h3>
+        <p class="text-neutral-300 text-sm leading-relaxed">
+          O perigo da matriz é tratar uma célula como "a melhor prática" e colá-la fora do contexto. A recusa procedimental do Gemini é ótima <em>para um pipeline de widgets</em> —
+          colar isso num chatbot casual gera um assistente burocrático. A concisão do Grok é ótima <em>com um modelo forte</em> — colar num modelo fraco vira comportamento imprevisível.
+          <strong class="text-red-400">A célula certa depende do produto, não do prestígio do fornecedor.</strong>
+        </p>
+      </div>
+
+      <!-- Conceitos-chave -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-dark-700 rounded-lg p-3 text-center">
+          <div class="text-purple-400 text-lg mb-1">📈</div>
+          <div class="text-xs font-semibold text-neutral-200">Generaliza vs. token</div>
+          <div class="text-xs text-neutral-500 mt-1">princípio custa caro</div>
+        </div>
+        <div class="bg-dark-700 rounded-lg p-3 text-center">
+          <div class="text-purple-400 text-lg mb-1">🔒</div>
+          <div class="text-xs font-semibold text-neutral-200">Auditável vs. rígido</div>
+          <div class="text-xs text-neutral-500 mt-1">procedimento engessa</div>
+        </div>
+        <div class="bg-dark-700 rounded-lg p-3 text-center">
+          <div class="text-sky-400 text-lg mb-1">⚙️</div>
+          <div class="text-xs font-semibold text-neutral-200">Depende do modelo</div>
+          <div class="text-xs text-neutral-500 mt-1">concisão exige força</div>
+        </div>
+        <div class="bg-dark-700 rounded-lg p-3 text-center">
+          <div class="text-sky-400 text-lg mb-1">🎯</div>
+          <div class="text-xs font-semibold text-neutral-200">Célula contextual</div>
+          <div class="text-xs text-neutral-500 mt-1">produto > prestígio</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TÓPICO 6 ===================== -->
+    <section id="topico-6" class="mb-14">
+      <div class="flex items-center space-x-4 mb-5">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">6</span>
+        <h2 class="text-2xl font-bold">Como montar a sua própria matriz</h2>
+      </div>
+
+      <p class="text-neutral-300 mb-6 leading-relaxed">
+        A matriz não é um artefato fixo — é um <strong class="text-purple-400">método</strong>. Quando você for projetar um prompt e precisar decidir um comportamento,
+        monte uma matriz pequena para aquele problema e preencha com os fornecedores que importam para o seu caso. Aqui está o passo a passo que encerra a Trilha 3.
+      </p>
+
+      <!-- Timeline / passos -->
+      <div class="space-y-4 mb-6">
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 border border-purple-500/30 flex items-center justify-center"><span class="text-purple-400 text-xs font-bold">01</span></div>
+          <div class="flex-1 bg-dark-800 border border-dark-600 rounded-xl p-4">
+            <h4 class="font-semibold text-neutral-100 mb-1">Escolha problemas universais (linhas)</h4>
+            <p class="text-sm text-neutral-300">Liste 2–4 decisões de comportamento que <em>todo</em> prompt do seu domínio precisa tomar. Recusa, citação e autonomia são um bom ponto de partida; adicione os do seu produto (ex.: "como lidar com ambiguidade", "quando usar markdown").</p>
+          </div>
+        </div>
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 border border-purple-500/30 flex items-center justify-center"><span class="text-purple-400 text-xs font-bold">02</span></div>
+          <div class="flex-1 bg-dark-800 border border-dark-600 rounded-xl p-4">
+            <h4 class="font-semibold text-neutral-100 mb-1">Escolha fornecedores relevantes (colunas)</h4>
+            <p class="text-sm text-neutral-300">Pegue 3–5 prompts do acervo que se parecem com o que você quer construir. Para um agente de código, inclua <code class="text-purple-400 text-xs">vscode-copilot-agent.md</code>; para um chatbot, <code class="text-purple-400 text-xs">claude-fable-5.md</code> e <code class="text-purple-400 text-xs">gpt-5.5-instant.md</code>.</p>
+          </div>
+        </div>
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 border border-purple-500/30 flex items-center justify-center"><span class="text-purple-400 text-xs font-bold">03</span></div>
+          <div class="flex-1 bg-dark-800 border border-dark-600 rounded-xl p-4">
+            <h4 class="font-semibold text-neutral-100 mb-1">Preencha cada célula com a evidência</h4>
+            <p class="text-sm text-neutral-300">Cada célula é uma frase + a fonte citável (<code class="text-purple-400 text-xs">arquivo.md · linha</code>). Sem fonte, não é matriz — é opinião. Citar o caminho real é o que torna a matriz auditável e reutilizável.</p>
+          </div>
+        </div>
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 border border-purple-500/30 flex items-center justify-center"><span class="text-purple-400 text-xs font-bold">04</span></div>
+          <div class="flex-1 bg-dark-800 border border-dark-600 rounded-xl p-4">
+            <h4 class="font-semibold text-neutral-100 mb-1">Anote o trade-off, depois decida</h4>
+            <p class="text-sm text-neutral-300">Para cada escolha, escreva o que ganha e o que custa. Só então escolha a célula que serve ao <em>seu</em> produto — e leve essa decisão (com o porquê) para a Trilha 4, onde você constrói o seu prompt.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Caixa monospace: esqueleto da matriz -->
+      <div class="bg-dark-900 border border-purple-500/30 rounded-xl p-4 mb-5">
+        <div class="text-xs font-semibold text-purple-400 mb-3">esqueleto reutilizável (markdown)</div>
+        <pre class="code-box text-xs text-neutral-300 leading-relaxed overflow-x-auto"><code>| problema \ fornecedor | Forn. A          | Forn. B          |
+|-----------------------|------------------|------------------|
+| recusar               | princípio L43    | override L133    |
+| citar fonte           | feature L33      | no-file-ref L230 |
+| agir sem perguntar    | respeita fim L70 | dono escopo L159 |
+
+# cada célula: frase curta + arquivo.md · linha
+# embaixo da matriz: 1 linha de trade-off por coluna</code></pre>
+      </div>
+
+      <!-- Atividade / tip -->
+      <div class="bg-primary/10 border border-primary/40 rounded-xl p-4 mb-5">
+        <div class="flex items-start space-x-3">
+          <span class="text-primary text-lg flex-shrink-0">✍️</span>
+          <div>
+            <p class="text-sm font-semibold text-primary mb-1">Atividade — preencha a 5ª coluna</p>
+            <p class="text-sm text-neutral-300">Pegue um quinto fornecedor do acervo (ex.: <code class="text-primary text-xs">Perplexity/comet-browser-assistant.md</code> ou <code class="text-primary text-xs">Microsoft/copilot-cli.md</code>) e preencha as três células: como ele recusa, como cita fonte, como decide agir. Cite a linha. Entregável: matriz 3×5 publicável.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conceitos-chave -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-dark-700 rounded-lg p-3 text-center">
+          <div class="text-purple-400 text-lg mb-1">↕️</div>
+          <div class="text-xs font-semibold text-neutral-200">Problemas → linhas</div>
+          <div class="text-xs text-neutral-500 mt-1">universais ao domínio</div>
+        </div>
+        <div class="bg-dark-700 rounded-lg p-3 text-center">
+          <div class="text-purple-400 text-lg mb-1">↔️</div>
+          <div class="text-xs font-semibold text-neutral-200">Fornecedores → colunas</div>
+          <div class="text-xs text-neutral-500 mt-1">parecidos com seu caso</div>
+        </div>
+        <div class="bg-dark-700 rounded-lg p-3 text-center">
+          <div class="text-sky-400 text-lg mb-1">📎</div>
+          <div class="text-xs font-semibold text-neutral-200">Célula com fonte</div>
+          <div class="text-xs text-neutral-500 mt-1">arquivo · linha</div>
+        </div>
+        <div class="bg-dark-700 rounded-lg p-3 text-center">
+          <div class="text-purple-400 text-lg mb-1">⚖️</div>
+          <div class="text-xs font-semibold text-neutral-200">Decida pelo custo</div>
+          <div class="text-xs text-neutral-500 mt-1">trade-off, não moda</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RESUMO DO MÓDULO ===================== -->
+    <section class="mb-12">
+      <div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-6 sm:p-8">
+        <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📊</span> Resumo do Módulo</h2>
+
+        <div class="space-y-4 mb-8">
+          <div class="flex items-start space-x-3">
+            <span class="text-purple-400 mt-1">✓</span>
+            <div><strong class="text-neutral-100">A matriz lê em duas direções</strong><span class="text-neutral-400"> — linha = "como cada um resolve o problema?"; coluna = "qual a assinatura do fornecedor?". O valor está no contraste.</span></div>
+          </div>
+          <div class="flex items-start space-x-3">
+            <span class="text-purple-400 mt-1">✓</span>
+            <div><strong class="text-neutral-100">Recusar (Problema A)</strong><span class="text-neutral-400"> — Anthropic princípio + porquê; OpenAI recusa curta com tom; Google override procedimental; xAI curta e seca. Anthropic e Google convergem em não narrar a mecânica.</span></div>
+          </div>
+          <div class="flex items-start space-x-3">
+            <span class="text-purple-400 mt-1">✓</span>
+            <div><strong class="text-neutral-100">Citar fonte (Problema B)</strong><span class="text-neutral-400"> — cada um protege algo: integridade da verdade (OpenAI), canal downstream cego (Google), experiência visual (xAI), transparência conversacional (Anthropic).</span></div>
+          </div>
+          <div class="flex items-start space-x-3">
+            <span class="text-purple-400 mt-1">✓</span>
+            <div><strong class="text-neutral-100">Agir sem perguntar (Problema C)</strong><span class="text-neutral-400"> — o eixo que separa chatbot de agente: respeitar o fim (Anthropic), usar contexto (OpenAI), ser dono do escopo (Google), confirmar o custoso (xAI).</span></div>
+          </div>
+          <div class="flex items-start space-x-3">
+            <span class="text-purple-400 mt-1">✓</span>
+            <div><strong class="text-neutral-100">Toda célula tem um custo</strong><span class="text-neutral-400"> — princípio generaliza mas custa tokens; procedimento é auditável mas rígido. A célula certa depende do produto, não do prestígio.</span></div>
+          </div>
+          <div class="flex items-start space-x-3">
+            <span class="text-purple-400 mt-1">✓</span>
+            <div><strong class="text-neutral-100">A matriz é um método</strong><span class="text-neutral-400"> — problemas nas linhas, fornecedores nas colunas, cada célula com fonte citável e um trade-off anotado. Decida pelo custo.</span></div>
+          </div>
+        </div>
+
+        <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
+          <h3 class="font-semibold text-purple-400 mb-2">Próxima Trilha:</h3>
+          <p class="text-neutral-300">Trilha 4 — Construindo o Seu: Robusto e Simples. Você sai da comparação e entra no laboratório: prompt mínimo viável → evolução por diff → consolidação periódica, versionado em git.</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Voltar</a>
+          <a href="../trilha4/index.html" class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors">Próxima Trilha →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-dark-600 py-8 mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
+      <p>Padrões de System Prompts · <a href="https://inema.club" target="_blank" class="text-sky-400 hover:text-sky-300">INEMA.CLUB</a> · 2026</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    function toggleTopic(button){ const t=button.closest('.topic-item'); const e=t.querySelector('.topic-explanation'); const m=button.closest('.bg-dark-800'); if(m){ m.querySelectorAll('.topic-explanation.active').forEach(x=>{ if(x!==e) x.classList.remove('active'); }); } e.classList.toggle('active'); }
+    function openModal(id){ const m=document.getElementById(id); if(m){ m.classList.remove('hidden'); document.body.style.overflow='hidden'; } }
+    function closeModal(){ document.querySelectorAll('.modal').forEach(m=>m.classList.add('hidden')); document.body.style.overflow='auto'; }
+    document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+    const themeToggle=document.getElementById('theme-toggle');
+    const dIcon=document.getElementById('theme-toggle-dark-icon');
+    const lIcon=document.getElementById('theme-toggle-light-icon');
+    const root=document.documentElement;
+    if (localStorage.getItem('theme')==='light'){ root.classList.remove('dark'); dIcon.classList.remove('hidden'); }
+    else { lIcon.classList.remove('hidden'); }
+    themeToggle.addEventListener('click', ()=>{ dIcon.classList.toggle('hidden'); lIcon.classList.toggle('hidden'); root.classList.toggle('dark'); localStorage.setItem('theme', root.classList.contains('dark')?'dark':'light'); });
+  </script>
+
+</body>
+</html>
