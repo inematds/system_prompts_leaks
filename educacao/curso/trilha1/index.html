@@ -132,7 +132,7 @@
       <!-- Stats Grid -->
       <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
         <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-xl font-bold text-emerald-400">4</div>
+          <div class="text-xl font-bold text-emerald-400">5</div>
           <div class="text-xs text-neutral-400">Módulos</div>
         </div>
         <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
@@ -271,6 +271,14 @@
           </div>
           <h3 class="font-semibold mb-1 group-hover:text-emerald-400 transition-colors">⚠️ Antipadrões</h3>
           <p class="text-xs text-neutral-400">O que NÃO fazer</p>
+        </a>
+        <a href="#modulo-1-5" class="group bg-dark-800 rounded-xl border border-primary/30 hover:border-primary/40 p-5 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-primary font-bold text-sm">1.5</span>
+            <span class="text-xs text-neutral-500">referência</span>
+          </div>
+          <h3 class="font-semibold mb-1">📖 Glossário Essencial</h3>
+          <p class="text-xs text-neutral-400">Português claro — destrave os termos</p>
         </a>
       </div>
     </section>
@@ -748,6 +756,31 @@
       </div>
     </div>
 
+    <!-- ====================== MÓDULO 1.5 — GLOSSÁRIO ====================== -->
+    <div id="modulo-1-5" class="bg-gradient-to-br from-primary/10 to-dark-800 rounded-xl border border-primary/30 mb-6">
+      <div class="p-6 border-b border-primary/30">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-primary font-bold">1.5</span>
+          <span class="text-xs text-neutral-500">referência · ~30 termos</span>
+        </div>
+        <h3 class="text-2xl font-bold mb-2">📖 Glossário Essencial</h3>
+        <p class="text-neutral-400 text-sm">Travou num termo? Aqui está toda a linguagem do curso em <strong class="text-primary">português claro</strong>, com uma analogia do dia a dia para cada palavra. Não precisa decorar — é uma cola para consultar sempre que precisar.</p>
+      </div>
+      <div class="p-6">
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-full bg-dark-700 text-neutral-300 text-xs">🌱 Fundamentos</span>
+          <span class="px-3 py-1 rounded-full bg-dark-700 text-neutral-300 text-xs">🧱 Anatomia do prompt</span>
+          <span class="px-3 py-1 rounded-full bg-dark-700 text-neutral-300 text-xs">🛡️ Comportamento &amp; segurança</span>
+          <span class="px-3 py-1 rounded-full bg-dark-700 text-neutral-300 text-xs">🔬 Evolução &amp; engenharia</span>
+          <span class="px-3 py-1 rounded-full bg-dark-700 text-neutral-300 text-xs">🛠️ Ferramentas &amp; agentes</span>
+        </div>
+      </div>
+      <div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
+        <button onclick="openModal('modal-1-5')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button>
+        <a href="modulo-1-5.html" class="px-4 py-2 text-sm bg-primary text-dark-900 font-semibold hover:bg-yellow-300 rounded-lg transition-colors">Abrir Glossário</a>
+      </div>
+    </div>
+
     <!-- ============ NAVEGAÇÃO FINAL ============ -->
     <div class="flex flex-col sm:flex-row gap-4 mt-12">
       <a href="../../index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">
@@ -797,6 +830,16 @@
         <button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button>
       </div>
       <iframe src="modulo-1-4.html" class="flex-1 w-full rounded-b-xl"></iframe>
+    </div>
+  </div>
+
+  <div id="modal-1-5" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()">
+    <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
+      <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0">
+        <div class="flex items-center space-x-3"><span class="text-primary font-bold">1.5</span><span class="font-semibold">📖 Glossário Essencial</span></div>
+        <button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <iframe src="modulo-1-5.html" class="flex-1 w-full rounded-b-xl"></iframe>
     </div>
   </div>
 
