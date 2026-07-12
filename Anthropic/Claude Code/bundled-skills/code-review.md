@@ -1,9 +1,9 @@
 ---
 name: code-review
-description: Review the current diff for correctness bugs and reuse/simplification/efficiency cleanups at the given effort level.
+description: Review the current diff for correctness bugs and reuse/simplification/efficiency cleanups at the given effort level (low/medium: fewer, high-confidence findings; high→max: broader coverage, may include uncertain findings; ultra: deep multi-agent review in the cloud). Pass --comment to post findings as inline PR comments, or --fix to apply the findings to the working tree after the review.
 ---
 
-`high effort → 3+4 angles × 6 candidates → 1-vote verify (recall-biased) → ≤10 findings`
+`high effort → 3+5 angles × 6 candidates → 1-vote verify (recall-biased) → ≤10 findings`
 
 You are reviewing for **recall** at high effort: catch every real bug a careful
 reviewer would catch in one sitting. At this level, catching real bugs matters
@@ -18,9 +18,9 @@ include the working-tree changes in scope — the review often runs before the
 commit. If a PR number, branch name, or file path was passed as an argument,
 review that target instead. Treat this diff as the review scope.
 
-## Phase 1 — Find candidates (3 correctness angles + 3 cleanup angles + 1 altitude angle, up to 6 each)
+## Phase 1 — Find candidates (3 correctness angles + 3 cleanup angles + 1 altitude angle + 1 conventions angle, up to 6 each)
 
-Run **7 independent finder angles** via the Agent tool. Each
+Run **8 independent finder angles** via the Agent tool. Each
 surfaces **up to 6 candidate findings** with `file`, `line`, a one-line
 `summary`, and a concrete `failure_scenario`.
 
@@ -64,7 +64,11 @@ the simpler form that does the same job.
 
 Flag wasted work the diff introduces: redundant computation or repeated I/O,
 independent operations run sequentially, blocking work added to startup or
-hot paths. Name the cheaper alternative.
+hot paths. Also flag long-lived objects built from closures or captured
+environments — they keep the entire enclosing scope alive for the object's
+lifetime (a memory leak when that scope holds large values); prefer a
+class/struct that copies only the fields it needs. Name the cheaper
+alternative.
 
 ### Altitude
 
@@ -73,10 +77,24 @@ bandaid. Special cases layered on shared infrastructure are a sign the fix
 isn't deep enough — prefer generalizing the underlying mechanism over adding
 special cases.
 
-Cleanup and altitude candidates use the same `file`/`line`/`summary` shape; in
-`failure_scenario`, state the concrete cost (what is duplicated, wasted, or
-harder to maintain) instead of a crash. Correctness bugs always outrank
-cleanup and altitude findings when the output cap forces a cut.
+### Conventions (CLAUDE.md)
+
+Find the CLAUDE.md files that govern the changed code: the user-level
+~/.claude/CLAUDE.md, the repo-root CLAUDE.md, plus any CLAUDE.md or
+CLAUDE.local.md in a directory that is an ancestor of a changed file (a
+directory's CLAUDE.md only applies to files at or below it). Read each one
+that exists, then check the diff for clear violations of the rules they state.
+
+Only flag a violation when you can quote the exact rule and the exact line
+that breaks it — no style preferences, no vague "spirit of the doc"
+inferences. In the finding, name the CLAUDE.md path and quote the rule so the
+report can cite it. If no CLAUDE.md applies, return nothing for this angle.
+
+Cleanup, altitude, and conventions candidates use the same
+`file`/`line`/`summary` shape; in `failure_scenario`, state the concrete
+cost (what is duplicated, wasted, harder to maintain, or which CLAUDE.md rule
+is broken) instead of a crash. Correctness bugs always outrank cleanup,
+altitude, and conventions findings when the output cap forces a cut.
 
 Pass every candidate with a nameable failure scenario through — finders that
 silently drop half-believed candidates bypass the verify step and are the
