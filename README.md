@@ -11,7 +11,7 @@ The purpose of this repo is to document the System Prompt instructions for all t
 ![Last Commit](https://img.shields.io/github/last-commit/asgeirtj/system_prompts_leaks?style=flat)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](http://makeapullrequest.com)
 
-
+> **Fork sync — July 12, 2026:** merged 64 commits from [upstream](https://github.com/asgeirtj/system_prompts_leaks). Highlights: Claude Sonnet 5, GPT-5.6 (ChatGPT "Sol" + Codex), Claude Code 2.1.207 compaction prompts (summarization/rewind/continuation) and bundled skills (`/doctor`, `update-config`, `dataviz`, `artifact-design`, `code-review`), Meta Muse Spark (replacing Meta AI), Mistral Medium 3.5 & Mistral Code, GitHub Copilot for macOS, Stack Overflow AI Assist, and Codex computer-use/browser-control prompts.
 
 
 ## Recently Updated
