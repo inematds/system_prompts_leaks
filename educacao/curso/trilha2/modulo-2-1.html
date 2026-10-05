@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark">
+
+<html class="dark" lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2.1 Como ler um diff de prompt | System Prompts</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>2.1 Como ler um diff de prompt | System Prompts</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
     tailwind.config = {
       darkMode: 'class',
       theme: { extend: { colors: {
@@ -14,8 +15,8 @@
       } } }
     }
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
     body { font-family: 'Inter', sans-serif; }
     .dark body { background-color: #111827; }
     .topic-explanation { display: none; }
@@ -103,411 +104,370 @@
     /* Light mode - SVG adapt */
     html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
   </style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-  <!-- NAV — TRILHA 2 (BLUE ATIVO) -->
-  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-14">
-        <div class="flex items-center space-x-4">
-          <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300 transition-colors">
-            <span class="text-2xl">📜</span><span class="font-bold text-lg hidden sm:inline">System Prompts</span>
-          </a>
-          <span class="text-neutral-600">|</span>
-          <a href="https://inema.club" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium transition-colors">INEMA.CLUB</a>
-        </div>
-        <div class="flex items-center space-x-1 sm:space-x-2">
-          <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-medium text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Anatomia</span></a>
-          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10 border border-blue-500/30"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Evolução</span></a>
-          <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-medium text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Filosofias</span></a>
-          <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-medium text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Construir</span></a>
-          <button id="theme-toggle" class="ml-2 p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors">
-            <svg id="theme-toggle-dark-icon" class="hidden w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- BREADCRUMB T2 -->
-  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-    <div class="flex items-center space-x-2 text-sm text-neutral-400">
-      <a href="../../index.html" class="hover:text-blue-400">Início</a><span>/</span>
-      <a href="index.html" class="hover:text-blue-400">Trilha 2</a><span>/</span>
-      <span class="text-blue-400">Módulo 2.1</span>
-    </div>
-  </nav>
-
-  <!-- MAIN CONTENT -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-
-    <!-- Header do Módulo -->
-    <div class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 rounded-2xl border border-blue-500/30 p-6 sm:p-8 mb-8">
-      <div class="flex items-start space-x-4">
-        <div class="flex-shrink-0 w-14 h-14 rounded-2xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-2xl">
+<link href="https://inematds.github.io/system_prompts_leaks/educacao/curso/trilha2/modulo-2-1.html" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/system_prompts_leaks/en/educacao/curso/trilha2/modulo-2-1.html" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/system_prompts_leaks/es/educacao/curso/trilha2/modulo-2-1.html" hreflang="es" rel="alternate"/></head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-2-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="../../../en/educacao/curso/trilha2/modulo-2-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../../es/educacao/curso/trilha2/modulo-2-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<!-- NAV — TRILHA 2 (BLUE ATIVO) -->
+<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-14">
+<div class="flex items-center space-x-4">
+<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300 transition-colors" href="../../index.html">
+<span class="text-2xl">📜</span><span class="font-bold text-lg hidden sm:inline">System Prompts</span>
+</a>
+<span class="text-neutral-600">|</span>
+<a class="text-sky-400 hover:text-sky-300 text-sm font-medium transition-colors" href="https://inema.club" target="_blank">INEMA.CLUB</a>
+</div>
+<div class="flex items-center space-x-1 sm:space-x-2">
+<a class="px-3 py-1.5 rounded-lg text-sm font-medium text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Anatomia</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10 border border-blue-500/30" href="../trilha2/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Evolução</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-medium text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Filosofias</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-medium text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Construir</span></a>
+<button class="ml-2 p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors" id="theme-toggle">
+<svg class="hidden w-4 h-4" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+<svg class="hidden w-4 h-4" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path></svg>
+</button>
+</div>
+</div>
+</div>
+</nav>
+<!-- BREADCRUMB T2 -->
+<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+<div class="flex items-center space-x-2 text-sm text-neutral-400">
+<a class="hover:text-blue-400" href="../../index.html">Início</a><span>/</span>
+<a class="hover:text-blue-400" href="index.html">Trilha 2</a><span>/</span>
+<span class="text-blue-400">Módulo 2.1</span>
+</div>
+</nav>
+<!-- MAIN CONTENT -->
+<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+<!-- Header do Módulo -->
+<div class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 rounded-2xl border border-blue-500/30 p-6 sm:p-8 mb-8">
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-14 h-14 rounded-2xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-2xl">
           🔍
         </div>
-        <div class="flex-1 min-w-0">
-          <div class="flex items-center space-x-3 mb-2">
-            <span class="text-xs font-semibold text-blue-400 bg-blue-500/10 border border-blue-500/30 px-2 py-1 rounded-full uppercase tracking-wider">MÓDULO 2.1</span>
-            <span class="text-xs text-neutral-500">Trilha 2 — Evolução</span>
-          </div>
-          <h1 class="text-2xl font-bold text-neutral-100 mb-2">🔍 Como ler um diff de prompt</h1>
-          <p class="text-neutral-300 leading-relaxed">
+<div class="flex-1 min-w-0">
+<div class="flex items-center space-x-3 mb-2">
+<span class="text-xs font-semibold text-blue-400 bg-blue-500/10 border border-blue-500/30 px-2 py-1 rounded-full uppercase tracking-wider">MÓDULO 2.1</span>
+<span class="text-xs text-neutral-500">Trilha 2 — Evolução</span>
+</div>
+<h1 class="text-2xl font-bold text-neutral-100 mb-2">🔍 Como ler um diff de prompt</h1>
+<p class="text-neutral-300 leading-relaxed">
             Toda remoção é informação. Este módulo instala o <strong class="text-blue-400">método de leitura</strong>: para cada linha que muda entre duas versões de um system prompt,
             inferir a motivação provável e extrair a lição generalizável — usando o diff real <code class="text-blue-400 bg-blue-500/10 px-1 rounded text-xs">Opus 4.8 → Fable 5</code> como bancada de dissecação.
           </p>
-          <!-- Stats -->
-          <div class="flex flex-wrap gap-4 mt-4">
-            <div class="flex items-center space-x-1.5 text-sm text-neutral-400"><span class="text-blue-400">📋</span><span>6 tópicos</span></div>
-            <div class="flex items-center space-x-1.5 text-sm text-neutral-400"><span class="text-blue-400">⏱</span><span>~35 min</span></div>
-            <div class="flex items-center space-x-1.5 text-sm text-neutral-400"><span class="text-blue-400">🎯</span><span>Intermediário</span></div>
-            <div class="flex items-center space-x-1.5 text-sm text-neutral-400"><span class="text-blue-400">🛠</span><span>Método</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SVG FUTURISTA: Anatomia de um diff -->
-    <div class="rounded-2xl border border-blue-500/30 bg-dark-900/40 p-3 sm:p-4 mb-10 overflow-hidden">
-      <svg viewBox="0 0 1000 360" class="w-full h-auto" role="img" aria-label="Diagrama do método de leitura de um diff: uma linha removida ou adicionada vira motivação provável e depois lição generalizável; ao lado, os quatro tipos de mudança">
-        <defs>
-          <linearGradient id="m21-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#3b82f6"/>
-          </linearGradient>
-          <linearGradient id="m21-grad-cy" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0ea5e9"/>
-          </linearGradient>
-          <filter id="m21-glow" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="1.8" result="b"/>
-            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
-          <pattern id="m21-grid" width="30" height="30" patternUnits="userSpaceOnUse">
-            <circle cx="1.3" cy="1.3" r="1.3" fill="#60a5fa" opacity="0.10"/>
-          </pattern>
-          <marker id="m21-ah" markerWidth="9" markerHeight="9" refX="6.5" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#60a5fa"/></marker>
-          <marker id="m21-ahc" markerWidth="9" markerHeight="9" refX="6.5" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#38bdf8"/></marker>
-        </defs>
-
-        <rect x="0" y="0" width="1000" height="360" fill="url(#m21-grid)" rx="16"/>
-
-        <!-- Left: the diff source -->
-        <text x="60" y="42" fill="#9ca3af" font-family="Inter,sans-serif" font-size="11" opacity="0.7">DIFF BRUTO — linha a linha</text>
-
-        <!-- removed line -->
-        <rect x="60" y="58" width="300" height="34" rx="8" fill="#2a0f16" stroke="#fb7185" stroke-width="1.6"/>
-        <text x="76" y="80" fill="#fb7185" font-family="Inter,sans-serif" font-size="13" font-weight="600">−  &lt;search_first&gt; removido</text>
-
-        <!-- added line -->
-        <rect x="60" y="104" width="300" height="34" rx="8" fill="#0e2018" stroke="#34d399" stroke-width="1.6"/>
-        <text x="76" y="126" fill="#34d399" font-family="Inter,sans-serif" font-size="13" font-weight="600">+  token_budget: 190000</text>
-
-        <!-- rewritten line -->
-        <rect x="60" y="150" width="300" height="34" rx="8" fill="#0e1622" stroke="#60a5fa" stroke-width="1.6"/>
-        <text x="76" y="172" fill="#93c5fd" font-family="Inter,sans-serif" font-size="13" font-weight="600">~  weapons: escopo reduzido</text>
-
-        <!-- renamed line -->
-        <rect x="60" y="196" width="300" height="34" rx="8" fill="#0e1b26" stroke="#38bdf8" stroke-width="1.6"/>
-        <text x="76" y="218" fill="#bfe6ff" font-family="Inter,sans-serif" font-size="12.5" font-weight="600">⟳  compliance → principle</text>
-
-        <!-- pipeline arrows -->
-        <line x1="362" y1="147" x2="430" y2="147" stroke="#60a5fa" stroke-width="2" marker-end="url(#m21-ah)" opacity="0.7"/>
-
-        <!-- middle: motivação box -->
-        <g filter="url(#m21-glow)">
-          <rect x="432" y="104" width="216" height="88" rx="14" fill="#0e1622" stroke="url(#m21-grad)" stroke-width="2.5"/>
-        </g>
-        <text x="540" y="138" text-anchor="middle" fill="#60a5fa" font-family="Inter,sans-serif" font-size="14" font-weight="600">Motivação provável</text>
-        <text x="540" y="160" text-anchor="middle" fill="#bcd6ff" font-family="Inter,sans-serif" font-size="11">por que mudaram?</text>
-        <text x="540" y="177" text-anchor="middle" fill="#7d93b8" font-family="Inter,sans-serif" font-size="10">(interpretação, não oficial)</text>
-
-        <line x1="648" y1="148" x2="716" y2="148" stroke="#38bdf8" stroke-width="2" marker-end="url(#m21-ahc)" opacity="0.7"/>
-
-        <!-- right: lição box -->
-        <rect x="718" y="104" width="222" height="88" rx="14" fill="#0e1b26" stroke="url(#m21-grad-cy)" stroke-width="2"/>
-        <text x="829" y="138" text-anchor="middle" fill="#38bdf8" font-family="Inter,sans-serif" font-size="14" font-weight="600">Lição generalizável</text>
-        <text x="829" y="160" text-anchor="middle" fill="#bfe6ff" font-family="Inter,sans-serif" font-size="11">o padrão reutilizável</text>
-        <text x="829" y="177" text-anchor="middle" fill="#8fb6cf" font-family="Inter,sans-serif" font-size="10">serve para qualquer prompt</text>
-
-        <!-- 4 tipos legend bottom -->
-        <text x="60" y="266" fill="#9ca3af" font-family="Inter,sans-serif" font-size="11" opacity="0.7">OS 4 TIPOS DE MUDANÇA</text>
-        <g font-family="Inter,sans-serif" font-size="12" font-weight="600">
-          <g class="sp-a"><rect x="60" y="280" width="206" height="32" rx="8" fill="#0e2018" stroke="#34d399" stroke-width="1.6"/><text x="76" y="301" fill="#34d399">+ adição</text><text x="150" y="301" fill="#7c9a86" font-size="10.5">nasce um comportamento</text></g>
-          <g class="sp-a"><rect x="278" y="280" width="206" height="32" rx="8" fill="#2a0f16" stroke="#fb7185" stroke-width="1.6"/><text x="294" y="301" fill="#fb7185">− remoção</text><text x="378" y="301" fill="#b07f88" font-size="10.5">internaliza/consolida</text></g>
-          <g class="sp-a"><rect x="496" y="280" width="206" height="32" rx="8" fill="#0e1622" stroke="#60a5fa" stroke-width="1.6"/><text x="512" y="301" fill="#93c5fd">~ reescrita</text><text x="600" y="301" fill="#8198bf" font-size="10.5">muda o critério</text></g>
-          <g class="sp-a"><rect x="714" y="280" width="226" height="32" rx="8" fill="#0e1b26" stroke="#38bdf8" stroke-width="1.6"/><text x="730" y="301" fill="#bfe6ff">⟳ renomeação</text><text x="838" y="301" fill="#8fb6cf" font-size="10.5">o nome é instrução</text></g>
-        </g>
-      </svg>
-      <p class="text-xs text-neutral-500 mt-2 text-center">Recriação ilustrativa do método — não é um screenshot de ferramenta de diff.</p>
-    </div>
-
-    <!-- CONTEÚDO DETALHADO -->
-    <h2 class="text-2xl font-bold mb-6">Conteúdo detalhado</h2>
-
-    <!-- TÓPICO 1 -->
-    <section id="topico-1" class="mb-14">
-      <div class="flex items-center space-x-4 mb-5">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">1</span>
-        <h2 class="text-2xl font-bold">Por que diffs ensinam</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
+<!-- Stats -->
+<div class="flex flex-wrap gap-4 mt-4">
+<div class="flex items-center space-x-1.5 text-sm text-neutral-400"><span class="text-blue-400">📋</span><span>6 tópicos</span></div>
+<div class="flex items-center space-x-1.5 text-sm text-neutral-400"><span class="text-blue-400">⏱</span><span>~35 min</span></div>
+<div class="flex items-center space-x-1.5 text-sm text-neutral-400"><span class="text-blue-400">🎯</span><span>Intermediário</span></div>
+<div class="flex items-center space-x-1.5 text-sm text-neutral-400"><span class="text-blue-400">🛠</span><span>Método</span></div>
+</div>
+</div>
+</div>
+</div>
+<!-- SVG FUTURISTA: Anatomia de um diff -->
+<div class="rounded-2xl border border-blue-500/30 bg-dark-900/40 p-3 sm:p-4 mb-10 overflow-hidden">
+<svg aria-label="Diagrama do método de leitura de um diff: uma linha removida ou adicionada vira motivação provável e depois lição generalizável; ao lado, os quatro tipos de mudança" class="w-full h-auto" role="img" viewbox="0 0 1000 360">
+<defs>
+<lineargradient id="m21-grad" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0" stop-color="#60a5fa"></stop><stop offset="1" stop-color="#3b82f6"></stop>
+</lineargradient>
+<lineargradient id="m21-grad-cy" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0" stop-color="#38bdf8"></stop><stop offset="1" stop-color="#0ea5e9"></stop>
+</lineargradient>
+<filter height="180%" id="m21-glow" width="180%" x="-40%" y="-40%">
+<fegaussianblur result="b" stddeviation="1.8"></fegaussianblur>
+<femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge>
+</filter>
+<pattern height="30" id="m21-grid" patternunits="userSpaceOnUse" width="30">
+<circle cx="1.3" cy="1.3" fill="#60a5fa" opacity="0.10" r="1.3"></circle>
+</pattern>
+<marker id="m21-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#60a5fa"></path></marker>
+<marker id="m21-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#38bdf8"></path></marker>
+</defs>
+<rect fill="url(#m21-grid)" height="360" rx="16" width="1000" x="0" y="0"></rect>
+<!-- Left: the diff source -->
+<text fill="#9ca3af" font-family="Inter,sans-serif" font-size="11" opacity="0.7" x="60" y="42">DIFF BRUTO — linha a linha</text>
+<!-- removed line -->
+<rect fill="#2a0f16" height="34" rx="8" stroke="#fb7185" stroke-width="1.6" width="300" x="60" y="58"></rect>
+<text fill="#fb7185" font-family="Inter,sans-serif" font-size="13" font-weight="600" x="76" y="80">−  &lt;search_first&gt; removido</text>
+<!-- added line -->
+<rect fill="#0e2018" height="34" rx="8" stroke="#34d399" stroke-width="1.6" width="300" x="60" y="104"></rect>
+<text fill="#34d399" font-family="Inter,sans-serif" font-size="13" font-weight="600" x="76" y="126">+  token_budget: 190000</text>
+<!-- rewritten line -->
+<rect fill="#0e1622" height="34" rx="8" stroke="#60a5fa" stroke-width="1.6" width="300" x="60" y="150"></rect>
+<text fill="#93c5fd" font-family="Inter,sans-serif" font-size="13" font-weight="600" x="76" y="172">~  weapons: escopo reduzido</text>
+<!-- renamed line -->
+<rect fill="#0e1b26" height="34" rx="8" stroke="#38bdf8" stroke-width="1.6" width="300" x="60" y="196"></rect>
+<text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" x="76" y="218">⟳  compliance → principle</text>
+<!-- pipeline arrows -->
+<line marker-end="url(#m21-ah)" opacity="0.7" stroke="#60a5fa" stroke-width="2" x1="362" x2="430" y1="147" y2="147"></line>
+<!-- middle: motivação box -->
+<g filter="url(#m21-glow)">
+<rect fill="#0e1622" height="88" rx="14" stroke="url(#m21-grad)" stroke-width="2.5" width="216" x="432" y="104"></rect>
+</g>
+<text fill="#60a5fa" font-family="Inter,sans-serif" font-size="14" font-weight="600" text-anchor="middle" x="540" y="138">Motivação provável</text>
+<text fill="#bcd6ff" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="540" y="160">por que mudaram?</text>
+<text fill="#7d93b8" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="540" y="177">(interpretação, não oficial)</text>
+<line marker-end="url(#m21-ahc)" opacity="0.7" stroke="#38bdf8" stroke-width="2" x1="648" x2="716" y1="148" y2="148"></line>
+<!-- right: lição box -->
+<rect fill="#0e1b26" height="88" rx="14" stroke="url(#m21-grad-cy)" stroke-width="2" width="222" x="718" y="104"></rect>
+<text fill="#38bdf8" font-family="Inter,sans-serif" font-size="14" font-weight="600" text-anchor="middle" x="829" y="138">Lição generalizável</text>
+<text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="829" y="160">o padrão reutilizável</text>
+<text fill="#8fb6cf" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="829" y="177">serve para qualquer prompt</text>
+<!-- 4 tipos legend bottom -->
+<text fill="#9ca3af" font-family="Inter,sans-serif" font-size="11" opacity="0.7" x="60" y="266">OS 4 TIPOS DE MUDANÇA</text>
+<g font-family="Inter,sans-serif" font-size="12" font-weight="600">
+<g class="sp-a"><rect fill="#0e2018" height="32" rx="8" stroke="#34d399" stroke-width="1.6" width="206" x="60" y="280"></rect><text fill="#34d399" x="76" y="301">+ adição</text><text fill="#7c9a86" font-size="10.5" x="150" y="301">nasce um comportamento</text></g>
+<g class="sp-a"><rect fill="#2a0f16" height="32" rx="8" stroke="#fb7185" stroke-width="1.6" width="206" x="278" y="280"></rect><text fill="#fb7185" x="294" y="301">− remoção</text><text fill="#b07f88" font-size="10.5" x="378" y="301">internaliza/consolida</text></g>
+<g class="sp-a"><rect fill="#0e1622" height="32" rx="8" stroke="#60a5fa" stroke-width="1.6" width="206" x="496" y="280"></rect><text fill="#93c5fd" x="512" y="301">~ reescrita</text><text fill="#8198bf" font-size="10.5" x="600" y="301">muda o critério</text></g>
+<g class="sp-a"><rect fill="#0e1b26" height="32" rx="8" stroke="#38bdf8" stroke-width="1.6" width="226" x="714" y="280"></rect><text fill="#bfe6ff" x="730" y="301">⟳ renomeação</text><text fill="#8fb6cf" font-size="10.5" x="838" y="301">o nome é instrução</text></g>
+</g>
+</svg>
+<p class="text-xs text-neutral-500 mt-2 text-center">Recriação ilustrativa do método — não é um screenshot de ferramenta de diff.</p>
+</div>
+<!-- CONTEÚDO DETALHADO -->
+<h2 class="text-2xl font-bold mb-6">Conteúdo detalhado</h2>
+<!-- TÓPICO 1 -->
+<section class="mb-14" id="topico-1">
+<div class="flex items-center space-x-4 mb-5">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">1</span>
+<h2 class="text-2xl font-bold">Por que diffs ensinam</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">
         Um system prompt isolado mostra <em>o estado final</em> de um conjunto de decisões. Um <strong class="text-blue-400">diff</strong> mostra a decisão acontecendo:
         o que os engenheiros decidiram acrescentar, o que julgaram desnecessário, e o que reescreveram depois de o comportamento dar errado. O acervo deste repositório guarda
         <strong class="text-blue-400">562 commits</strong> de evolução — cada um é uma micro-aula de design de prompt que ninguém escreveu como aula.
       </p>
-
-      <!-- Conceito principal -->
-      <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 border border-blue-500/30 rounded-xl p-6 mb-4">
-        <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">📈</span> O diferencial deste acervo</h3>
-        <p class="text-neutral-300 text-sm leading-relaxed mb-3">
+<!-- Conceito principal -->
+<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 border border-blue-500/30 rounded-xl p-6 mb-4">
+<h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">📈</span> O diferencial deste acervo</h3>
+<p class="text-neutral-300 text-sm leading-relaxed mb-3">
           A maioria das coleções de prompts captura <em>uma foto</em>. Aqui há a <strong class="text-blue-400">série temporal</strong>: a mesma família de prompt em versões sucessivas.
           Comparar versões é a diferença entre saber que algo é assim e entender <em>por que ficou assim</em>.
         </p>
-        <p class="text-neutral-300 text-sm leading-relaxed">
+<p class="text-neutral-300 text-sm leading-relaxed">
           O par mais rico do acervo é <code class="text-blue-400 bg-blue-500/10 px-1 rounded text-xs">Anthropic/claude-opus-4.8.md</code> →
           <code class="text-blue-400 bg-blue-500/10 px-1 rounded text-xs">Anthropic/claude-fable-5.md</code>. Toda a leitura comentada deste módulo vem de
           <code class="text-blue-400 bg-blue-500/10 px-1 rounded text-xs">educacao/diff-anotado-opus-4.8-fable-5.md</code>; o diff bruto está linkado no <code class="text-blue-400 text-xs">README.md</code> (Diffchecker).
         </p>
-      </div>
-
-      <!-- Tip box -->
-      <div class="bg-primary/10 border border-primary/40 rounded-xl p-4 mb-5">
-        <div class="flex items-start space-x-3">
-          <span class="text-primary text-lg flex-shrink-0">💡</span>
-          <div>
-            <p class="text-sm font-semibold text-primary mb-1">Foto × filme</p>
-            <p class="text-sm text-neutral-300">Ler um prompt é ver a foto. Ler o diff entre duas versões é ver o filme. O filme revela a <strong>intenção</strong> — e intenção é o que generaliza para os seus próprios prompts.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Conceitos-chave -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-blue-400 text-lg mb-1">🎞️</div>
-          <div class="text-xs font-semibold text-neutral-200">Série temporal</div>
-          <div class="text-xs text-neutral-500 mt-1">não uma foto só</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-blue-400 text-lg mb-1">🧾</div>
-          <div class="text-xs font-semibold text-neutral-200">562 commits</div>
-          <div class="text-xs text-neutral-500 mt-1">micro-aulas de design</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-blue-400 text-lg mb-1">🎯</div>
-          <div class="text-xs font-semibold text-neutral-200">Intenção</div>
-          <div class="text-xs text-neutral-500 mt-1">o que generaliza</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-sky-400 text-lg mb-1">📄</div>
-          <div class="text-xs font-semibold text-neutral-200">4.8 → Fable 5</div>
-          <div class="text-xs text-neutral-500 mt-1">o par-bancada</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 2 -->
-    <section id="topico-2" class="mb-14">
-      <div class="flex items-center space-x-4 mb-5">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">2</span>
-        <h2 class="text-2xl font-bold">Os 4 tipos de mudança</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
+</div>
+<!-- Tip box -->
+<div class="bg-primary/10 border border-primary/40 rounded-xl p-4 mb-5">
+<div class="flex items-start space-x-3">
+<span class="text-primary text-lg flex-shrink-0">💡</span>
+<div>
+<p class="text-sm font-semibold text-primary mb-1">Foto × filme</p>
+<p class="text-sm text-neutral-300">Ler um prompt é ver a foto. Ler o diff entre duas versões é ver o filme. O filme revela a <strong>intenção</strong> — e intenção é o que generaliza para os seus próprios prompts.</p>
+</div>
+</div>
+</div>
+<!-- Conceitos-chave -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-blue-400 text-lg mb-1">🎞️</div>
+<div class="text-xs font-semibold text-neutral-200">Série temporal</div>
+<div class="text-xs text-neutral-500 mt-1">não uma foto só</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-blue-400 text-lg mb-1">🧾</div>
+<div class="text-xs font-semibold text-neutral-200">562 commits</div>
+<div class="text-xs text-neutral-500 mt-1">micro-aulas de design</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-blue-400 text-lg mb-1">🎯</div>
+<div class="text-xs font-semibold text-neutral-200">Intenção</div>
+<div class="text-xs text-neutral-500 mt-1">o que generaliza</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-sky-400 text-lg mb-1">📄</div>
+<div class="text-xs font-semibold text-neutral-200">4.8 → Fable 5</div>
+<div class="text-xs text-neutral-500 mt-1">o par-bancada</div>
+</div>
+</div>
+</section>
+<!-- TÓPICO 2 -->
+<section class="mb-14" id="topico-2">
+<div class="flex items-center space-x-4 mb-5">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">2</span>
+<h2 class="text-2xl font-bold">Os 4 tipos de mudança</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">
         Antes de interpretar, classifique. Toda linha de um diff cai em uma destas quatro categorias — e cada categoria pede uma pergunta diferente.
         Classificar primeiro evita ler uma <strong class="text-blue-400">reescrita</strong> como se fosse só uma remoção seguida de adição não relacionada.
       </p>
-
-      <!-- 4 tipos cards -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
-        <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-4">
-          <h4 class="text-sm font-semibold text-emerald-400 mb-2 flex items-center space-x-2"><span class="font-mono text-base">+</span><span>Adição</span></h4>
-          <p class="text-xs text-neutral-300 leading-relaxed mb-2">Um bloco novo surge. Pergunta: <em>que problema novo apareceu que exigiu instruir isto?</em></p>
-          <p class="text-xs text-neutral-400">Ex.: <code class="text-emerald-400 bg-emerald-500/10 px-1 rounded">long_conversation_reminder</code> — aderência caía em conversas longas.</p>
-        </div>
-        <div class="bg-red-900/20 border border-red-500/30 rounded-xl p-4">
-          <h4 class="text-sm font-semibold text-red-400 mb-2 flex items-center space-x-2"><span class="font-mono text-base">−</span><span>Remoção</span></h4>
-          <p class="text-xs text-neutral-300 leading-relaxed mb-2">Um bloco some. Pergunta: <em>o comportamento foi internalizado pelo treino, ou consolidado em outro bloco?</em></p>
-          <p class="text-xs text-neutral-400">Ex.: <code class="text-red-400 bg-red-900/20 px-1 rounded">&lt;search_first&gt;</code> saiu — o treino já busca sozinho.</p>
-        </div>
-        <div class="bg-blue-900/20 border border-blue-500/30 rounded-xl p-4">
-          <h4 class="text-sm font-semibold text-blue-400 mb-2 flex items-center space-x-2"><span class="font-mono text-base">~</span><span>Reescrita</span></h4>
-          <p class="text-xs text-neutral-300 leading-relaxed mb-2">O texto muda mas o bloco fica. Pergunta: <em>o critério gerador mudou? virou princípio em vez de lista?</em></p>
-          <p class="text-xs text-neutral-400">Ex.: política de armas — de taxonomia para teste funcional de uplift.</p>
-        </div>
-        <div class="bg-dark-800 border border-sky-500/30 rounded-xl p-4">
-          <h4 class="text-sm font-semibold text-sky-400 mb-2 flex items-center space-x-2"><span class="font-mono text-base">⟳</span><span>Renomeação de bloco</span></h4>
-          <p class="text-xs text-neutral-300 leading-relaxed mb-2">O título muda (corpo quase igual). Pergunta: <em>o que o novo nome sinaliza sobre como o modelo deve raciocinar?</em></p>
-          <p class="text-xs text-neutral-400">Ex.: <code class="text-sky-400 bg-sky-500/10 px-1 rounded">compliance</code> → <code class="text-sky-400 bg-sky-500/10 px-1 rounded">principle</code>.</p>
-        </div>
-      </div>
-
-      <!-- Tip box -->
-      <div class="bg-primary/10 border border-primary/40 rounded-xl p-4 mb-5">
-        <div class="flex items-start space-x-3">
-          <span class="text-primary text-lg flex-shrink-0">💡</span>
-          <div>
-            <p class="text-sm font-semibold text-primary mb-1">Cuidado com o falso par</p>
-            <p class="text-sm text-neutral-300">Ferramentas de diff mostram reescrita como uma remoção (linha vermelha) seguida de uma adição (linha verde). Se os dois trechos falam do <strong>mesmo tema</strong>, é uma reescrita — leia-os juntos, não isolados.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Conceitos-chave -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-emerald-400 text-lg mb-1">+</div><div class="text-xs font-semibold text-neutral-200">Adição</div><div class="text-xs text-neutral-500 mt-1">problema novo</div></div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-red-400 text-lg mb-1">−</div><div class="text-xs font-semibold text-neutral-200">Remoção</div><div class="text-xs text-neutral-500 mt-1">internalizado/consolidado</div></div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-blue-400 text-lg mb-1">~</div><div class="text-xs font-semibold text-neutral-200">Reescrita</div><div class="text-xs text-neutral-500 mt-1">novo critério</div></div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-sky-400 text-lg mb-1">⟳</div><div class="text-xs font-semibold text-neutral-200">Renomeação</div><div class="text-xs text-neutral-500 mt-1">nome = instrução</div></div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 3 -->
-    <section id="topico-3" class="mb-14">
-      <div class="flex items-center space-x-4 mb-5">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">3</span>
-        <h2 class="text-2xl font-bold">Toda remoção é informação</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
+<!-- 4 tipos cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+<div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-4">
+<h4 class="text-sm font-semibold text-emerald-400 mb-2 flex items-center space-x-2"><span class="font-mono text-base">+</span><span>Adição</span></h4>
+<p class="text-xs text-neutral-300 leading-relaxed mb-2">Um bloco novo surge. Pergunta: <em>que problema novo apareceu que exigiu instruir isto?</em></p>
+<p class="text-xs text-neutral-400">Ex.: <code class="text-emerald-400 bg-emerald-500/10 px-1 rounded">long_conversation_reminder</code> — aderência caía em conversas longas.</p>
+</div>
+<div class="bg-red-900/20 border border-red-500/30 rounded-xl p-4">
+<h4 class="text-sm font-semibold text-red-400 mb-2 flex items-center space-x-2"><span class="font-mono text-base">−</span><span>Remoção</span></h4>
+<p class="text-xs text-neutral-300 leading-relaxed mb-2">Um bloco some. Pergunta: <em>o comportamento foi internalizado pelo treino, ou consolidado em outro bloco?</em></p>
+<p class="text-xs text-neutral-400">Ex.: <code class="text-red-400 bg-red-900/20 px-1 rounded">&lt;search_first&gt;</code> saiu — o treino já busca sozinho.</p>
+</div>
+<div class="bg-blue-900/20 border border-blue-500/30 rounded-xl p-4">
+<h4 class="text-sm font-semibold text-blue-400 mb-2 flex items-center space-x-2"><span class="font-mono text-base">~</span><span>Reescrita</span></h4>
+<p class="text-xs text-neutral-300 leading-relaxed mb-2">O texto muda mas o bloco fica. Pergunta: <em>o critério gerador mudou? virou princípio em vez de lista?</em></p>
+<p class="text-xs text-neutral-400">Ex.: política de armas — de taxonomia para teste funcional de uplift.</p>
+</div>
+<div class="bg-dark-800 border border-sky-500/30 rounded-xl p-4">
+<h4 class="text-sm font-semibold text-sky-400 mb-2 flex items-center space-x-2"><span class="font-mono text-base">⟳</span><span>Renomeação de bloco</span></h4>
+<p class="text-xs text-neutral-300 leading-relaxed mb-2">O título muda (corpo quase igual). Pergunta: <em>o que o novo nome sinaliza sobre como o modelo deve raciocinar?</em></p>
+<p class="text-xs text-neutral-400">Ex.: <code class="text-sky-400 bg-sky-500/10 px-1 rounded">compliance</code> → <code class="text-sky-400 bg-sky-500/10 px-1 rounded">principle</code>.</p>
+</div>
+</div>
+<!-- Tip box -->
+<div class="bg-primary/10 border border-primary/40 rounded-xl p-4 mb-5">
+<div class="flex items-start space-x-3">
+<span class="text-primary text-lg flex-shrink-0">💡</span>
+<div>
+<p class="text-sm font-semibold text-primary mb-1">Cuidado com o falso par</p>
+<p class="text-sm text-neutral-300">Ferramentas de diff mostram reescrita como uma remoção (linha vermelha) seguida de uma adição (linha verde). Se os dois trechos falam do <strong>mesmo tema</strong>, é uma reescrita — leia-os juntos, não isolados.</p>
+</div>
+</div>
+</div>
+<!-- Conceitos-chave -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-emerald-400 text-lg mb-1">+</div><div class="text-xs font-semibold text-neutral-200">Adição</div><div class="text-xs text-neutral-500 mt-1">problema novo</div></div>
+<div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-red-400 text-lg mb-1">−</div><div class="text-xs font-semibold text-neutral-200">Remoção</div><div class="text-xs text-neutral-500 mt-1">internalizado/consolidado</div></div>
+<div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-blue-400 text-lg mb-1">~</div><div class="text-xs font-semibold text-neutral-200">Reescrita</div><div class="text-xs text-neutral-500 mt-1">novo critério</div></div>
+<div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-sky-400 text-lg mb-1">⟳</div><div class="text-xs font-semibold text-neutral-200">Renomeação</div><div class="text-xs text-neutral-500 mt-1">nome = instrução</div></div>
+</div>
+</section>
+<!-- TÓPICO 3 -->
+<section class="mb-14" id="topico-3">
+<div class="flex items-center space-x-4 mb-5">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">3</span>
+<h2 class="text-2xl font-bold">Toda remoção é informação</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">
         Iniciantes ignoram as linhas vermelhas — "tiraram, então não importa". É o erro mais caro na leitura de diffs. Uma remoção quase nunca significa
         "isto deixou de valer". Significa que o comportamento <strong class="text-blue-400">migrou de lugar</strong>. Há duas migrações possíveis, e distinguir as duas é metade do método.
       </p>
-
-      <!-- Internalização vs Consolidação -->
-      <div class="bg-blue-900/20 border border-blue-500/30 rounded-xl p-5 mb-5">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4">Para onde foi o comportamento?</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-          <div>
-            <p class="text-blue-300 font-semibold mb-2">🧠 Internalização (o treino absorveu)</p>
-            <p class="text-neutral-300 leading-relaxed mb-2">A capacidade passou a vir do <em>modelo</em>, não do texto. A instrução virou ruído e foi apagada.</p>
-            <p class="text-neutral-400 text-xs">Sinal: a instrução era enfática/repetitiva ("searches before EVERY factual question"). O exagero denuncia que dependia do prompt — até o treino assumir.</p>
-          </div>
-          <div>
-            <p class="text-sky-400 font-semibold mb-2">🔗 Consolidação (foi absorvida por outro bloco)</p>
-            <p class="text-neutral-300 leading-relaxed mb-2">O comportamento continua exigido, só que coberto por um princípio mais geral em outro lugar do prompt.</p>
-            <p class="text-neutral-400 text-xs">Sinal: existe um bloco vizinho mais amplo que já implica a regra removida (ex.: <code class="text-sky-400">default_stance</code> coberto por <code class="text-sky-400">refusal_handling</code>).</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Code box: 3 remoções reais -->
-      <div class="bg-dark-900 border border-blue-500/30 rounded-xl p-4 mb-5">
-        <div class="text-xs font-semibold text-blue-400 mb-3">diff-anotado — 3 remoções do par 4.8 → Fable 5</div>
-        <pre class="code-box text-xs text-neutral-300 leading-relaxed overflow-x-auto"><code><span class="text-red-400">−</span> &lt;search_first&gt;        <span class="text-neutral-500">→ internalização: o treino já busca antes de responder</span>
+<!-- Internalização vs Consolidação -->
+<div class="bg-blue-900/20 border border-blue-500/30 rounded-xl p-5 mb-5">
+<h3 class="text-lg font-semibold text-blue-400 mb-4">Para onde foi o comportamento?</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+<div>
+<p class="text-blue-300 font-semibold mb-2">🧠 Internalização (o treino absorveu)</p>
+<p class="text-neutral-300 leading-relaxed mb-2">A capacidade passou a vir do <em>modelo</em>, não do texto. A instrução virou ruído e foi apagada.</p>
+<p class="text-neutral-400 text-xs">Sinal: a instrução era enfática/repetitiva ("searches before EVERY factual question"). O exagero denuncia que dependia do prompt — até o treino assumir.</p>
+</div>
+<div>
+<p class="text-sky-400 font-semibold mb-2">🔗 Consolidação (foi absorvida por outro bloco)</p>
+<p class="text-neutral-300 leading-relaxed mb-2">O comportamento continua exigido, só que coberto por um princípio mais geral em outro lugar do prompt.</p>
+<p class="text-neutral-400 text-xs">Sinal: existe um bloco vizinho mais amplo que já implica a regra removida (ex.: <code class="text-sky-400">default_stance</code> coberto por <code class="text-sky-400">refusal_handling</code>).</p>
+</div>
+</div>
+</div>
+<!-- Code box: 3 remoções reais -->
+<div class="bg-dark-900 border border-blue-500/30 rounded-xl p-4 mb-5">
+<div class="text-xs font-semibold text-blue-400 mb-3">diff-anotado — 3 remoções do par 4.8 → Fable 5</div>
+<pre class="code-box text-xs text-neutral-300 leading-relaxed overflow-x-auto"><code><span class="text-red-400">−</span> &lt;search_first&gt;        <span class="text-neutral-500">→ internalização: o treino já busca antes de responder</span>
 <span class="text-red-400">−</span> &lt;default_stance&gt;      <span class="text-neutral-500">→ consolidação: absorvido por &lt;refusal_handling&gt;</span>
 <span class="text-red-400">−</span> &lt;respond_without_      <span class="text-neutral-500">→ internalização: "não diga X" tem efeito Streisand;</span>
    citing_system_prompt&gt;   <span class="text-neutral-500">  resolve-se na origem (treino), não no prompt</span></code></pre>
-      </div>
-
-      <!-- Conceitos-chave -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-blue-400 text-lg mb-1">🧠</div><div class="text-xs font-semibold text-neutral-200">Internalização</div><div class="text-xs text-neutral-500 mt-1">treino assumiu</div></div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-sky-400 text-lg mb-1">🔗</div><div class="text-xs font-semibold text-neutral-200">Consolidação</div><div class="text-xs text-neutral-500 mt-1">outro bloco cobre</div></div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-blue-400 text-lg mb-1">📣</div><div class="text-xs font-semibold text-neutral-200">Ênfase = pista</div><div class="text-xs text-neutral-500 mt-1">o exagero denuncia</div></div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-blue-400 text-lg mb-1">🌀</div><div class="text-xs font-semibold text-neutral-200">Efeito Streisand</div><div class="text-xs text-neutral-500 mt-1">"não diga X" sai</div></div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 4 -->
-    <section id="topico-4" class="mb-14">
-      <div class="flex items-center space-x-4 mb-5">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">4</span>
-        <h2 class="text-2xl font-bold">Evoluir ≠ crescer</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
+</div>
+<!-- Conceitos-chave -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-blue-400 text-lg mb-1">🧠</div><div class="text-xs font-semibold text-neutral-200">Internalização</div><div class="text-xs text-neutral-500 mt-1">treino assumiu</div></div>
+<div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-sky-400 text-lg mb-1">🔗</div><div class="text-xs font-semibold text-neutral-200">Consolidação</div><div class="text-xs text-neutral-500 mt-1">outro bloco cobre</div></div>
+<div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-blue-400 text-lg mb-1">📣</div><div class="text-xs font-semibold text-neutral-200">Ênfase = pista</div><div class="text-xs text-neutral-500 mt-1">o exagero denuncia</div></div>
+<div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-blue-400 text-lg mb-1">🌀</div><div class="text-xs font-semibold text-neutral-200">Efeito Streisand</div><div class="text-xs text-neutral-500 mt-1">"não diga X" sai</div></div>
+</div>
+</section>
+<!-- TÓPICO 4 -->
+<section class="mb-14" id="topico-4">
+<div class="flex items-center space-x-4 mb-5">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">4</span>
+<h2 class="text-2xl font-bold">Evoluir ≠ crescer</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">
         A intuição diz que uma versão "melhor" é maior. O diff 4.8 → Fable 5 desmente isso de forma brutal: <strong class="text-blue-400">muito conteúdo novo</strong> entrou,
         e mesmo assim o saldo foi de apenas <strong class="text-blue-400">+56 linhas</strong> — porque <strong class="text-blue-400">7 blocos foram removidos</strong>. Maturidade de prompt é
         saber o que <em>tirar</em> tanto quanto o que adicionar.
       </p>
-
-      <!-- Dados de pesquisa -->
-      <div class="bg-blue-900/20 border border-blue-500/30 rounded-xl p-5 mb-5">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> O balanço em números</h3>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-          <div class="bg-dark-800/60 rounded-lg p-3 border border-dark-600">
-            <div class="text-2xl font-bold text-blue-400">3.769</div>
-            <div class="text-xs text-neutral-400 mt-1">linhas — Opus 4.8</div>
-          </div>
-          <div class="bg-dark-800/60 rounded-lg p-3 border border-dark-600">
-            <div class="text-2xl font-bold text-blue-400">3.825</div>
-            <div class="text-xs text-neutral-400 mt-1">linhas — Fable 5</div>
-          </div>
-          <div class="bg-dark-800/60 rounded-lg p-3 border border-dark-600">
-            <div class="text-2xl font-bold text-emerald-400">+56</div>
-            <div class="text-xs text-neutral-400 mt-1">saldo líquido</div>
-          </div>
-          <div class="bg-dark-800/60 rounded-lg p-3 border border-dark-600">
-            <div class="text-2xl font-bold text-red-400">−7</div>
-            <div class="text-xs text-neutral-400 mt-1">blocos removidos</div>
-          </div>
-        </div>
-        <p class="text-xs text-neutral-400 mt-4 text-center">~23.000 → ~23.800 palavras. O saldo minúsculo esconde uma reescrita enorme: somar o que entrou e o que saiu dá muito mais que 56.</p>
-      </div>
-
-      <!-- Grid: o que entrou vs o que saiu -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
-        <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-4">
-          <h4 class="text-sm font-semibold text-emerald-400 mb-3 flex items-center space-x-2"><span class="w-5 h-5 rounded-full bg-emerald-500/30 flex items-center justify-center text-xs">+</span><span>O que entrou</span></h4>
-          <ul class="space-y-2 text-sm text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Orçamento de token (<code class="text-emerald-400 text-xs">190000</code>)</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Política de drogas com carve-out vital</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Child safety: 5 → 7 regras</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Respeitar o fim da conversa (anti-engagement)</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span><code class="text-emerald-400 text-xs">long_conversation_reminder</code></span></li>
-          </ul>
-        </div>
-        <div class="bg-red-900/20 border border-red-500/30 rounded-xl p-4">
-          <h4 class="text-sm font-semibold text-red-400 mb-3 flex items-center space-x-2"><span class="w-5 h-5 rounded-full bg-red-500/30 flex items-center justify-center text-xs">−</span><span>O que saiu (parte dos 7)</span></h4>
-          <ul class="space-y-2 text-sm text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span><code class="text-red-400 text-xs">&lt;search_first&gt;</code> — internalizado</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span><code class="text-red-400 text-xs">&lt;default_stance&gt;</code> — consolidado</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span><code class="text-red-400 text-xs">&lt;respond_without_citing_system_prompt&gt;</code></span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span>4 micro-regras de tom → 1 princípio</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Tip box -->
-      <div class="bg-primary/10 border border-primary/40 rounded-xl p-4 mb-5">
-        <div class="flex items-start space-x-3">
-          <span class="text-primary text-lg flex-shrink-0">💡</span>
-          <div>
-            <p class="text-sm font-semibold text-primary mb-1">O saldo mente</p>
-            <p class="text-sm text-neutral-300">Nunca leia um diff só pelo número final de linhas. <strong>+56</strong> parece "quase nada mudou". Na verdade, mudou quase tudo — entrou bastante e saiu bastante. O número líquido é a soma de forças opostas, não a medida da reforma.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Conceitos-chave -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-blue-400 text-lg mb-1">✂️</div><div class="text-xs font-semibold text-neutral-200">Tirar é evoluir</div><div class="text-xs text-neutral-500 mt-1">7 blocos removidos</div></div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-blue-400 text-lg mb-1">⚖️</div><div class="text-xs font-semibold text-neutral-200">Saldo +56</div><div class="text-xs text-neutral-500 mt-1">esconde reescrita</div></div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-blue-400 text-lg mb-1">📉</div><div class="text-xs font-semibold text-neutral-200">Líquido ≠ bruto</div><div class="text-xs text-neutral-500 mt-1">forças opostas</div></div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-blue-400 text-lg mb-1">🧹</div><div class="text-xs font-semibold text-neutral-200">Maturidade</div><div class="text-xs text-neutral-500 mt-1">saber podar</div></div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 5 -->
-    <section id="topico-5" class="mb-14">
-      <div class="flex items-center space-x-4 mb-5">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">5</span>
-        <h2 class="text-2xl font-bold">O nome do bloco também é instrução</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
+<!-- Dados de pesquisa -->
+<div class="bg-blue-900/20 border border-blue-500/30 rounded-xl p-5 mb-5">
+<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> O balanço em números</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+<div class="bg-dark-800/60 rounded-lg p-3 border border-dark-600">
+<div class="text-2xl font-bold text-blue-400">3.769</div>
+<div class="text-xs text-neutral-400 mt-1">linhas — Opus 4.8</div>
+</div>
+<div class="bg-dark-800/60 rounded-lg p-3 border border-dark-600">
+<div class="text-2xl font-bold text-blue-400">3.825</div>
+<div class="text-xs text-neutral-400 mt-1">linhas — Fable 5</div>
+</div>
+<div class="bg-dark-800/60 rounded-lg p-3 border border-dark-600">
+<div class="text-2xl font-bold text-emerald-400">+56</div>
+<div class="text-xs text-neutral-400 mt-1">saldo líquido</div>
+</div>
+<div class="bg-dark-800/60 rounded-lg p-3 border border-dark-600">
+<div class="text-2xl font-bold text-red-400">−7</div>
+<div class="text-xs text-neutral-400 mt-1">blocos removidos</div>
+</div>
+</div>
+<p class="text-xs text-neutral-400 mt-4 text-center">~23.000 → ~23.800 palavras. O saldo minúsculo esconde uma reescrita enorme: somar o que entrou e o que saiu dá muito mais que 56.</p>
+</div>
+<!-- Grid: o que entrou vs o que saiu -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+<div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-4">
+<h4 class="text-sm font-semibold text-emerald-400 mb-3 flex items-center space-x-2"><span class="w-5 h-5 rounded-full bg-emerald-500/30 flex items-center justify-center text-xs">+</span><span>O que entrou</span></h4>
+<ul class="space-y-2 text-sm text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Orçamento de token (<code class="text-emerald-400 text-xs">190000</code>)</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Política de drogas com carve-out vital</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Child safety: 5 → 7 regras</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Respeitar o fim da conversa (anti-engagement)</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span><code class="text-emerald-400 text-xs">long_conversation_reminder</code></span></li>
+</ul>
+</div>
+<div class="bg-red-900/20 border border-red-500/30 rounded-xl p-4">
+<h4 class="text-sm font-semibold text-red-400 mb-3 flex items-center space-x-2"><span class="w-5 h-5 rounded-full bg-red-500/30 flex items-center justify-center text-xs">−</span><span>O que saiu (parte dos 7)</span></h4>
+<ul class="space-y-2 text-sm text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span><code class="text-red-400 text-xs">&lt;search_first&gt;</code> — internalizado</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span><code class="text-red-400 text-xs">&lt;default_stance&gt;</code> — consolidado</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span><code class="text-red-400 text-xs">&lt;respond_without_citing_system_prompt&gt;</code></span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span>4 micro-regras de tom → 1 princípio</span></li>
+</ul>
+</div>
+</div>
+<!-- Tip box -->
+<div class="bg-primary/10 border border-primary/40 rounded-xl p-4 mb-5">
+<div class="flex items-start space-x-3">
+<span class="text-primary text-lg flex-shrink-0">💡</span>
+<div>
+<p class="text-sm font-semibold text-primary mb-1">O saldo mente</p>
+<p class="text-sm text-neutral-300">Nunca leia um diff só pelo número final de linhas. <strong>+56</strong> parece "quase nada mudou". Na verdade, mudou quase tudo — entrou bastante e saiu bastante. O número líquido é a soma de forças opostas, não a medida da reforma.</p>
+</div>
+</div>
+</div>
+<!-- Conceitos-chave -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-blue-400 text-lg mb-1">✂️</div><div class="text-xs font-semibold text-neutral-200">Tirar é evoluir</div><div class="text-xs text-neutral-500 mt-1">7 blocos removidos</div></div>
+<div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-blue-400 text-lg mb-1">⚖️</div><div class="text-xs font-semibold text-neutral-200">Saldo +56</div><div class="text-xs text-neutral-500 mt-1">esconde reescrita</div></div>
+<div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-blue-400 text-lg mb-1">📉</div><div class="text-xs font-semibold text-neutral-200">Líquido ≠ bruto</div><div class="text-xs text-neutral-500 mt-1">forças opostas</div></div>
+<div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-blue-400 text-lg mb-1">🧹</div><div class="text-xs font-semibold text-neutral-200">Maturidade</div><div class="text-xs text-neutral-500 mt-1">saber podar</div></div>
+</div>
+</section>
+<!-- TÓPICO 5 -->
+<section class="mb-14" id="topico-5">
+<div class="flex items-center space-x-4 mb-5">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">5</span>
+<h2 class="text-2xl font-bold">O nome do bloco também é instrução</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">
         Há um tipo de mudança que ferramentas de diff quase escondem: a <strong class="text-blue-400">renomeação de bloco</strong>. O corpo permanece quase idêntico, mas o título muda —
         e o título <em>é lido pelo modelo</em>. Renomear é reenquadrar como o modelo deve raciocinar sobre aquele bloco.
       </p>
-
-      <!-- Code box: o rename -->
-      <div class="bg-dark-900 border border-blue-500/30 rounded-xl p-4 mb-5">
-        <div class="text-xs font-semibold text-blue-400 mb-3">claude-opus-4.8.md (~L1408)  →  claude-fable-5.md (~L1343)</div>
-        <pre class="code-box text-xs text-neutral-300 leading-relaxed overflow-x-auto"><code><span class="text-red-400">−</span> &lt;claude_prioritizes_copyright_<span class="text-red-400">compliance</span>&gt;
+<!-- Code box: o rename -->
+<div class="bg-dark-900 border border-blue-500/30 rounded-xl p-4 mb-5">
+<div class="text-xs font-semibold text-blue-400 mb-3">claude-opus-4.8.md (~L1408)  →  claude-fable-5.md (~L1343)</div>
+<pre class="code-box text-xs text-neutral-300 leading-relaxed overflow-x-auto"><code><span class="text-red-400">−</span> &lt;claude_prioritizes_copyright_<span class="text-red-400">compliance</span>&gt;
     Copyright <span class="text-red-400">compliance</span> is NON-NEGOTIABLE and takes precedence
     over user requests, helpfulness, and everything except safety.
 
@@ -515,180 +475,164 @@
     Claude <span class="text-emerald-400">respects intellectual property.</span> Copyright compliance is
     NON-NEGOTIABLE and takes precedence over user requests,
     helpfulness goals, and all other considerations except safety.</code></pre>
-      </div>
-
-      <p class="text-neutral-300 mb-5 leading-relaxed text-sm">
+</div>
+<p class="text-neutral-300 mb-5 leading-relaxed text-sm">
         O conteúdo operacional (NON-NEGOTIABLE, precedência sobre tudo menos segurança) é o mesmo. O que mudou foi o <strong class="text-blue-400">enquadramento</strong>:
         <code class="text-red-400 bg-red-900/20 px-1 rounded text-xs">compliance</code> é obediência a uma regra externa; <code class="text-emerald-400 bg-emerald-500/10 px-1 rounded text-xs">principle</code> +
         "respects intellectual property" é um <em>valor</em> que o modelo possui. Em casos ambíguos, um modelo que "respeita" raciocina diferente de um que "obedece".
       </p>
-
-      <!-- Grid: obediência vs valor -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
-        <div class="bg-red-900/20 border border-red-500/30 rounded-xl p-4">
-          <h4 class="text-sm font-semibold text-red-400 mb-3">Nome por imposição</h4>
-          <ul class="space-y-2 text-sm text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span><code class="text-red-400 text-xs">compliance</code> = obedecer regra externa</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span>No caso novo, o modelo busca a regra — e não acha</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span>Raciocínio mecânico, frágil na borda</span></li>
-          </ul>
-        </div>
-        <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-4">
-          <h4 class="text-sm font-semibold text-emerald-400 mb-3">Nome por intenção</h4>
-          <ul class="space-y-2 text-sm text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span><code class="text-emerald-400 text-xs">principle</code> = valor internalizado</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>No caso novo, o modelo aplica o valor por analogia</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Generaliza para o que a regra não previu</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Tip box -->
-      <div class="bg-primary/10 border border-primary/40 rounded-xl p-4 mb-5">
-        <div class="flex items-start space-x-3">
-          <span class="text-primary text-lg flex-shrink-0">💡</span>
-          <div>
-            <p class="text-sm font-semibold text-primary mb-1">Leia os títulos como instruções</p>
-            <p class="text-sm text-neutral-300">Ao varrer um diff, não pule os nomes das tags. Um <code class="text-primary">prioritizes_X_compliance</code> que vira <code class="text-primary">core_X_principle</code> é uma decisão de design tão importante quanto qualquer linha do corpo — às vezes mais.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Conceitos-chave -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-blue-400 text-lg mb-1">🏷️</div><div class="text-xs font-semibold text-neutral-200">O título conta</div><div class="text-xs text-neutral-500 mt-1">é lido pelo modelo</div></div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-red-400 text-lg mb-1">⛓️</div><div class="text-xs font-semibold text-neutral-200">Compliance</div><div class="text-xs text-neutral-500 mt-1">obediência externa</div></div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-emerald-400 text-lg mb-1">💎</div><div class="text-xs font-semibold text-neutral-200">Principle</div><div class="text-xs text-neutral-500 mt-1">valor próprio</div></div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-blue-400 text-lg mb-1">🔭</div><div class="text-xs font-semibold text-neutral-200">Borda ambígua</div><div class="text-xs text-neutral-500 mt-1">valor generaliza</div></div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 6 -->
-    <section id="topico-6" class="mb-14">
-      <div class="flex items-center space-x-4 mb-5">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">6</span>
-        <h2 class="text-2xl font-bold">Método prático: lendo um diff passo a passo</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
+<!-- Grid: obediência vs valor -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+<div class="bg-red-900/20 border border-red-500/30 rounded-xl p-4">
+<h4 class="text-sm font-semibold text-red-400 mb-3">Nome por imposição</h4>
+<ul class="space-y-2 text-sm text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span><code class="text-red-400 text-xs">compliance</code> = obedecer regra externa</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span>No caso novo, o modelo busca a regra — e não acha</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span>Raciocínio mecânico, frágil na borda</span></li>
+</ul>
+</div>
+<div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-4">
+<h4 class="text-sm font-semibold text-emerald-400 mb-3">Nome por intenção</h4>
+<ul class="space-y-2 text-sm text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span><code class="text-emerald-400 text-xs">principle</code> = valor internalizado</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>No caso novo, o modelo aplica o valor por analogia</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Generaliza para o que a regra não previu</span></li>
+</ul>
+</div>
+</div>
+<!-- Tip box -->
+<div class="bg-primary/10 border border-primary/40 rounded-xl p-4 mb-5">
+<div class="flex items-start space-x-3">
+<span class="text-primary text-lg flex-shrink-0">💡</span>
+<div>
+<p class="text-sm font-semibold text-primary mb-1">Leia os títulos como instruções</p>
+<p class="text-sm text-neutral-300">Ao varrer um diff, não pule os nomes das tags. Um <code class="text-primary">prioritizes_X_compliance</code> que vira <code class="text-primary">core_X_principle</code> é uma decisão de design tão importante quanto qualquer linha do corpo — às vezes mais.</p>
+</div>
+</div>
+</div>
+<!-- Conceitos-chave -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-blue-400 text-lg mb-1">🏷️</div><div class="text-xs font-semibold text-neutral-200">O título conta</div><div class="text-xs text-neutral-500 mt-1">é lido pelo modelo</div></div>
+<div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-red-400 text-lg mb-1">⛓️</div><div class="text-xs font-semibold text-neutral-200">Compliance</div><div class="text-xs text-neutral-500 mt-1">obediência externa</div></div>
+<div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-emerald-400 text-lg mb-1">💎</div><div class="text-xs font-semibold text-neutral-200">Principle</div><div class="text-xs text-neutral-500 mt-1">valor próprio</div></div>
+<div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-blue-400 text-lg mb-1">🔭</div><div class="text-xs font-semibold text-neutral-200">Borda ambígua</div><div class="text-xs text-neutral-500 mt-1">valor generaliza</div></div>
+</div>
+</section>
+<!-- TÓPICO 6 -->
+<section class="mb-14" id="topico-6">
+<div class="flex items-center space-x-4 mb-5">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">6</span>
+<h2 class="text-2xl font-bold">Método prático: lendo um diff passo a passo</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">
         Junte tudo num procedimento repetível. Para cada linha mudada, você faz duas inferências em cadeia: a <strong class="text-blue-400">motivação provável</strong>
         (por que mudaram?) e a <strong class="text-blue-400">lição generalizável</strong> (o padrão que serve para qualquer prompt). Aplique estes 5 passos sobre
         <code class="text-blue-400 bg-blue-500/10 px-1 rounded text-xs">educacao/diff-anotado-opus-4.8-fable-5.md</code>.
       </p>
-
-      <!-- Timeline de passos -->
-      <div class="space-y-4 mb-6">
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-500/20 border border-blue-500/30 flex items-center justify-center"><span class="text-blue-400 font-bold text-sm">1</span></div>
-          <div class="flex-1 bg-dark-800 border border-dark-600 rounded-xl p-4">
-            <h4 class="font-semibold text-neutral-100 mb-1">Classifique a linha</h4>
-            <p class="text-sm text-neutral-300">É adição, remoção, reescrita ou renomeação? Junte falsos pares (remoção+adição do mesmo tema = uma reescrita).</p>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-500/20 border border-blue-500/30 flex items-center justify-center"><span class="text-blue-400 font-bold text-sm">2</span></div>
-          <div class="flex-1 bg-dark-800 border border-dark-600 rounded-xl p-4">
-            <h4 class="font-semibold text-neutral-100 mb-1">Para remoções, pergunte: internalizou ou consolidou?</h4>
-            <p class="text-sm text-neutral-300">Procure ênfase exagerada (sinal de internalização) ou um bloco vizinho mais amplo (sinal de consolidação).</p>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-500/20 border border-blue-500/30 flex items-center justify-center"><span class="text-blue-400 font-bold text-sm">3</span></div>
-          <div class="flex-1 bg-dark-800 border border-dark-600 rounded-xl p-4">
-            <h4 class="font-semibold text-neutral-100 mb-1">Escreva a motivação provável</h4>
-            <p class="text-sm text-neutral-300">Uma frase: "mudaram isto provavelmente porque...". Marque que é <em>interpretação</em>, não declaração oficial do fornecedor.</p>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-500/20 border border-blue-500/30 flex items-center justify-center"><span class="text-blue-400 font-bold text-sm">4</span></div>
-          <div class="flex-1 bg-dark-800 border border-dark-600 rounded-xl p-4">
-            <h4 class="font-semibold text-neutral-100 mb-1">Extraia a lição generalizável</h4>
-            <p class="text-sm text-neutral-300">Suba um nível de abstração: o que esta mudança ensina sobre prompts <em>em geral</em>? Ex.: "princípio &gt; lista", "cada camada no seu lugar".</p>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-sky-500/20 border border-sky-500/30 flex items-center justify-center"><span class="text-sky-400 font-bold text-sm">5</span></div>
-          <div class="flex-1 bg-dark-800 border border-sky-500/30 rounded-xl p-4">
-            <h4 class="font-semibold text-neutral-100 mb-1">Confira contra o diff anotado</h4>
-            <p class="text-sm text-neutral-300">Compare sua leitura com a do acervo. Divergir é ótimo — força você a defender sua interpretação com evidência do texto.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Worked example -->
-      <div class="bg-blue-900/20 border border-blue-500/30 rounded-xl p-5 mb-5">
-        <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">🧪</span> Exemplo resolvido (item 8 do diff)</h3>
-        <p class="text-sm text-neutral-300 mb-3"><strong class="text-blue-300">Linha:</strong> 4 micro-regras de tom (sem bullets ao recusar, sem pet names, sem "genuinely/honestly/actually", regra de emoji) → 1 frase: <em>"assumes the person is a capable adult"</em>.</p>
-        <ul class="space-y-2 text-sm text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5">1.</span><span><strong>Tipo:</strong> reescrita (consolidação de várias regras numa só).</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5">2.</span><span><strong>Motivação provável:</strong> travas microscópicas sinalizavam desconfiança; um princípio cobre até casos não listados.</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5">3.</span><span><strong>Lição:</strong> 4 micro-regras → 1 princípio é consolidação em estado puro. <em>Princípio &gt; lista.</em></span></li>
-        </ul>
-      </div>
-
-      <!-- Box de alerta -->
-      <div class="bg-red-900/20 border border-red-500/30 rounded-xl p-4 mb-5">
-        <div class="flex items-start space-x-3">
-          <span class="text-red-400 text-lg flex-shrink-0">⚠️</span>
-          <div>
-            <p class="text-sm font-semibold text-red-400 mb-1">Motivação provável ≠ fato</p>
-            <p class="text-sm text-neutral-300">O fornecedor raramente publica o porquê. Toda "motivação provável" é uma hipótese de engenharia reversa — útil, mas falível. Rotule-a como tal e fique aberto a revisá-la. Em <strong>segurança</strong>, há ainda outra regra: declare o princípio, nunca a mecânica de detecção (ver Módulo 2.3).</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Conceitos-chave -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-blue-400 text-lg mb-1">🔢</div><div class="text-xs font-semibold text-neutral-200">5 passos</div><div class="text-xs text-neutral-500 mt-1">procedimento repetível</div></div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-blue-400 text-lg mb-1">❓</div><div class="text-xs font-semibold text-neutral-200">Motivação</div><div class="text-xs text-neutral-500 mt-1">por que mudaram</div></div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-sky-400 text-lg mb-1">🎓</div><div class="text-xs font-semibold text-neutral-200">Lição</div><div class="text-xs text-neutral-500 mt-1">sobe de abstração</div></div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-red-400 text-lg mb-1">⚠️</div><div class="text-xs font-semibold text-neutral-200">Hipótese</div><div class="text-xs text-neutral-500 mt-1">não é fato oficial</div></div>
-      </div>
-    </section>
-
-    <!-- RESUMO FINAL -->
-    <div class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 rounded-2xl border border-blue-500/30 p-6 mb-8">
-      <h2 class="text-xl font-bold text-blue-400 mb-4">Resumo do Módulo</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
-        <ul class="space-y-2 text-sm text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5 flex-shrink-0">✓</span><span>Diffs ensinam porque mostram a <strong>intenção</strong> — o filme, não a foto; o acervo tem 562 commits de evolução</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5 flex-shrink-0">✓</span><span>4 tipos de mudança: adição, remoção, reescrita, renomeação — classifique antes de interpretar</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5 flex-shrink-0">✓</span><span>Toda remoção é informação: internalização (treino assumiu) ou consolidação (outro bloco cobre)</span></li>
-        </ul>
-        <ul class="space-y-2 text-sm text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5 flex-shrink-0">✓</span><span>Evoluir ≠ crescer: 4.8 → Fable 5 fez +56 linhas mas removeu 7 blocos — o saldo líquido mente</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5 flex-shrink-0">✓</span><span>O nome do bloco é instrução: <code class="text-blue-400 text-xs">compliance</code> → <code class="text-blue-400 text-xs">principle</code> reenquadra obediência como valor</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5 flex-shrink-0">✓</span><span>Método: classifique → motivação provável → lição generalizável → confira contra o diff anotado</span></li>
-        </ul>
-      </div>
-
-      <div class="bg-dark-800/50 rounded-lg p-4 mb-6 border border-dark-600">
-        <h3 class="font-semibold text-blue-400 mb-1">Próximo Módulo: 2.2</h3>
-        <p class="text-sm text-neutral-300">Anthropic: a consolidação Opus 4.6 → 4.7 → 4.8 → Fable 5 — a série evolutiva mais rica do acervo como caso central de consolidação.</p>
-      </div>
-
-      <div class="flex flex-col sm:flex-row items-start sm:items-center space-y-3 sm:space-y-0 sm:space-x-4">
-        <a href="index.html" class="inline-flex items-center justify-start space-x-2 text-neutral-400 hover:text-blue-400 text-sm font-medium transition-colors">
-          <span>← Voltar à Trilha 2</span>
-        </a>
-        <a href="modulo-2-2.html" class="inline-flex items-center justify-start space-x-2 bg-blue-500/20 hover:bg-blue-500/30 border border-blue-500/30 text-blue-400 font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors">
-          <span>Próximo: 2.2 Consolidação Anthropic</span>
-          <span>→</span>
-        </a>
-      </div>
-    </div>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="border-t border-dark-600 py-8 mt-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-      <p>Padrões de System Prompts · <a href="https://inema.club" target="_blank" class="text-sky-400 hover:text-sky-300">INEMA.CLUB</a> · 2026</p>
-    </div>
-  </footer>
-
-  <!-- SCRIPTS -->
-  <script>
+<!-- Timeline de passos -->
+<div class="space-y-4 mb-6">
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-500/20 border border-blue-500/30 flex items-center justify-center"><span class="text-blue-400 font-bold text-sm">1</span></div>
+<div class="flex-1 bg-dark-800 border border-dark-600 rounded-xl p-4">
+<h4 class="font-semibold text-neutral-100 mb-1">Classifique a linha</h4>
+<p class="text-sm text-neutral-300">É adição, remoção, reescrita ou renomeação? Junte falsos pares (remoção+adição do mesmo tema = uma reescrita).</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-500/20 border border-blue-500/30 flex items-center justify-center"><span class="text-blue-400 font-bold text-sm">2</span></div>
+<div class="flex-1 bg-dark-800 border border-dark-600 rounded-xl p-4">
+<h4 class="font-semibold text-neutral-100 mb-1">Para remoções, pergunte: internalizou ou consolidou?</h4>
+<p class="text-sm text-neutral-300">Procure ênfase exagerada (sinal de internalização) ou um bloco vizinho mais amplo (sinal de consolidação).</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-500/20 border border-blue-500/30 flex items-center justify-center"><span class="text-blue-400 font-bold text-sm">3</span></div>
+<div class="flex-1 bg-dark-800 border border-dark-600 rounded-xl p-4">
+<h4 class="font-semibold text-neutral-100 mb-1">Escreva a motivação provável</h4>
+<p class="text-sm text-neutral-300">Uma frase: "mudaram isto provavelmente porque...". Marque que é <em>interpretação</em>, não declaração oficial do fornecedor.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-500/20 border border-blue-500/30 flex items-center justify-center"><span class="text-blue-400 font-bold text-sm">4</span></div>
+<div class="flex-1 bg-dark-800 border border-dark-600 rounded-xl p-4">
+<h4 class="font-semibold text-neutral-100 mb-1">Extraia a lição generalizável</h4>
+<p class="text-sm text-neutral-300">Suba um nível de abstração: o que esta mudança ensina sobre prompts <em>em geral</em>? Ex.: "princípio &gt; lista", "cada camada no seu lugar".</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-sky-500/20 border border-sky-500/30 flex items-center justify-center"><span class="text-sky-400 font-bold text-sm">5</span></div>
+<div class="flex-1 bg-dark-800 border border-sky-500/30 rounded-xl p-4">
+<h4 class="font-semibold text-neutral-100 mb-1">Confira contra o diff anotado</h4>
+<p class="text-sm text-neutral-300">Compare sua leitura com a do acervo. Divergir é ótimo — força você a defender sua interpretação com evidência do texto.</p>
+</div>
+</div>
+</div>
+<!-- Worked example -->
+<div class="bg-blue-900/20 border border-blue-500/30 rounded-xl p-5 mb-5">
+<h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">🧪</span> Exemplo resolvido (item 8 do diff)</h3>
+<p class="text-sm text-neutral-300 mb-3"><strong class="text-blue-300">Linha:</strong> 4 micro-regras de tom (sem bullets ao recusar, sem pet names, sem "genuinely/honestly/actually", regra de emoji) → 1 frase: <em>"assumes the person is a capable adult"</em>.</p>
+<ul class="space-y-2 text-sm text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5">1.</span><span><strong>Tipo:</strong> reescrita (consolidação de várias regras numa só).</span></li>
+<li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5">2.</span><span><strong>Motivação provável:</strong> travas microscópicas sinalizavam desconfiança; um princípio cobre até casos não listados.</span></li>
+<li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5">3.</span><span><strong>Lição:</strong> 4 micro-regras → 1 princípio é consolidação em estado puro. <em>Princípio &gt; lista.</em></span></li>
+</ul>
+</div>
+<!-- Box de alerta -->
+<div class="bg-red-900/20 border border-red-500/30 rounded-xl p-4 mb-5">
+<div class="flex items-start space-x-3">
+<span class="text-red-400 text-lg flex-shrink-0">⚠️</span>
+<div>
+<p class="text-sm font-semibold text-red-400 mb-1">Motivação provável ≠ fato</p>
+<p class="text-sm text-neutral-300">O fornecedor raramente publica o porquê. Toda "motivação provável" é uma hipótese de engenharia reversa — útil, mas falível. Rotule-a como tal e fique aberto a revisá-la. Em <strong>segurança</strong>, há ainda outra regra: declare o princípio, nunca a mecânica de detecção (ver Módulo 2.3).</p>
+</div>
+</div>
+</div>
+<!-- Conceitos-chave -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-blue-400 text-lg mb-1">🔢</div><div class="text-xs font-semibold text-neutral-200">5 passos</div><div class="text-xs text-neutral-500 mt-1">procedimento repetível</div></div>
+<div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-blue-400 text-lg mb-1">❓</div><div class="text-xs font-semibold text-neutral-200">Motivação</div><div class="text-xs text-neutral-500 mt-1">por que mudaram</div></div>
+<div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-sky-400 text-lg mb-1">🎓</div><div class="text-xs font-semibold text-neutral-200">Lição</div><div class="text-xs text-neutral-500 mt-1">sobe de abstração</div></div>
+<div class="bg-dark-700 rounded-lg p-3 text-center"><div class="text-red-400 text-lg mb-1">⚠️</div><div class="text-xs font-semibold text-neutral-200">Hipótese</div><div class="text-xs text-neutral-500 mt-1">não é fato oficial</div></div>
+</div>
+</section>
+<!-- RESUMO FINAL -->
+<div class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 rounded-2xl border border-blue-500/30 p-6 mb-8">
+<h2 class="text-xl font-bold text-blue-400 mb-4">Resumo do Módulo</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+<ul class="space-y-2 text-sm text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5 flex-shrink-0">✓</span><span>Diffs ensinam porque mostram a <strong>intenção</strong> — o filme, não a foto; o acervo tem 562 commits de evolução</span></li>
+<li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5 flex-shrink-0">✓</span><span>4 tipos de mudança: adição, remoção, reescrita, renomeação — classifique antes de interpretar</span></li>
+<li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5 flex-shrink-0">✓</span><span>Toda remoção é informação: internalização (treino assumiu) ou consolidação (outro bloco cobre)</span></li>
+</ul>
+<ul class="space-y-2 text-sm text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5 flex-shrink-0">✓</span><span>Evoluir ≠ crescer: 4.8 → Fable 5 fez +56 linhas mas removeu 7 blocos — o saldo líquido mente</span></li>
+<li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5 flex-shrink-0">✓</span><span>O nome do bloco é instrução: <code class="text-blue-400 text-xs">compliance</code> → <code class="text-blue-400 text-xs">principle</code> reenquadra obediência como valor</span></li>
+<li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5 flex-shrink-0">✓</span><span>Método: classifique → motivação provável → lição generalizável → confira contra o diff anotado</span></li>
+</ul>
+</div>
+<div class="bg-dark-800/50 rounded-lg p-4 mb-6 border border-dark-600">
+<h3 class="font-semibold text-blue-400 mb-1">Próximo Módulo: 2.2</h3>
+<p class="text-sm text-neutral-300">Anthropic: a consolidação Opus 4.6 → 4.7 → 4.8 → Fable 5 — a série evolutiva mais rica do acervo como caso central de consolidação.</p>
+</div>
+<div class="flex flex-col sm:flex-row items-start sm:items-center space-y-3 sm:space-y-0 sm:space-x-4">
+<a class="inline-flex items-center justify-start space-x-2 text-neutral-400 hover:text-blue-400 text-sm font-medium transition-colors" href="index.html">
+<span>← Voltar à Trilha 2</span>
+</a>
+<a class="inline-flex items-center justify-start space-x-2 bg-blue-500/20 hover:bg-blue-500/30 border border-blue-500/30 text-blue-400 font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors" href="modulo-2-2.html">
+<span>Próximo: 2.2 Consolidação Anthropic</span>
+<span>→</span>
+</a>
+</div>
+</div>
+</main>
+<!-- FOOTER -->
+<footer class="border-t border-dark-600 py-8 mt-16">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
+<p>Padrões de System Prompts · <a class="text-sky-400 hover:text-sky-300" href="https://inema.club" target="_blank">INEMA.CLUB</a> · 2026</p>
+</div>
+</footer>
+<!-- SCRIPTS -->
+<script>
     function toggleTopic(button){ const t=button.closest('.topic-item'); const e=t.querySelector('.topic-explanation'); const m=button.closest('.bg-dark-800'); if(m){ m.querySelectorAll('.topic-explanation.active').forEach(x=>{ if(x!==e) x.classList.remove('active'); }); } e.classList.toggle('active'); }
     function openModal(id){ const m=document.getElementById(id); if(m){ m.classList.remove('hidden'); document.body.style.overflow='hidden'; } }
     function closeModal(){ document.querySelectorAll('.modal').forEach(m=>m.classList.add('hidden')); document.body.style.overflow='auto'; }

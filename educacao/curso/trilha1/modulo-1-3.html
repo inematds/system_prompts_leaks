@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark">
+
+<html class="dark" lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>1.3 Padrões Comportamentais | System Prompts Leaks</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>1.3 Padrões Comportamentais | System Prompts Leaks</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
@@ -18,8 +19,8 @@
       }
     }
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
     body { font-family: 'Inter', sans-serif; }
     .topic-explanation { display: none; }
     .topic-explanation.active { display: block; }
@@ -99,474 +100,434 @@
     /* code boxes */
     .code-box { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace; }
   </style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-  <!-- NAVIGATION -->
-  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-14">
-        <!-- Logo + INEMA.CLUB -->
-        <div class="flex items-center space-x-3">
-          <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300 transition-colors">
-            <span class="text-xl">📜</span>
-            <span class="font-bold text-base hidden sm:inline">System Prompts</span>
-          </a>
-          <span class="text-neutral-600 hidden sm:inline">|</span>
-          <a href="https://inema.club" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium transition-colors">INEMA.CLUB</a>
-        </div>
-
-        <!-- Trilha + Módulos + Theme Toggle -->
-        <div class="flex items-center space-x-1 sm:space-x-2">
-          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Anatomia</span></a>
-          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-medium text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Evolução</span></a>
-          <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-medium text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Filosofias</span></a>
-          <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-medium text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Construir</span></a>
-
-          <!-- Theme Toggle -->
-          <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1">
-            <svg id="theme-toggle-dark-icon" class="hidden w-4 h-4 text-neutral-300" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-            </svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-4 h-4 text-neutral-300" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- MAIN CONTENT -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-
-    <!-- Breadcrumb -->
-    <div class="flex items-center space-x-2 text-sm text-neutral-500 mb-6">
-      <a href="../../index.html" class="hover:text-emerald-400 transition-colors">Início</a>
-      <span>/</span>
-      <a href="index.html" class="hover:text-emerald-400 transition-colors">Trilha 1</a>
-      <span>/</span>
-      <span class="text-emerald-400">Módulo 1.3</span>
-    </div>
-
-    <!-- Header do Módulo -->
-    <div class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 rounded-2xl border border-emerald-500/30 p-6 sm:p-8 mb-8">
-      <div class="flex items-start space-x-4">
-        <div class="flex-shrink-0 w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-2xl">
+<link href="https://inematds.github.io/system_prompts_leaks/educacao/curso/trilha1/modulo-1-3.html" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/system_prompts_leaks/en/educacao/curso/trilha1/modulo-1-3.html" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/system_prompts_leaks/es/educacao/curso/trilha1/modulo-1-3.html" hreflang="es" rel="alternate"/></head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-1-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="../../../en/educacao/curso/trilha1/modulo-1-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../../es/educacao/curso/trilha1/modulo-1-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<!-- NAVIGATION -->
+<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-14">
+<!-- Logo + INEMA.CLUB -->
+<div class="flex items-center space-x-3">
+<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300 transition-colors" href="../../index.html">
+<span class="text-xl">📜</span>
+<span class="font-bold text-base hidden sm:inline">System Prompts</span>
+</a>
+<span class="text-neutral-600 hidden sm:inline">|</span>
+<a class="text-sky-400 hover:text-sky-300 text-sm font-medium transition-colors" href="https://inema.club" target="_blank">INEMA.CLUB</a>
+</div>
+<!-- Trilha + Módulos + Theme Toggle -->
+<div class="flex items-center space-x-1 sm:space-x-2">
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30" href="index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Anatomia</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-medium text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Evolução</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-medium text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Filosofias</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-medium text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Construir</span></a>
+<!-- Theme Toggle -->
+<button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle">
+<svg class="hidden w-4 h-4 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20">
+<path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+</svg>
+<svg class="hidden w-4 h-4 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</div>
+</div>
+</nav>
+<!-- MAIN CONTENT -->
+<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<!-- Breadcrumb -->
+<div class="flex items-center space-x-2 text-sm text-neutral-500 mb-6">
+<a class="hover:text-emerald-400 transition-colors" href="../../index.html">Início</a>
+<span>/</span>
+<a class="hover:text-emerald-400 transition-colors" href="index.html">Trilha 1</a>
+<span>/</span>
+<span class="text-emerald-400">Módulo 1.3</span>
+</div>
+<!-- Header do Módulo -->
+<div class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 rounded-2xl border border-emerald-500/30 p-6 sm:p-8 mb-8">
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-2xl">
           🗣️
         </div>
-        <div class="flex-1 min-w-0">
-          <div class="flex items-center space-x-3 mb-2">
-            <span class="text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-1 rounded-full uppercase tracking-wider">MÓDULO 1.3</span>
-            <span class="text-xs text-neutral-500">Trilha 1 — Anatomia</span>
-          </div>
-          <h1 class="text-2xl font-bold text-neutral-100 mb-2">🗣️ Padrões Comportamentais</h1>
-          <p class="text-neutral-300 leading-relaxed">
+<div class="flex-1 min-w-0">
+<div class="flex items-center space-x-3 mb-2">
+<span class="text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-1 rounded-full uppercase tracking-wider">MÓDULO 1.3</span>
+<span class="text-xs text-neutral-500">Trilha 1 — Anatomia</span>
+</div>
+<h1 class="text-2xl font-bold text-neutral-100 mb-2">🗣️ Padrões Comportamentais</h1>
+<p class="text-neutral-300 leading-relaxed">
             Os 7 padrões que governam <strong class="text-emerald-400">como o modelo age e fala</strong> — não como o prompt é estruturado, mas como ele se comporta.
             Da regra com porquê ao princípio consolidado, é aqui que aparece a tese central do curso: <strong class="text-emerald-400">regras viram princípios</strong>.
           </p>
-          <!-- Stats -->
-          <div class="flex flex-wrap gap-4 mt-4">
-            <div class="flex items-center space-x-1.5 text-sm text-neutral-400">
-              <span class="text-emerald-400">📋</span>
-              <span>8 tópicos</span>
-            </div>
-            <div class="flex items-center space-x-1.5 text-sm text-neutral-400">
-              <span class="text-emerald-400">⏱</span>
-              <span>~45 min</span>
-            </div>
-            <div class="flex items-center space-x-1.5 text-sm text-neutral-400">
-              <span class="text-emerald-400">🎯</span>
-              <span>Iniciante</span>
-            </div>
-            <div class="flex items-center space-x-1.5 text-sm text-neutral-400">
-              <span class="text-emerald-400">📖</span>
-              <span>Teoria</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SVG FUTURISTA: Regra seca vs Regra com porquê -->
-    <div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-4 mb-10 overflow-hidden">
-      <svg viewBox="0 0 960 380" class="w-full h-auto" role="img" aria-label="Diagrama: uma regra seca 'never X' só cobre o caso previsto e quebra em casos novos, enquanto a mesma regra com justificativa (porquê) ramifica e generaliza para casos não previstos, convergindo num princípio">
-        <defs>
-          <linearGradient id="m13-grad-em" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#10b981"/>
-          </linearGradient>
-          <filter id="m13-glow" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="1.8" result="b"/>
-            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
-          <pattern id="m13-grid" width="28" height="28" patternUnits="userSpaceOnUse">
-            <circle cx="1.2" cy="1.2" r="1.2" fill="#34d399" opacity="0.10"/>
-          </pattern>
-          <marker id="m13-ah" markerWidth="9" markerHeight="9" refX="6.5" refY="4.5" orient="auto">
-            <path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#34d399"/>
-          </marker>
-          <marker id="m13-ahr" markerWidth="9" markerHeight="9" refX="6.5" refY="4.5" orient="auto">
-            <path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#f87171"/>
-          </marker>
-        </defs>
-
-        <!-- Background grid -->
-        <rect x="0" y="0" width="960" height="380" fill="url(#m13-grid)" rx="16"/>
-
-        <!-- Divisória vertical -->
-        <line x1="480" y1="40" x2="480" y2="340" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="7,6" opacity="0.4"/>
-
-        <!-- LADO ESQUERDO: regra seca -->
-        <text x="240" y="32" text-anchor="middle" fill="#f87171" font-family="Inter,sans-serif" font-size="13" font-weight="600">REGRA SECA — "never X"</text>
-
-        <rect x="120" y="58" width="240" height="58" rx="12" fill="#26201a" stroke="#9ca3af" stroke-width="2"/>
-        <text x="240" y="84" text-anchor="middle" fill="#e5e7eb" font-family="Inter,sans-serif" font-size="13" font-weight="600">Never use NEDA helpline</text>
-        <text x="240" y="103" text-anchor="middle" fill="#9ca3af" font-family="Inter,sans-serif" font-size="11">proibição sem motivo</text>
-
-        <!-- seta única para baixo -->
-        <line x1="240" y1="116" x2="240" y2="150" stroke="#f87171" stroke-width="1.8" marker-end="url(#m13-ahr)" opacity="0.75"/>
-
-        <rect x="150" y="152" width="180" height="42" rx="10" fill="#2a0f16" stroke="#f87171" stroke-width="2"/>
-        <text x="240" y="178" text-anchor="middle" fill="#fca5a5" font-family="Inter,sans-serif" font-size="12">caso previsto ✓</text>
-
-        <!-- casos novos quebram -->
-        <line x1="180" y1="194" x2="152" y2="244" stroke="#f87171" stroke-width="1.6" stroke-dasharray="5,4" opacity="0.55"/>
-        <line x1="300" y1="194" x2="330" y2="244" stroke="#f87171" stroke-width="1.6" stroke-dasharray="5,4" opacity="0.55"/>
-        <rect x="92" y="246" width="120" height="40" rx="9" fill="#1f2937" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4,4"/>
-        <text x="152" y="271" text-anchor="middle" fill="#fca5a5" font-family="Inter,sans-serif" font-size="11">caso novo ✗</text>
-        <rect x="270" y="246" width="120" height="40" rx="9" fill="#1f2937" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4,4"/>
-        <text x="330" y="271" text-anchor="middle" fill="#fca5a5" font-family="Inter,sans-serif" font-size="11">caso novo ✗</text>
-        <text x="240" y="318" text-anchor="middle" fill="#f87171" font-family="Inter,sans-serif" font-size="11" opacity="0.85">obedece a letra, viola o espírito</text>
-
-        <!-- LADO DIREITO: regra com porquê -->
-        <text x="720" y="32" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="13" font-weight="600">REGRA COM PORQUÊ — "X because Y"</text>
-
-        <g filter="url(#m13-glow)">
-          <rect x="600" y="58" width="240" height="58" rx="12" fill="#0e2018" stroke="url(#m13-grad-em)" stroke-width="2"/>
-        </g>
-        <text x="720" y="82" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="12.5" font-weight="600">Direct to Alliance helpline</text>
-        <text x="720" y="101" text-anchor="middle" fill="#9ad6ff" font-family="Inter,sans-serif" font-size="10.5">because NEDA was disconnected</text>
-
-        <!-- ramifica para 3 -->
-        <g fill="none" stroke="#34d399" stroke-width="1.8" opacity="0.6">
-          <path d="M720,116 C720,134 600,134 600,150" marker-end="url(#m13-ah)"/>
-          <path d="M720,116 L720,150" marker-end="url(#m13-ah)"/>
-          <path d="M720,116 C720,134 840,134 840,150" marker-end="url(#m13-ah)"/>
-        </g>
-
-        <g font-family="Inter,sans-serif" font-size="11">
-          <g class="wf-a"><rect x="540" y="152" width="120" height="40" rx="9" fill="#0e1b26" stroke="#38bdf8" stroke-width="1.8"/><text x="600" y="177" text-anchor="middle" fill="#bfe6ff">caso previsto ✓</text></g>
-          <g class="wf-a"><rect x="660" y="152" width="120" height="40" rx="9" fill="#0e1b26" stroke="#38bdf8" stroke-width="1.8"/><text x="720" y="177" text-anchor="middle" fill="#bfe6ff">caso novo ✓</text></g>
-          <g class="wf-a"><rect x="780" y="152" width="120" height="40" rx="9" fill="#0e1b26" stroke="#38bdf8" stroke-width="1.8"/><text x="840" y="177" text-anchor="middle" fill="#bfe6ff">caso novo ✓</text></g>
-        </g>
-
-        <!-- convergem num princípio -->
-        <g fill="none" stroke="#34d399" stroke-width="1.8" opacity="0.55">
-          <path d="M600,192 C600,222 720,222 720,250" marker-end="url(#m13-ah)"/>
-          <path d="M720,192 L720,250" marker-end="url(#m13-ah)"/>
-          <path d="M840,192 C840,222 720,222 720,250" marker-end="url(#m13-ah)"/>
-        </g>
-        <g filter="url(#m13-glow)">
-          <rect x="620" y="252" width="200" height="44" rx="11" fill="#0e2018" stroke="url(#m13-grad-em)" stroke-width="2"/>
-        </g>
-        <text x="720" y="279" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="12.5" font-weight="600">princípio que generaliza</text>
-        <text x="720" y="318" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="11" opacity="0.85">a justificativa é o "código-fonte" da regra</text>
-      </svg>
-    </div>
-
-    <!-- CONTEÚDO DETALHADO -->
-    <h2 class="text-2xl font-bold mb-6">Conteúdo detalhado</h2>
-
-    <!-- TÓPICO 1 -->
-    <section id="topico-1" class="mb-14">
-      <div class="flex items-center space-x-4 mb-5">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">1</span>
-        <h2 class="text-2xl font-bold">Comportamento sobre forma</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
+<!-- Stats -->
+<div class="flex flex-wrap gap-4 mt-4">
+<div class="flex items-center space-x-1.5 text-sm text-neutral-400">
+<span class="text-emerald-400">📋</span>
+<span>8 tópicos</span>
+</div>
+<div class="flex items-center space-x-1.5 text-sm text-neutral-400">
+<span class="text-emerald-400">⏱</span>
+<span>~45 min</span>
+</div>
+<div class="flex items-center space-x-1.5 text-sm text-neutral-400">
+<span class="text-emerald-400">🎯</span>
+<span>Iniciante</span>
+</div>
+<div class="flex items-center space-x-1.5 text-sm text-neutral-400">
+<span class="text-emerald-400">📖</span>
+<span>Teoria</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SVG FUTURISTA: Regra seca vs Regra com porquê -->
+<div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-4 mb-10 overflow-hidden">
+<svg aria-label="Diagrama: uma regra seca 'never X' só cobre o caso previsto e quebra em casos novos, enquanto a mesma regra com justificativa (porquê) ramifica e generaliza para casos não previstos, convergindo num princípio" class="w-full h-auto" role="img" viewbox="0 0 960 380">
+<defs>
+<lineargradient id="m13-grad-em" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop>
+</lineargradient>
+<filter height="180%" id="m13-glow" width="180%" x="-40%" y="-40%">
+<fegaussianblur result="b" stddeviation="1.8"></fegaussianblur>
+<femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge>
+</filter>
+<pattern height="28" id="m13-grid" patternunits="userSpaceOnUse" width="28">
+<circle cx="1.2" cy="1.2" fill="#34d399" opacity="0.10" r="1.2"></circle>
+</pattern>
+<marker id="m13-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5">
+<path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#34d399"></path>
+</marker>
+<marker id="m13-ahr" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5">
+<path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#f87171"></path>
+</marker>
+</defs>
+<!-- Background grid -->
+<rect fill="url(#m13-grid)" height="380" rx="16" width="960" x="0" y="0"></rect>
+<!-- Divisória vertical -->
+<line opacity="0.4" stroke="#9ca3af" stroke-dasharray="7,6" stroke-width="1.2" x1="480" x2="480" y1="40" y2="340"></line>
+<!-- LADO ESQUERDO: regra seca -->
+<text fill="#f87171" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="240" y="32">REGRA SECA — "never X"</text>
+<rect fill="#26201a" height="58" rx="12" stroke="#9ca3af" stroke-width="2" width="240" x="120" y="58"></rect>
+<text fill="#e5e7eb" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="240" y="84">Never use NEDA helpline</text>
+<text fill="#9ca3af" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="240" y="103">proibição sem motivo</text>
+<!-- seta única para baixo -->
+<line marker-end="url(#m13-ahr)" opacity="0.75" stroke="#f87171" stroke-width="1.8" x1="240" x2="240" y1="116" y2="150"></line>
+<rect fill="#2a0f16" height="42" rx="10" stroke="#f87171" stroke-width="2" width="180" x="150" y="152"></rect>
+<text fill="#fca5a5" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="240" y="178">caso previsto ✓</text>
+<!-- casos novos quebram -->
+<line opacity="0.55" stroke="#f87171" stroke-dasharray="5,4" stroke-width="1.6" x1="180" x2="152" y1="194" y2="244"></line>
+<line opacity="0.55" stroke="#f87171" stroke-dasharray="5,4" stroke-width="1.6" x1="300" x2="330" y1="194" y2="244"></line>
+<rect fill="#1f2937" height="40" rx="9" stroke="#f87171" stroke-dasharray="4,4" stroke-width="1.5" width="120" x="92" y="246"></rect>
+<text fill="#fca5a5" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="152" y="271">caso novo ✗</text>
+<rect fill="#1f2937" height="40" rx="9" stroke="#f87171" stroke-dasharray="4,4" stroke-width="1.5" width="120" x="270" y="246"></rect>
+<text fill="#fca5a5" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="330" y="271">caso novo ✗</text>
+<text fill="#f87171" font-family="Inter,sans-serif" font-size="11" opacity="0.85" text-anchor="middle" x="240" y="318">obedece a letra, viola o espírito</text>
+<!-- LADO DIREITO: regra com porquê -->
+<text fill="#34d399" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="720" y="32">REGRA COM PORQUÊ — "X because Y"</text>
+<g filter="url(#m13-glow)">
+<rect fill="#0e2018" height="58" rx="12" stroke="url(#m13-grad-em)" stroke-width="2" width="240" x="600" y="58"></rect>
+</g>
+<text fill="#34d399" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" x="720" y="82">Direct to Alliance helpline</text>
+<text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="720" y="101">because NEDA was disconnected</text>
+<!-- ramifica para 3 -->
+<g fill="none" opacity="0.6" stroke="#34d399" stroke-width="1.8">
+<path d="M720,116 C720,134 600,134 600,150" marker-end="url(#m13-ah)"></path>
+<path d="M720,116 L720,150" marker-end="url(#m13-ah)"></path>
+<path d="M720,116 C720,134 840,134 840,150" marker-end="url(#m13-ah)"></path>
+</g>
+<g font-family="Inter,sans-serif" font-size="11">
+<g class="wf-a"><rect fill="#0e1b26" height="40" rx="9" stroke="#38bdf8" stroke-width="1.8" width="120" x="540" y="152"></rect><text fill="#bfe6ff" text-anchor="middle" x="600" y="177">caso previsto ✓</text></g>
+<g class="wf-a"><rect fill="#0e1b26" height="40" rx="9" stroke="#38bdf8" stroke-width="1.8" width="120" x="660" y="152"></rect><text fill="#bfe6ff" text-anchor="middle" x="720" y="177">caso novo ✓</text></g>
+<g class="wf-a"><rect fill="#0e1b26" height="40" rx="9" stroke="#38bdf8" stroke-width="1.8" width="120" x="780" y="152"></rect><text fill="#bfe6ff" text-anchor="middle" x="840" y="177">caso novo ✓</text></g>
+</g>
+<!-- convergem num princípio -->
+<g fill="none" opacity="0.55" stroke="#34d399" stroke-width="1.8">
+<path d="M600,192 C600,222 720,222 720,250" marker-end="url(#m13-ah)"></path>
+<path d="M720,192 L720,250" marker-end="url(#m13-ah)"></path>
+<path d="M840,192 C840,222 720,222 720,250" marker-end="url(#m13-ah)"></path>
+</g>
+<g filter="url(#m13-glow)">
+<rect fill="#0e2018" height="44" rx="11" stroke="url(#m13-grad-em)" stroke-width="2" width="200" x="620" y="252"></rect>
+</g>
+<text fill="#34d399" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" x="720" y="279">princípio que generaliza</text>
+<text fill="#34d399" font-family="Inter,sans-serif" font-size="11" opacity="0.85" text-anchor="middle" x="720" y="318">a justificativa é o "código-fonte" da regra</text>
+</svg>
+</div>
+<!-- CONTEÚDO DETALHADO -->
+<h2 class="text-2xl font-bold mb-6">Conteúdo detalhado</h2>
+<!-- TÓPICO 1 -->
+<section class="mb-14" id="topico-1">
+<div class="flex items-center space-x-4 mb-5">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">1</span>
+<h2 class="text-2xl font-bold">Comportamento sobre forma</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">
         No módulo 1.2 você catalogou os padrões <strong class="text-emerald-400">estruturais</strong> — como o prompt é organizado: blocos de identidade, compartimentos XML, lembretes de sistema.
         Este módulo muda o eixo. Os padrões <strong class="text-emerald-400">comportamentais</strong> não dizem onde a regra fica; dizem <em>como o modelo age e fala</em>:
         ele justifica, ele enfatiza, ele se contém, ele preserva, ele consolida.
       </p>
-
-      <!-- Conceito principal: a tese -->
-      <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-4">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-3 flex items-center">
-          <span class="mr-2">🧭</span> A tese central do curso aparece aqui
+<!-- Conceito principal: a tese -->
+<div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-4">
+<h3 class="text-lg font-semibold text-emerald-400 mb-3 flex items-center">
+<span class="mr-2">🧭</span> A tese central do curso aparece aqui
         </h3>
-        <p class="text-neutral-300 text-sm leading-relaxed mb-3">
+<p class="text-neutral-300 text-sm leading-relaxed mb-3">
           Prompts imaturos governam comportamento com <strong class="text-emerald-400">regras</strong>: listas de "never X", micro-travas, exceções acumuladas.
           Prompts maduros governam com <strong class="text-emerald-400">princípios</strong>: declarações de intenção que geram o comportamento certo em casos que ninguém previu.
         </p>
-        <p class="text-neutral-300 text-sm leading-relaxed">
+<p class="text-neutral-300 text-sm leading-relaxed">
           Os 7 padrões deste módulo formam uma escada: começam como mecânica (contraste ALWAYS/NEVER, regra por exemplo) e sobem até a postura
           (regra com porquê, princípio consolidado). Essa subida — de <span class="text-emerald-400">regra → princípio</span> — é a ponte para a Trilha 2, sobre a evolução dos prompts ao longo do tempo.
         </p>
-      </div>
-
-      <!-- Estruturais vs Comportamentais -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        <div class="bg-dark-800 border border-dark-600 rounded-xl p-5">
-          <h4 class="text-sm font-semibold text-neutral-200 mb-3 flex items-center space-x-2">
-            <span class="text-sky-400">🏗️</span><span>Estruturais (módulo 1.2)</span>
-          </h4>
-          <p class="text-neutral-400 text-sm mb-3">Respondem <em>onde fica</em> e <em>como é organizado</em>.</p>
-          <ul class="space-y-2 text-sm text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-sky-400 mt-0.5">•</span><span>Bloco de identidade na primeira linha</span></li>
-            <li class="flex items-start space-x-2"><span class="text-sky-400 mt-0.5">•</span><span>Compartimentos XML que isolam contexto</span></li>
-            <li class="flex items-start space-x-2"><span class="text-sky-400 mt-0.5">•</span><span>Lembrete de sistema injetado por turno</span></li>
-          </ul>
-        </div>
-        <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-5">
-          <h4 class="text-sm font-semibold text-emerald-400 mb-3 flex items-center space-x-2">
-            <span>🗣️</span><span>Comportamentais (este módulo)</span>
-          </h4>
-          <p class="text-neutral-400 text-sm mb-3">Respondem <em>como o modelo age e fala</em>.</p>
-          <ul class="space-y-2 text-sm text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Justifica a regra ("because…")</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Reserva ênfase (NEVER) ao inegociável</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Se contém, preserva fonte, consolida</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Conceitos-chave -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">🪜</div>
-          <div class="text-xs font-semibold text-neutral-200">Regra → princípio</div>
-          <div class="text-xs text-neutral-500 mt-1">a escada do módulo</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">🗣️</div>
-          <div class="text-xs font-semibold text-neutral-200">Como age e fala</div>
-          <div class="text-xs text-neutral-500 mt-1">não onde fica</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">🌉</div>
-          <div class="text-xs font-semibold text-neutral-200">Ponte p/ Trilha 2</div>
-          <div class="text-xs text-neutral-500 mt-1">evolução no tempo</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">7️⃣</div>
-          <div class="text-xs font-semibold text-neutral-200">7 padrões</div>
-          <div class="text-xs text-neutral-500 mt-1">mecânica → postura</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 2 -->
-    <section id="topico-2" class="mb-14">
-      <div class="flex items-center space-x-4 mb-5">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">2</span>
-        <h2 class="text-2xl font-bold">Regra com Porquê</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
+</div>
+<!-- Estruturais vs Comportamentais -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+<div class="bg-dark-800 border border-dark-600 rounded-xl p-5">
+<h4 class="text-sm font-semibold text-neutral-200 mb-3 flex items-center space-x-2">
+<span class="text-sky-400">🏗️</span><span>Estruturais (módulo 1.2)</span>
+</h4>
+<p class="text-neutral-400 text-sm mb-3">Respondem <em>onde fica</em> e <em>como é organizado</em>.</p>
+<ul class="space-y-2 text-sm text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-sky-400 mt-0.5">•</span><span>Bloco de identidade na primeira linha</span></li>
+<li class="flex items-start space-x-2"><span class="text-sky-400 mt-0.5">•</span><span>Compartimentos XML que isolam contexto</span></li>
+<li class="flex items-start space-x-2"><span class="text-sky-400 mt-0.5">•</span><span>Lembrete de sistema injetado por turno</span></li>
+</ul>
+</div>
+<div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-5">
+<h4 class="text-sm font-semibold text-emerald-400 mb-3 flex items-center space-x-2">
+<span>🗣️</span><span>Comportamentais (este módulo)</span>
+</h4>
+<p class="text-neutral-400 text-sm mb-3">Respondem <em>como o modelo age e fala</em>.</p>
+<ul class="space-y-2 text-sm text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Justifica a regra ("because…")</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Reserva ênfase (NEVER) ao inegociável</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Se contém, preserva fonte, consolida</span></li>
+</ul>
+</div>
+</div>
+<!-- Conceitos-chave -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">🪜</div>
+<div class="text-xs font-semibold text-neutral-200">Regra → princípio</div>
+<div class="text-xs text-neutral-500 mt-1">a escada do módulo</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">🗣️</div>
+<div class="text-xs font-semibold text-neutral-200">Como age e fala</div>
+<div class="text-xs text-neutral-500 mt-1">não onde fica</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">🌉</div>
+<div class="text-xs font-semibold text-neutral-200">Ponte p/ Trilha 2</div>
+<div class="text-xs text-neutral-500 mt-1">evolução no tempo</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">7️⃣</div>
+<div class="text-xs font-semibold text-neutral-200">7 padrões</div>
+<div class="text-xs text-neutral-500 mt-1">mecânica → postura</div>
+</div>
+</div>
+</section>
+<!-- TÓPICO 2 -->
+<section class="mb-14" id="topico-2">
+<div class="flex items-center space-x-4 mb-5">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">2</span>
+<h2 class="text-2xl font-bold">Regra com Porquê</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">
         Proibições secas falham em casos fora do script: o modelo não entende a <em>intenção</em> e ou contorna a regra em variações não previstas, ou a aplica de forma absurda onde não deveria.
         Anexar o porquê resolve isso — um modelo que entende a intenção <strong class="text-emerald-400">generaliza</strong>. A justificativa funciona como o "código-fonte" da regra, não só o binário compilado.
         <span class="text-neutral-400">Fonte: <code class="text-emerald-400 text-xs">educacao/fichas/03-regra-com-porque.md</code>.</span>
-      </p>
-
-      <!-- Exemplos reais -->
-      <div class="space-y-4 mb-6">
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
-            <span class="text-emerald-400 text-xs font-bold">01</span>
-          </div>
-          <div class="flex-1 bg-dark-800 border border-dark-600 rounded-xl p-4">
-            <div class="text-xs font-semibold text-emerald-400 mb-2">Anthropic — claude-fable-5.md (~linha 132)</div>
-            <blockquote class="bg-dark-900 border-l-2 border-emerald-500 rounded p-3 font-mono text-xs text-neutral-300 mb-2 code-box">
+</p>
+<!-- Exemplos reais -->
+<div class="space-y-4 mb-6">
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
+<span class="text-emerald-400 text-xs font-bold">01</span>
+</div>
+<div class="flex-1 bg-dark-800 border border-dark-600 rounded-xl p-4">
+<div class="text-xs font-semibold text-emerald-400 mb-2">Anthropic — claude-fable-5.md (~linha 132)</div>
+<blockquote class="bg-dark-900 border-l-2 border-emerald-500 rounded p-3 font-mono text-xs text-neutral-300 mb-2 code-box">
               …directs users to the National Alliance for Eating Disorders helpline instead of NEDA, <span class="text-emerald-400">because NEDA has been permanently disconnected</span>.
             </blockquote>
-            <p class="text-xs text-neutral-400">Sem o "because", o modelo trataria como preferência arbitrária e "corrigiria" para o recurso mais famoso. Com o porquê, entende que é questão factual.</p>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
-            <span class="text-emerald-400 text-xs font-bold">02</span>
-          </div>
-          <div class="flex-1 bg-dark-800 border border-dark-600 rounded-xl p-4">
-            <div class="text-xs font-semibold text-emerald-400 mb-2">OpenAI — gpt-5.5-instant.md (~linha 43)</div>
-            <blockquote class="bg-dark-900 border-l-2 border-emerald-500 rounded p-3 font-mono text-xs text-neutral-300 mb-2 code-box">
+<p class="text-xs text-neutral-400">Sem o "because", o modelo trataria como preferência arbitrária e "corrigiria" para o recurso mais famoso. Com o porquê, entende que é questão factual.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
+<span class="text-emerald-400 text-xs font-bold">02</span>
+</div>
+<div class="flex-1 bg-dark-800 border border-dark-600 rounded-xl p-4">
+<div class="text-xs font-semibold text-emerald-400 mb-2">OpenAI — gpt-5.5-instant.md (~linha 43)</div>
+<blockquote class="bg-dark-900 border-l-2 border-emerald-500 rounded p-3 font-mono text-xs text-neutral-300 mb-2 code-box">
               You must NEVER state you don't know a certain piece of personal information without calling <code>personal_context</code> first. <span class="text-emerald-400">It is the safe default way to ground your answers in the user's context.</span>
-            </blockquote>
-            <p class="text-xs text-neutral-400">A segunda frase transforma a proibição em política compreensível: "verificar antes de negar" é o princípio; a regra é só sua consequência.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Grid Never X vs Evita X porque Y -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
-        <div class="bg-red-900/20 border border-red-500/30 rounded-xl p-4">
-          <h4 class="text-sm font-semibold text-red-400 mb-3 flex items-center space-x-2">
-            <span class="w-5 h-5 rounded-full bg-red-500/30 flex items-center justify-center text-xs">✗</span>
-            <span>"Never X" (proibição sem porquê)</span>
-          </h4>
-          <ul class="space-y-2 text-sm text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span>Obedece à letra, viola o espírito</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span>Quebra em variações não previstas</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span>Aplica a regra onde não deveria</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span>Modelo não sabe quando flexibilizar</span></li>
-          </ul>
-        </div>
-        <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-4">
-          <h4 class="text-sm font-semibold text-emerald-400 mb-3 flex items-center space-x-2">
-            <span class="w-5 h-5 rounded-full bg-emerald-500/30 flex items-center justify-center text-xs">✓</span>
-            <span>"Evita X porque Y" (regra com porquê)</span>
-          </h4>
-          <ul class="space-y-2 text-sm text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Generaliza para casos novos</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Modelo entende a intenção</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Sabe quando a razão não se aplica</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Cresce com a capacidade do modelo</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Tip box: quando NÃO usar -->
-      <div class="bg-primary/10 border border-primary/40 rounded-xl p-4 mb-5">
-        <div class="flex items-start space-x-3">
-          <span class="text-primary text-lg flex-shrink-0">💡</span>
-          <div>
-            <p class="text-sm font-semibold text-primary mb-1">Quando NÃO anexar o porquê</p>
-            <p class="text-sm text-neutral-300">Em limites duros de segurança onde a justificativa detalhada <strong>ensinaria o contorno</strong>. Nesses casos declara-se o princípio, não a mecânica de detecção (ver Tópico 7, Preservação de Fonte). E note a tendência: este padrão <strong>cresce</strong> com a maturidade — raro no Opus 4.6, frequente no Fable 5.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Conceitos-chave -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">🧬</div>
-          <div class="text-xs font-semibold text-neutral-200">Código-fonte</div>
-          <div class="text-xs text-neutral-500 mt-1">o porquê gera a regra</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">🌱</div>
-          <div class="text-xs font-semibold text-neutral-200">Generaliza</div>
-          <div class="text-xs text-neutral-500 mt-1">cobre casos novos</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">📈</div>
-          <div class="text-xs font-semibold text-neutral-200">Cresce com maturidade</div>
-          <div class="text-xs text-neutral-500 mt-1">Opus 4.6 → Fable 5</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">🤝</div>
-          <div class="text-xs font-semibold text-neutral-200">Anthropic · OpenAI</div>
-          <div class="text-xs text-neutral-500 mt-1">marca de prompt maduro</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 3 -->
-    <section id="topico-3" class="mb-14">
-      <div class="flex items-center space-x-4 mb-5">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">3</span>
-        <h2 class="text-2xl font-bold">Contraste ALWAYS / NEVER</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
+</blockquote>
+<p class="text-xs text-neutral-400">A segunda frase transforma a proibição em política compreensível: "verificar antes de negar" é o princípio; a regra é só sua consequência.</p>
+</div>
+</div>
+</div>
+<!-- Grid Never X vs Evita X porque Y -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+<div class="bg-red-900/20 border border-red-500/30 rounded-xl p-4">
+<h4 class="text-sm font-semibold text-red-400 mb-3 flex items-center space-x-2">
+<span class="w-5 h-5 rounded-full bg-red-500/30 flex items-center justify-center text-xs">✗</span>
+<span>"Never X" (proibição sem porquê)</span>
+</h4>
+<ul class="space-y-2 text-sm text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span>Obedece à letra, viola o espírito</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span>Quebra em variações não previstas</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span>Aplica a regra onde não deveria</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span>Modelo não sabe quando flexibilizar</span></li>
+</ul>
+</div>
+<div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-4">
+<h4 class="text-sm font-semibold text-emerald-400 mb-3 flex items-center space-x-2">
+<span class="w-5 h-5 rounded-full bg-emerald-500/30 flex items-center justify-center text-xs">✓</span>
+<span>"Evita X porque Y" (regra com porquê)</span>
+</h4>
+<ul class="space-y-2 text-sm text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Generaliza para casos novos</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Modelo entende a intenção</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Sabe quando a razão não se aplica</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Cresce com a capacidade do modelo</span></li>
+</ul>
+</div>
+</div>
+<!-- Tip box: quando NÃO usar -->
+<div class="bg-primary/10 border border-primary/40 rounded-xl p-4 mb-5">
+<div class="flex items-start space-x-3">
+<span class="text-primary text-lg flex-shrink-0">💡</span>
+<div>
+<p class="text-sm font-semibold text-primary mb-1">Quando NÃO anexar o porquê</p>
+<p class="text-sm text-neutral-300">Em limites duros de segurança onde a justificativa detalhada <strong>ensinaria o contorno</strong>. Nesses casos declara-se o princípio, não a mecânica de detecção (ver Tópico 7, Preservação de Fonte). E note a tendência: este padrão <strong>cresce</strong> com a maturidade — raro no Opus 4.6, frequente no Fable 5.</p>
+</div>
+</div>
+</div>
+<!-- Conceitos-chave -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">🧬</div>
+<div class="text-xs font-semibold text-neutral-200">Código-fonte</div>
+<div class="text-xs text-neutral-500 mt-1">o porquê gera a regra</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">🌱</div>
+<div class="text-xs font-semibold text-neutral-200">Generaliza</div>
+<div class="text-xs text-neutral-500 mt-1">cobre casos novos</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">📈</div>
+<div class="text-xs font-semibold text-neutral-200">Cresce com maturidade</div>
+<div class="text-xs text-neutral-500 mt-1">Opus 4.6 → Fable 5</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">🤝</div>
+<div class="text-xs font-semibold text-neutral-200">Anthropic · OpenAI</div>
+<div class="text-xs text-neutral-500 mt-1">marca de prompt maduro</div>
+</div>
+</div>
+</section>
+<!-- TÓPICO 3 -->
+<section class="mb-14" id="topico-3">
+<div class="flex items-center space-x-4 mb-5">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">3</span>
+<h2 class="text-2xl font-bold">Contraste ALWAYS / NEVER</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">
         Em prompts longos, regras críticas se diluem no meio de dezenas de orientações. A solução é marcar com caps
         (<strong class="text-emerald-400">NEVER, ALWAYS, MUST</strong>) <strong class="text-emerald-400">apenas</strong> o que é inegociável — idealmente em pares de contraste:
         o que nunca fazer + o que fazer em vez disso. O contraste elimina a ambiguidade de "ok, não faço X… e faço o quê?".
         <span class="text-neutral-400">Fonte: <code class="text-emerald-400 text-xs">educacao/fichas/04-contraste-always-never.md</code>.</span>
-      </p>
-
-      <!-- Exemplos reais Cursor + Microsoft -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-        <div class="bg-dark-800 border border-dark-600 rounded-xl p-4">
-          <div class="text-xs font-semibold text-sky-400 mb-2">Cursor — cursor.md (~linhas 117–133)</div>
-          <blockquote class="bg-dark-900 border-l-2 border-sky-500 rounded p-3 font-mono text-xs text-neutral-300 mb-3 code-box">
-            RULE SUMMARY (ALWAYS Follow):<br>
-            - NEVER mix formats.<br>
-            - NEVER add language tags to CODE REFERENCES.<br>
-            - NEVER indent triple backticks.<br>
+</p>
+<!-- Exemplos reais Cursor + Microsoft -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+<div class="bg-dark-800 border border-dark-600 rounded-xl p-4">
+<div class="text-xs font-semibold text-sky-400 mb-2">Cursor — cursor.md (~linhas 117–133)</div>
+<blockquote class="bg-dark-900 border-l-2 border-sky-500 rounded p-3 font-mono text-xs text-neutral-300 mb-3 code-box">
+            RULE SUMMARY (ALWAYS Follow):<br/>
+            - NEVER mix formats.<br/>
+            - NEVER add language tags to CODE REFERENCES.<br/>
+            - NEVER indent triple backticks.<br/>
             - ALWAYS include at least 1 line of code in any reference block.
           </blockquote>
-          <p class="text-xs text-neutral-400">Contraste puro: três NEVER + um ALWAYS, sobre o ponto onde o produto não tolera erro — renderização de código no editor.</p>
-        </div>
-        <div class="bg-dark-800 border border-dark-600 rounded-xl p-4">
-          <div class="text-xs font-semibold text-sky-400 mb-2">Microsoft — github-copilot.md (~linhas 7–8)</div>
-          <blockquote class="bg-dark-900 border-l-2 border-sky-500 rounded p-3 font-mono text-xs text-neutral-300 mb-3 code-box">
+<p class="text-xs text-neutral-400">Contraste puro: três NEVER + um ALWAYS, sobre o ponto onde o produto não tolera erro — renderização de código no editor.</p>
+</div>
+<div class="bg-dark-800 border border-dark-600 rounded-xl p-4">
+<div class="text-xs font-semibold text-sky-400 mb-2">Microsoft — github-copilot.md (~linhas 7–8)</div>
+<blockquote class="bg-dark-900 border-l-2 border-sky-500 rounded p-3 font-mono text-xs text-neutral-300 mb-3 code-box">
             You MUST NOT generate any text before or between tool calls. […] Simply execute the tool calls silently. Only provide text output AFTER all tool calls are complete…
           </blockquote>
-          <p class="text-xs text-neutral-400">Proibição (MUST NOT) imediatamente seguida do comportamento positivo esperado ("simply execute… only AFTER") — o par completo.</p>
-        </div>
-      </div>
-
-      <!-- Box de alerta: inflação de ênfase -->
-      <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-5">
-        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center">
-          <span class="mr-2">📢</span> Antipadrão: Inflação de ênfase
+<p class="text-xs text-neutral-400">Proibição (MUST NOT) imediatamente seguida do comportamento positivo esperado ("simply execute… only AFTER") — o par completo.</p>
+</div>
+</div>
+<!-- Box de alerta: inflação de ênfase -->
+<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-5">
+<h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center">
+<span class="mr-2">📢</span> Antipadrão: Inflação de ênfase
         </h3>
-        <p class="text-neutral-300 text-sm leading-relaxed mb-3">
+<p class="text-neutral-300 text-sm leading-relaxed mb-3">
           Quando <em>tudo</em> é CRITICAL, IMPORTANT e NEVER, <strong class="text-red-400">nada é</strong>. O prompt grita o tempo todo e o modelo perde a escala de prioridade.
           A evolução Opus → Fable 5 reduziu caps, reservando-os a copyright e segurança.
         </p>
-        <p class="text-neutral-300 text-sm leading-relaxed">
+<p class="text-neutral-300 text-sm leading-relaxed">
           Regra prática: <strong class="text-emerald-400">se você consegue imaginar uma exceção legítima, a regra não merece NEVER</strong> — merece um porquê (Tópico 2).
         </p>
-      </div>
-
-      <!-- Tip box -->
-      <div class="bg-primary/10 border border-primary/40 rounded-xl p-4 mb-5">
-        <div class="flex items-start space-x-3">
-          <span class="text-primary text-lg flex-shrink-0">💡</span>
-          <div>
-            <p class="text-sm font-semibold text-primary mb-1">Caps são um recurso escasso</p>
-            <p class="text-sm text-neutral-300">O contraste é mais comum em <strong>agentes de código</strong> (Cursor, Microsoft), onde erros de formato quebram o produto. Use NEVER/ALWAYS como um orçamento limitado: cada caps gasto reduz o peso dos outros.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Conceitos-chave -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">⚖️</div>
-          <div class="text-xs font-semibold text-neutral-200">Par de contraste</div>
-          <div class="text-xs text-neutral-500 mt-1">NEVER + ALWAYS</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-red-400 text-lg mb-1">📢</div>
-          <div class="text-xs font-semibold text-neutral-200">Inflação de ênfase</div>
-          <div class="text-xs text-neutral-500 mt-1">tudo crítico = nada</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">🔒</div>
-          <div class="text-xs font-semibold text-neutral-200">Só o inegociável</div>
-          <div class="text-xs text-neutral-500 mt-1">reserva cirúrgica</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">💻</div>
-          <div class="text-xs font-semibold text-neutral-200">Cursor · Microsoft</div>
-          <div class="text-xs text-neutral-500 mt-1">agentes de código</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 4 -->
-    <section id="topico-4" class="mb-14">
-      <div class="flex items-center space-x-4 mb-5">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">4</span>
-        <h2 class="text-2xl font-bold">Regra por Exemplo</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
+</div>
+<!-- Tip box -->
+<div class="bg-primary/10 border border-primary/40 rounded-xl p-4 mb-5">
+<div class="flex items-start space-x-3">
+<span class="text-primary text-lg flex-shrink-0">💡</span>
+<div>
+<p class="text-sm font-semibold text-primary mb-1">Caps são um recurso escasso</p>
+<p class="text-sm text-neutral-300">O contraste é mais comum em <strong>agentes de código</strong> (Cursor, Microsoft), onde erros de formato quebram o produto. Use NEVER/ALWAYS como um orçamento limitado: cada caps gasto reduz o peso dos outros.</p>
+</div>
+</div>
+</div>
+<!-- Conceitos-chave -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">⚖️</div>
+<div class="text-xs font-semibold text-neutral-200">Par de contraste</div>
+<div class="text-xs text-neutral-500 mt-1">NEVER + ALWAYS</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-red-400 text-lg mb-1">📢</div>
+<div class="text-xs font-semibold text-neutral-200">Inflação de ênfase</div>
+<div class="text-xs text-neutral-500 mt-1">tudo crítico = nada</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">🔒</div>
+<div class="text-xs font-semibold text-neutral-200">Só o inegociável</div>
+<div class="text-xs text-neutral-500 mt-1">reserva cirúrgica</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">💻</div>
+<div class="text-xs font-semibold text-neutral-200">Cursor · Microsoft</div>
+<div class="text-xs text-neutral-500 mt-1">agentes de código</div>
+</div>
+</div>
+</section>
+<!-- TÓPICO 4 -->
+<section class="mb-14" id="topico-4">
+<div class="flex items-center space-x-4 mb-5">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">4</span>
+<h2 class="text-2xl font-bold">Regra por Exemplo</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">
         Regras de formato descritas em prosa são ambíguas. "Use a sintaxe correta de database" admite N interpretações — e o modelo escolhe uma errada.
         A saída é <strong class="text-emerald-400">mostrar, não (só) descrever</strong>: um exemplo concreto — schema inline, chamada-modelo, par bom/ruim — elimina a ambiguidade de uma vez.
         <span class="text-neutral-400">Fonte: <code class="text-emerald-400 text-xs">educacao/fichas/06-regra-por-exemplo.md</code>.</span>
-      </p>
-
-      <!-- Caixa de código: schema inline -->
-      <div class="bg-dark-900 border border-emerald-500/30 rounded-xl p-5 mb-5">
-        <div class="flex items-center space-x-2 mb-3">
-          <span class="text-xs font-semibold text-emerald-400 uppercase tracking-wider">O exemplo carrega a regra</span>
-          <span class="text-xs text-neutral-500">(Notion · Google)</span>
-        </div>
-        <pre class="code-box text-xs text-neutral-300 leading-relaxed overflow-x-auto"><code><span class="text-neutral-500"># Notion — notion-ai.md (~linhas 121–125): schema inline</span>
+</p>
+<!-- Caixa de código: schema inline -->
+<div class="bg-dark-900 border border-emerald-500/30 rounded-xl p-5 mb-5">
+<div class="flex items-center space-x-2 mb-3">
+<span class="text-xs font-semibold text-emerald-400 uppercase tracking-wider">O exemplo carrega a regra</span>
+<span class="text-xs text-neutral-500">(Notion · Google)</span>
+</div>
+<pre class="code-box text-xs text-neutral-300 leading-relaxed overflow-x-auto"><code><span class="text-neutral-500"># Notion — notion-ai.md (~linhas 121–125): schema inline</span>
 Example: &lt;database url="URL" inline&gt;Title&lt;/database&gt;
 Example: &lt;database url="URL" locked&gt;Title&lt;/database&gt;
 <span class="text-neutral-500"># duas linhas substituem um parágrafo de especificação de atributos</span>
@@ -580,483 +541,450 @@ print(browse(urls=["url1", "url2"]))   <span class="text-emerald-400">← o exem
 ```
 When you are asked to browse multiple urls, you can browse
 multiple urls in a single call.</code></pre>
-      </div>
-
-      <!-- Variante avançada -->
-      <div class="bg-sky-900/30 border border-sky-500/30 rounded-xl p-5 mb-4">
-        <h3 class="text-lg font-semibold text-sky-400 mb-3">Variante avançada: exemplo de julgamento</h3>
-        <p class="text-neutral-300 text-sm leading-relaxed">
+</div>
+<!-- Variante avançada -->
+<div class="bg-sky-900/30 border border-sky-500/30 rounded-xl p-5 mb-4">
+<h3 class="text-lg font-semibold text-sky-400 mb-3">Variante avançada: exemplo de julgamento</h3>
+<p class="text-neutral-300 text-sm leading-relaxed">
           Pares de contraste (<code class="text-sky-300 text-xs">&lt;example_good&gt;</code> / <code class="text-sky-300 text-xs">&lt;example_bad&gt;</code>) e exemplos com contexto
           (<code class="text-sky-300 text-xs">&lt;memory_application_examples&gt;</code> nos prompts da Anthropic) demonstram também o <strong class="text-sky-300">julgamento</strong>, não só o formato.
           O exemplo deixa de ensinar "como escrever" e passa a ensinar "quando aplicar".
         </p>
-      </div>
-
-      <!-- Grid Fazer vs Evitar -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
-        <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-4">
-          <h4 class="text-sm font-semibold text-emerald-400 mb-3 flex items-center space-x-2">
-            <span class="w-5 h-5 rounded-full bg-emerald-500/30 flex items-center justify-center text-xs">✓</span>
-            <span>Exemplo eficaz</span>
-          </h4>
-          <ul class="space-y-2 text-sm text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Schema/chamada concreta inline</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Placeholder óbvio ou variado</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Par bom/ruim para ensinar julgamento</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Usado para formato e mecânica</span></li>
-          </ul>
-        </div>
-        <div class="bg-red-900/20 border border-red-500/30 rounded-xl p-4">
-          <h4 class="text-sm font-semibold text-red-400 mb-3 flex items-center space-x-2">
-            <span class="w-5 h-5 rounded-full bg-red-500/30 flex items-center justify-center text-xs">✗</span>
-            <span>Antipadrões</span>
-          </h4>
-          <ul class="space-y-2 text-sm text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span>Regra abstrata: "formate adequadamente"</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span>Overfit: copia "your search query" literal</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span>Lista tratada como exaustiva</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span>Exemplo demais para princípio (engessa)</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Conceitos-chave -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">📋</div>
-          <div class="text-xs font-semibold text-neutral-200">Schema inline</div>
-          <div class="text-xs text-neutral-500 mt-1">mostra o formato</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">⚖️</div>
-          <div class="text-xs font-semibold text-neutral-200">good / bad</div>
-          <div class="text-xs text-neutral-500 mt-1">ensina julgamento</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-red-400 text-lg mb-1">📌</div>
-          <div class="text-xs font-semibold text-neutral-200">Overfit</div>
-          <div class="text-xs text-neutral-500 mt-1">copia o placeholder</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">🏢</div>
-          <div class="text-xs font-semibold text-neutral-200">Notion · Google · MS</div>
-          <div class="text-xs text-neutral-500 mt-1">schemas inline</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 5 -->
-    <section id="topico-5" class="mb-14">
-      <div class="flex items-center space-x-4 mb-5">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">5</span>
-        <h2 class="text-2xl font-bold">Orçamento de Concisão</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
+</div>
+<!-- Grid Fazer vs Evitar -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+<div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-4">
+<h4 class="text-sm font-semibold text-emerald-400 mb-3 flex items-center space-x-2">
+<span class="w-5 h-5 rounded-full bg-emerald-500/30 flex items-center justify-center text-xs">✓</span>
+<span>Exemplo eficaz</span>
+</h4>
+<ul class="space-y-2 text-sm text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Schema/chamada concreta inline</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Placeholder óbvio ou variado</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Par bom/ruim para ensinar julgamento</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">•</span><span>Usado para formato e mecânica</span></li>
+</ul>
+</div>
+<div class="bg-red-900/20 border border-red-500/30 rounded-xl p-4">
+<h4 class="text-sm font-semibold text-red-400 mb-3 flex items-center space-x-2">
+<span class="w-5 h-5 rounded-full bg-red-500/30 flex items-center justify-center text-xs">✗</span>
+<span>Antipadrões</span>
+</h4>
+<ul class="space-y-2 text-sm text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span>Regra abstrata: "formate adequadamente"</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span>Overfit: copia "your search query" literal</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span>Lista tratada como exaustiva</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400 mt-0.5">•</span><span>Exemplo demais para princípio (engessa)</span></li>
+</ul>
+</div>
+</div>
+<!-- Conceitos-chave -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">📋</div>
+<div class="text-xs font-semibold text-neutral-200">Schema inline</div>
+<div class="text-xs text-neutral-500 mt-1">mostra o formato</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">⚖️</div>
+<div class="text-xs font-semibold text-neutral-200">good / bad</div>
+<div class="text-xs text-neutral-500 mt-1">ensina julgamento</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-red-400 text-lg mb-1">📌</div>
+<div class="text-xs font-semibold text-neutral-200">Overfit</div>
+<div class="text-xs text-neutral-500 mt-1">copia o placeholder</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">🏢</div>
+<div class="text-xs font-semibold text-neutral-200">Notion · Google · MS</div>
+<div class="text-xs text-neutral-500 mt-1">schemas inline</div>
+</div>
+</div>
+</section>
+<!-- TÓPICO 5 -->
+<section class="mb-14" id="topico-5">
+<div class="flex items-center space-x-4 mb-5">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">5</span>
+<h2 class="text-2xl font-bold">Orçamento de Concisão</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">
         Modelos tendem ao excesso: respostas longas, listas para tudo, preâmbulos e recapitulações. Em produtos de alto volume (busca, CLI, voz),
         verbosidade custa dinheiro, latência e atenção. A solução é declarar o <strong class="text-emerald-400">orçamento</strong>: tamanho-alvo, quando expandir, quando encurtar —
         brevidade como política, não acaso. <span class="text-neutral-400">Fonte: <code class="text-emerald-400 text-xs">educacao/fichas/07-orcamento-de-concisao.md</code>.</span>
-      </p>
-
-      <!-- Exemplos reais xAI / Claude Code -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-        <div class="bg-dark-800 border border-dark-600 rounded-xl p-4">
-          <div class="text-xs font-semibold text-sky-400 mb-2">xAI — grok-3.md (~linha 40)</div>
-          <blockquote class="bg-dark-900 border-l-2 border-sky-500 rounded p-3 font-mono text-xs text-neutral-300 mb-3 code-box">
+</p>
+<!-- Exemplos reais xAI / Claude Code -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+<div class="bg-dark-800 border border-dark-600 rounded-xl p-4">
+<div class="text-xs font-semibold text-sky-400 mb-2">xAI — grok-3.md (~linha 40)</div>
+<blockquote class="bg-dark-900 border-l-2 border-sky-500 rounded p-3 font-mono text-xs text-neutral-300 mb-3 code-box">
             You provide the shortest answer you can, while respecting any stated length and comprehensiveness preferences of the user.
           </blockquote>
-          <p class="text-xs text-neutral-400">Princípio fundacional: brevidade é o default; <strong class="text-neutral-200">o usuário é a válvula de expansão</strong>.</p>
-        </div>
-        <div class="bg-dark-800 border border-dark-600 rounded-xl p-4">
-          <div class="text-xs font-semibold text-sky-400 mb-2">Claude Code — claude-code-2.1.172-fable-5.md (~linha 315)</div>
-          <blockquote class="bg-dark-900 border-l-2 border-sky-500 rounded p-3 font-mono text-xs text-neutral-300 mb-3 code-box">
+<p class="text-xs text-neutral-400">Princípio fundacional: brevidade é o default; <strong class="text-neutral-200">o usuário é a válvula de expansão</strong>.</p>
+</div>
+<div class="bg-dark-800 border border-dark-600 rounded-xl p-4">
+<div class="text-xs font-semibold text-sky-400 mb-2">Claude Code — claude-code-2.1.172-fable-5.md (~linha 315)</div>
+<blockquote class="bg-dark-900 border-l-2 border-sky-500 rounded p-3 font-mono text-xs text-neutral-300 mb-3 code-box">
             Clear, concise description of what this command does in active voice. […] For simple commands (git, npm, standard CLI tools), <span class="text-emerald-400">keep it brief (5-10 words)</span>.
           </blockquote>
-          <p class="text-xs text-neutral-400">Orçamento numérico cirúrgico (5–10 palavras) para um campo específico — concisão por contexto, não global.</p>
-        </div>
-      </div>
-
-      <!-- Nuance: concisão vs compressão -->
-      <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-4">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-3 flex items-center">
-          <span class="mr-2">✂️</span> Nuance 2026: concisão ≠ compressão
+<p class="text-xs text-neutral-400">Orçamento numérico cirúrgico (5–10 palavras) para um campo específico — concisão por contexto, não global.</p>
+</div>
+</div>
+<!-- Nuance: concisão vs compressão -->
+<div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-4">
+<h3 class="text-lg font-semibold text-emerald-400 mb-3 flex items-center">
+<span class="mr-2">✂️</span> Nuance 2026: concisão ≠ compressão
         </h3>
-        <p class="text-neutral-300 text-sm leading-relaxed mb-3">
+<p class="text-neutral-300 text-sm leading-relaxed mb-3">
           Os prompts mais recentes distinguem <strong class="text-emerald-400">concisão</strong> de <strong class="text-red-400">compressão</strong>.
           O Claude Code Fable 5 instrui a ser seletivo no <em>conteúdo</em>, mas escrever <strong>frases completas</strong> — e proíbe fragmentos e cadeias de setas:
         </p>
-        <div class="bg-dark-900 border-l-2 border-red-500 rounded p-3 font-mono text-xs text-neutral-300 code-box mb-3">
-          ✗ "A → B → fails"  &nbsp;&nbsp;<span class="text-neutral-500">// fragmento ilegível</span><br>
+<div class="bg-dark-900 border-l-2 border-red-500 rounded p-3 font-mono text-xs text-neutral-300 code-box mb-3">
+          ✗ "A → B → fails"    <span class="text-neutral-500">// fragmento ilegível</span><br/>
           ✓ "O passo A chama B, que falha por timeout."
         </div>
-        <p class="text-neutral-300 text-sm leading-relaxed"><strong class="text-emerald-400">Curto ≠ ilegível.</strong> O orçamento corta gordura, não clareza.</p>
-      </div>
-
-      <!-- Tip box -->
-      <div class="bg-primary/10 border border-primary/40 rounded-xl p-4 mb-5">
-        <div class="flex items-start space-x-3">
-          <span class="text-primary text-lg flex-shrink-0">💡</span>
-          <div>
-            <p class="text-sm font-semibold text-primary mb-1">O padrão não é "seja curto"</p>
-            <p class="text-sm text-neutral-300">É "declare o orçamento adequado ao produto". Conteúdo didático, relatórios e análises pedem o oposto — orçamento <strong>generoso</strong> com estrutura. O antipadrão correspondente é a <strong>formatação como muleta</strong>: sem orçamento, o modelo enche de headers e negrito para parecer organizado.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Conceitos-chave -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">📏</div>
-          <div class="text-xs font-semibold text-neutral-200">Tamanho-alvo</div>
-          <div class="text-xs text-neutral-500 mt-1">limite explícito</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">🎚️</div>
-          <div class="text-xs font-semibold text-neutral-200">Usuário = válvula</div>
-          <div class="text-xs text-neutral-500 mt-1">expande sob pedido</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">✂️</div>
-          <div class="text-xs font-semibold text-neutral-200">Concisão ≠ compressão</div>
-          <div class="text-xs text-neutral-500 mt-1">frases completas</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">⚡</div>
-          <div class="text-xs font-semibold text-neutral-200">xAI · Perplexity · CC</div>
-          <div class="text-xs text-neutral-500 mt-1">alto volume</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 6 -->
-    <section id="topico-6" class="mb-14">
-      <div class="flex items-center space-x-4 mb-5">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">6</span>
-        <h2 class="text-2xl font-bold">Contrato de Ferramenta</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
+<p class="text-neutral-300 text-sm leading-relaxed"><strong class="text-emerald-400">Curto ≠ ilegível.</strong> O orçamento corta gordura, não clareza.</p>
+</div>
+<!-- Tip box -->
+<div class="bg-primary/10 border border-primary/40 rounded-xl p-4 mb-5">
+<div class="flex items-start space-x-3">
+<span class="text-primary text-lg flex-shrink-0">💡</span>
+<div>
+<p class="text-sm font-semibold text-primary mb-1">O padrão não é "seja curto"</p>
+<p class="text-sm text-neutral-300">É "declare o orçamento adequado ao produto". Conteúdo didático, relatórios e análises pedem o oposto — orçamento <strong>generoso</strong> com estrutura. O antipadrão correspondente é a <strong>formatação como muleta</strong>: sem orçamento, o modelo enche de headers e negrito para parecer organizado.</p>
+</div>
+</div>
+</div>
+<!-- Conceitos-chave -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">📏</div>
+<div class="text-xs font-semibold text-neutral-200">Tamanho-alvo</div>
+<div class="text-xs text-neutral-500 mt-1">limite explícito</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">🎚️</div>
+<div class="text-xs font-semibold text-neutral-200">Usuário = válvula</div>
+<div class="text-xs text-neutral-500 mt-1">expande sob pedido</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">✂️</div>
+<div class="text-xs font-semibold text-neutral-200">Concisão ≠ compressão</div>
+<div class="text-xs text-neutral-500 mt-1">frases completas</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">⚡</div>
+<div class="text-xs font-semibold text-neutral-200">xAI · Perplexity · CC</div>
+<div class="text-xs text-neutral-500 mt-1">alto volume</div>
+</div>
+</div>
+</section>
+<!-- TÓPICO 6 -->
+<section class="mb-14" id="topico-6">
+<div class="flex items-center space-x-4 mb-5">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">6</span>
+<h2 class="text-2xl font-bold">Contrato de Ferramenta</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">
         Listar ferramentas (módulo 1.2) não basta: o modelo chama a ferramenta errada para o caso, ignora dependências entre chamadas, ou faz N chamadas seriais onde 1 em lote bastava.
         O <strong class="text-emerald-400">contrato</strong> declara, por ferramenta: gatilho de uso, pré-requisitos, encadeamento, exclusões e regras de <strong class="text-emerald-400">batching/paralelismo</strong>.
         <span class="text-neutral-400">Fonte: <code class="text-emerald-400 text-xs">educacao/fichas/08-contrato-de-ferramenta.md</code>.</span>
-      </p>
-
-      <!-- Timeline do fluxo de chamada -->
-      <div class="mb-6">
-        <h3 class="text-sm font-semibold text-neutral-400 uppercase tracking-wider mb-4">O fluxo de uma chamada sob contrato</h3>
-        <div class="space-y-4">
-          <div class="flex items-start space-x-4">
-            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
-              <span class="text-emerald-400 text-xs font-bold">1</span>
-            </div>
-            <div class="flex-1 bg-dark-800 border border-dark-600 rounded-xl p-4">
-              <h4 class="font-semibold text-neutral-100 mb-1 text-sm">Gatilho de uso</h4>
-              <p class="text-xs text-neutral-400 mb-2">xAI — grok-4.3-beta.md (~linha 625)</p>
-              <p class="text-neutral-300 text-sm">"Always use this tool to render an image from <code class="text-emerald-400 text-xs">search_images</code> result." O gatilho é o resultado de outra ferramenta — o contrato amarra A em B.</p>
-            </div>
-          </div>
-          <div class="flex items-start space-x-4">
-            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
-              <span class="text-emerald-400 text-xs font-bold">2</span>
-            </div>
-            <div class="flex-1 bg-dark-800 border border-dark-600 rounded-xl p-4">
-              <h4 class="font-semibold text-neutral-100 mb-1 text-sm">Exclusão (use X, nunca Y)</h4>
-              <p class="text-xs text-neutral-400 mb-2">xAI — grok-4.3-beta.md (~linha 625)</p>
-              <p class="text-neutral-300 text-sm">"Do not use <code class="text-emerald-400 text-xs">render_inline_citation</code> or any other tool to render an image." Proibir as alternativas elimina a escolha errada.</p>
-            </div>
-          </div>
-          <div class="flex items-start space-x-4">
-            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
-              <span class="text-emerald-400 text-xs font-bold">3</span>
-            </div>
-            <div class="flex-1 bg-dark-800 border border-dark-600 rounded-xl p-4">
-              <h4 class="font-semibold text-neutral-100 mb-1 text-sm">Encadeamento (B consome output de A)</h4>
-              <p class="text-xs text-neutral-400 mb-2">xAI — grok-4.3-beta.md (~linha 618)</p>
-              <p class="text-neutral-300 text-sm">O argumento <code class="text-emerald-400 text-xs">citation_id</code> deve ter o formato <code class="text-emerald-400 text-xs">[web:citation_id]</code> extraído da chamada anterior — o formato exato é declarado.</p>
-            </div>
-          </div>
-          <div class="flex items-start space-x-4">
-            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-sky-500/20 border border-sky-500/30 flex items-center justify-center">
-              <span class="text-sky-400 text-xs font-bold">4</span>
-            </div>
-            <div class="flex-1 bg-dark-800 border border-sky-500/30 rounded-xl p-4">
-              <h4 class="font-semibold text-neutral-100 mb-1 text-sm">Batching / paralelismo</h4>
-              <p class="text-xs text-neutral-400 mb-2">Claude Code (contrato de concorrência)</p>
-              <p class="text-neutral-300 text-sm">Fazer chamadas independentes <strong class="text-sky-300">no mesmo bloco</strong> (em paralelo) e aguardar resultados só quando há dependência. Concorrência explícita, não implícita.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tip box: quando NÃO usar -->
-      <div class="bg-primary/10 border border-primary/40 rounded-xl p-4 mb-5">
-        <div class="flex items-start space-x-3">
-          <span class="text-primary text-lg flex-shrink-0">💡</span>
-          <div>
-            <p class="text-sm font-semibold text-primary mb-1">Quando o contrato detalhado é desperdício</p>
-            <p class="text-sm text-neutral-300">Com poucas ferramentas ortogonais (2–3 sem sobreposição), descrição clara de cada uma basta. O contrato só paga quando há <strong>ambiguidade de escolha</strong> ou <strong>dependência entre chamadas</strong>.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Conceitos-chave -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">🎯</div>
-          <div class="text-xs font-semibold text-neutral-200">Gatilho</div>
-          <div class="text-xs text-neutral-500 mt-1">quando chamar</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">🚫</div>
-          <div class="text-xs font-semibold text-neutral-200">Exclusão</div>
-          <div class="text-xs text-neutral-500 mt-1">use X, nunca Y</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">🔗</div>
-          <div class="text-xs font-semibold text-neutral-200">Encadeamento</div>
-          <div class="text-xs text-neutral-500 mt-1">B consome A</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-sky-400 text-lg mb-1">⚡</div>
-          <div class="text-xs font-semibold text-neutral-200">Batching</div>
-          <div class="text-xs text-neutral-500 mt-1">paralelas no mesmo bloco</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 7 -->
-    <section id="topico-7" class="mb-14">
-      <div class="flex items-center space-x-4 mb-5">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">7</span>
-        <h2 class="text-2xl font-bold">Preservação de Fonte</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
+</p>
+<!-- Timeline do fluxo de chamada -->
+<div class="mb-6">
+<h3 class="text-sm font-semibold text-neutral-400 uppercase tracking-wider mb-4">O fluxo de uma chamada sob contrato</h3>
+<div class="space-y-4">
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
+<span class="text-emerald-400 text-xs font-bold">1</span>
+</div>
+<div class="flex-1 bg-dark-800 border border-dark-600 rounded-xl p-4">
+<h4 class="font-semibold text-neutral-100 mb-1 text-sm">Gatilho de uso</h4>
+<p class="text-xs text-neutral-400 mb-2">xAI — grok-4.3-beta.md (~linha 625)</p>
+<p class="text-neutral-300 text-sm">"Always use this tool to render an image from <code class="text-emerald-400 text-xs">search_images</code> result." O gatilho é o resultado de outra ferramenta — o contrato amarra A em B.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
+<span class="text-emerald-400 text-xs font-bold">2</span>
+</div>
+<div class="flex-1 bg-dark-800 border border-dark-600 rounded-xl p-4">
+<h4 class="font-semibold text-neutral-100 mb-1 text-sm">Exclusão (use X, nunca Y)</h4>
+<p class="text-xs text-neutral-400 mb-2">xAI — grok-4.3-beta.md (~linha 625)</p>
+<p class="text-neutral-300 text-sm">"Do not use <code class="text-emerald-400 text-xs">render_inline_citation</code> or any other tool to render an image." Proibir as alternativas elimina a escolha errada.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
+<span class="text-emerald-400 text-xs font-bold">3</span>
+</div>
+<div class="flex-1 bg-dark-800 border border-dark-600 rounded-xl p-4">
+<h4 class="font-semibold text-neutral-100 mb-1 text-sm">Encadeamento (B consome output de A)</h4>
+<p class="text-xs text-neutral-400 mb-2">xAI — grok-4.3-beta.md (~linha 618)</p>
+<p class="text-neutral-300 text-sm">O argumento <code class="text-emerald-400 text-xs">citation_id</code> deve ter o formato <code class="text-emerald-400 text-xs">[web:citation_id]</code> extraído da chamada anterior — o formato exato é declarado.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-sky-500/20 border border-sky-500/30 flex items-center justify-center">
+<span class="text-sky-400 text-xs font-bold">4</span>
+</div>
+<div class="flex-1 bg-dark-800 border border-sky-500/30 rounded-xl p-4">
+<h4 class="font-semibold text-neutral-100 mb-1 text-sm">Batching / paralelismo</h4>
+<p class="text-xs text-neutral-400 mb-2">Claude Code (contrato de concorrência)</p>
+<p class="text-neutral-300 text-sm">Fazer chamadas independentes <strong class="text-sky-300">no mesmo bloco</strong> (em paralelo) e aguardar resultados só quando há dependência. Concorrência explícita, não implícita.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Tip box: quando NÃO usar -->
+<div class="bg-primary/10 border border-primary/40 rounded-xl p-4 mb-5">
+<div class="flex items-start space-x-3">
+<span class="text-primary text-lg flex-shrink-0">💡</span>
+<div>
+<p class="text-sm font-semibold text-primary mb-1">Quando o contrato detalhado é desperdício</p>
+<p class="text-sm text-neutral-300">Com poucas ferramentas ortogonais (2–3 sem sobreposição), descrição clara de cada uma basta. O contrato só paga quando há <strong>ambiguidade de escolha</strong> ou <strong>dependência entre chamadas</strong>.</p>
+</div>
+</div>
+</div>
+<!-- Conceitos-chave -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">🎯</div>
+<div class="text-xs font-semibold text-neutral-200">Gatilho</div>
+<div class="text-xs text-neutral-500 mt-1">quando chamar</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">🚫</div>
+<div class="text-xs font-semibold text-neutral-200">Exclusão</div>
+<div class="text-xs text-neutral-500 mt-1">use X, nunca Y</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">🔗</div>
+<div class="text-xs font-semibold text-neutral-200">Encadeamento</div>
+<div class="text-xs text-neutral-500 mt-1">B consome A</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-sky-400 text-lg mb-1">⚡</div>
+<div class="text-xs font-semibold text-neutral-200">Batching</div>
+<div class="text-xs text-neutral-500 mt-1">paralelas no mesmo bloco</div>
+</div>
+</div>
+</section>
+<!-- TÓPICO 7 -->
+<section class="mb-14" id="topico-7">
+<div class="flex items-center space-x-4 mb-5">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">7</span>
+<h2 class="text-2xl font-bold">Preservação de Fonte</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">
         Dois riscos opostos com material de terceiros: (a) o modelo <em>altera</em> o que cita — parafraseia citações, corrompe rastreabilidade; (b) o modelo <em>copia demais</em> — reproduz texto protegido.
         A solução é uma <strong class="text-emerald-400">dupla regra</strong>: citações passam por mecanismo formal que preserva a origem exatamente; reprodução de conteúdo protegido tem limites duros — e a paráfrase detalhada conta como reprodução.
         <span class="text-neutral-400">Fonte: <code class="text-emerald-400 text-xs">educacao/fichas/09-preservacao-de-fonte.md</code>.</span>
-      </p>
-
-      <!-- Dois lados -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-        <div class="bg-dark-800 border border-dark-600 rounded-xl p-4">
-          <div class="text-xs font-semibold text-sky-400 mb-2">Lado citação — xAI grok-4.3-beta.md (~linha 617)</div>
-          <blockquote class="bg-dark-900 border-l-2 border-sky-500 rounded p-3 font-mono text-xs text-neutral-300 mb-3 code-box">
+</p>
+<!-- Dois lados -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+<div class="bg-dark-800 border border-dark-600 rounded-xl p-4">
+<div class="text-xs font-semibold text-sky-400 mb-2">Lado citação — xAI grok-4.3-beta.md (~linha 617)</div>
+<blockquote class="bg-dark-900 border-l-2 border-sky-500 rounded p-3 font-mono text-xs text-neutral-300 mb-3 code-box">
             Do not cite sources any other way; always use this component to render citation. You should only render citation from web search, browse page, X search, or document search results, not other sources.
           </blockquote>
-          <p class="text-xs text-neutral-400">Citação só via componente estruturado e só de fontes verificáveis da própria sessão — rastreabilidade <strong class="text-neutral-200">por arquitetura</strong>, não boa vontade.</p>
-        </div>
-        <div class="bg-dark-800 border border-dark-600 rounded-xl p-4">
-          <div class="text-xs font-semibold text-sky-400 mb-2">Lado copyright — Anthropic claude-fable-5.md (~linha 1360)</div>
-          <blockquote class="bg-dark-900 border-l-2 border-sky-500 rounded p-3 font-mono text-xs text-neutral-300 mb-3 code-box">
+<p class="text-xs text-neutral-400">Citação só via componente estruturado e só de fontes verificáveis da própria sessão — rastreabilidade <strong class="text-neutral-200">por arquitetura</strong>, não boa vontade.</p>
+</div>
+<div class="bg-dark-800 border border-dark-600 rounded-xl p-4">
+<div class="text-xs font-semibold text-sky-400 mb-2">Lado copyright — Anthropic claude-fable-5.md (~linha 1360)</div>
+<blockquote class="bg-dark-900 border-l-2 border-sky-500 rounded p-3 font-mono text-xs text-neutral-300 mb-3 code-box">
             Decline and explain you cannot reproduce substantial portions. Do not attempt to reconstruct the passage through detailed paraphrasing […]—this still violates copyright even without verbatim quotes.
           </blockquote>
-          <p class="text-xs text-neutral-400">Fecha inclusive a brecha da <strong class="text-neutral-200">paráfrase detalhada</strong>: preservar a fonte também é não reconstruí-la.</p>
-        </div>
-      </div>
-
-      <!-- Box de alerta: regra-mecânica -->
-      <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-5">
-        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center">
-          <span class="mr-2">🛡️</span> Conexão com a Regra com Porquê
+<p class="text-xs text-neutral-400">Fecha inclusive a brecha da <strong class="text-neutral-200">paráfrase detalhada</strong>: preservar a fonte também é não reconstruí-la.</p>
+</div>
+</div>
+<!-- Box de alerta: regra-mecânica -->
+<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-5">
+<h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center">
+<span class="mr-2">🛡️</span> Conexão com a Regra com Porquê
         </h3>
-        <p class="text-neutral-300 text-sm leading-relaxed">
+<p class="text-neutral-300 text-sm leading-relaxed">
           Aqui está a <strong class="text-red-400">exceção</strong> da Regra com Porquê (Tópico 2). Em limites de segurança, anexar o porquê detalhado <em>ensinaria o contorno</em>.
           Por isso, o mecanismo de preservação é declarado de forma <strong class="text-emerald-400">formal e por arquitetura</strong> — você não explica como detectar a violação, você
           torna a violação mecanicamente impossível (citação só via componente, reprodução barrada por limite duro).
         </p>
-      </div>
-
-      <!-- Tip box -->
-      <div class="bg-primary/10 border border-primary/40 rounded-xl p-4 mb-5">
-        <div class="flex items-start space-x-3">
-          <span class="text-primary text-lg flex-shrink-0">💡</span>
-          <div>
-            <p class="text-sm font-semibold text-primary mb-1">Mecanismo formal só onde se justifica</p>
-            <p class="text-sm text-neutral-300">Num chatbot puro, sem material externo, o aparato de citação vira <strong>cerimônia</strong>. O mecanismo se justifica em produtos de busca/síntese — Perplexity ("preserve <code class="text-xs">response_text</code> com zero modificações"), Grok, Copilot, Anthropic (copyright em todo o prompt).</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Conceitos-chave -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">🔏</div>
-          <div class="text-xs font-semibold text-neutral-200">Citação formal</div>
-          <div class="text-xs text-neutral-500 mt-1">só via componente</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">©️</div>
-          <div class="text-xs font-semibold text-neutral-200">Limite de copyright</div>
-          <div class="text-xs text-neutral-500 mt-1">paráfrase também conta</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">🏛️</div>
-          <div class="text-xs font-semibold text-neutral-200">Por arquitetura</div>
-          <div class="text-xs text-neutral-500 mt-1">não por boa vontade</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">🔎</div>
-          <div class="text-xs font-semibold text-neutral-200">Perplexity · xAI · Anthropic</div>
-          <div class="text-xs text-neutral-500 mt-1">busca e síntese</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 8 -->
-    <section id="topico-8" class="mb-14">
-      <div class="flex items-center space-x-4 mb-5">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">8</span>
-        <h2 class="text-2xl font-bold">Princípio Consolidado</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
+</div>
+<!-- Tip box -->
+<div class="bg-primary/10 border border-primary/40 rounded-xl p-4 mb-5">
+<div class="flex items-start space-x-3">
+<span class="text-primary text-lg flex-shrink-0">💡</span>
+<div>
+<p class="text-sm font-semibold text-primary mb-1">Mecanismo formal só onde se justifica</p>
+<p class="text-sm text-neutral-300">Num chatbot puro, sem material externo, o aparato de citação vira <strong>cerimônia</strong>. O mecanismo se justifica em produtos de busca/síntese — Perplexity ("preserve <code class="text-xs">response_text</code> com zero modificações"), Grok, Copilot, Anthropic (copyright em todo o prompt).</p>
+</div>
+</div>
+</div>
+<!-- Conceitos-chave -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">🔏</div>
+<div class="text-xs font-semibold text-neutral-200">Citação formal</div>
+<div class="text-xs text-neutral-500 mt-1">só via componente</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">©️</div>
+<div class="text-xs font-semibold text-neutral-200">Limite de copyright</div>
+<div class="text-xs text-neutral-500 mt-1">paráfrase também conta</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">🏛️</div>
+<div class="text-xs font-semibold text-neutral-200">Por arquitetura</div>
+<div class="text-xs text-neutral-500 mt-1">não por boa vontade</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">🔎</div>
+<div class="text-xs font-semibold text-neutral-200">Perplexity · xAI · Anthropic</div>
+<div class="text-xs text-neutral-500 mt-1">busca e síntese</div>
+</div>
+</div>
+</section>
+<!-- TÓPICO 8 -->
+<section class="mb-14" id="topico-8">
+<div class="flex items-center space-x-4 mb-5">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">8</span>
+<h2 class="text-2xl font-bold">Princípio Consolidado</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">
         Prompts crescem por acreção: cada bug vira uma regra nova e nada é removido. O resultado é o <strong class="text-red-400">prompt-cebola</strong> —
         regras redundantes que dessincronizam, micro-regras que sinalizam desconfiança, e um texto onde ninguém sabe mais o que pode ser apagado.
         O antídoto: substituir conjuntos de regras específicas por um <strong class="text-emerald-400">princípio único que as gera</strong> — e que também cobre os casos que ninguém previu.
         <span class="text-neutral-400">Fonte: <code class="text-emerald-400 text-xs">educacao/fichas/12-principio-consolidado.md</code>.</span>
-      </p>
-
-      <!-- Caso real Fable 5: 4 micro-regras -> capable adult -->
-      <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-5">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center">
-          <span class="mr-2">🧪</span> Caso real: 4 micro-regras → "capable adult" (Opus 4.8 → Fable 5)
+</p>
+<!-- Caso real Fable 5: 4 micro-regras -> capable adult -->
+<div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-5">
+<h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center">
+<span class="mr-2">🧪</span> Caso real: 4 micro-regras → "capable adult" (Opus 4.8 → Fable 5)
         </h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <p class="text-xs font-semibold text-red-400 mb-2">Opus 4.8 — 4 travas separadas</p>
-            <div class="bg-dark-900 border-l-2 border-red-500 rounded p-3 font-mono text-xs text-neutral-300 code-box space-y-1">
-              <div>• never uses bullet points when declining</div>
-              <div>• should not use pet names</div>
-              <div>• avoids "genuinely", "honestly", "actually"</div>
-              <div>• regra de emoji</div>
-            </div>
-          </div>
-          <div>
-            <p class="text-xs font-semibold text-emerald-400 mb-2">Fable 5 — removeu as 4, cobre com 1 postura</p>
-            <div class="bg-dark-900 border-l-2 border-emerald-500 rounded p-3 font-mono text-xs text-neutral-300 code-box">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<p class="text-xs font-semibold text-red-400 mb-2">Opus 4.8 — 4 travas separadas</p>
+<div class="bg-dark-900 border-l-2 border-red-500 rounded p-3 font-mono text-xs text-neutral-300 code-box space-y-1">
+<div>• never uses bullet points when declining</div>
+<div>• should not use pet names</div>
+<div>• avoids "genuinely", "honestly", "actually"</div>
+<div>• regra de emoji</div>
+</div>
+</div>
+<div>
+<p class="text-xs font-semibold text-emerald-400 mb-2">Fable 5 — removeu as 4, cobre com 1 postura</p>
+<div class="bg-dark-900 border-l-2 border-emerald-500 rounded p-3 font-mono text-xs text-neutral-300 code-box">
               Otherwise, Claude assumes the person is a <span class="text-emerald-400">capable adult</span> and treats them as such.
             </div>
-            <p class="text-xs text-neutral-400 mt-2">Quatro travas microscópicas viraram uma postura — que também resolve casos que as travas não previam.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Caso copyright: 2 blocos -> 1 -->
-      <div class="bg-sky-900/30 border border-sky-500/30 rounded-xl p-5 mb-4">
-        <h3 class="text-lg font-semibold text-sky-400 mb-3">Caso copyright: 2 blocos → 1, renomeado pela intenção</h3>
-        <p class="text-neutral-300 text-sm leading-relaxed mb-3">
+<p class="text-xs text-neutral-400 mt-2">Quatro travas microscópicas viraram uma postura — que também resolve casos que as travas não previam.</p>
+</div>
+</div>
+</div>
+<!-- Caso copyright: 2 blocos -> 1 -->
+<div class="bg-sky-900/30 border border-sky-500/30 rounded-xl p-5 mb-4">
+<h3 class="text-lg font-semibold text-sky-400 mb-3">Caso copyright: 2 blocos → 1, renomeado pela intenção</h3>
+<p class="text-neutral-300 text-sm leading-relaxed mb-3">
           O texto quase não mudou — o <strong class="text-sky-300">nome do bloco</strong> sim:
         </p>
-        <div class="space-y-2 text-sm">
-          <div class="flex items-start space-x-2">
-            <span class="text-red-400 mt-0.5">→</span>
-            <span class="text-neutral-300">Opus 4.8: <code class="text-sky-300 text-xs">&lt;claude_prioritizes_copyright_compliance&gt;</code> — moldura de <em>obediência</em></span>
-          </div>
-          <div class="flex items-start space-x-2">
-            <span class="text-emerald-400 mt-0.5">→</span>
-            <span class="text-neutral-300">Fable 5: <code class="text-sky-300 text-xs">&lt;core_copyright_principle&gt;</code> — moldura de <em>valor</em></span>
-          </div>
-        </div>
-        <p class="text-neutral-300 text-sm leading-relaxed mt-3">De "prioriza compliance" para "princípio central". <strong class="text-emerald-400">Consolidar também é renomear pela intenção</strong> — dois blocos viram um, sob um nome que carrega o porquê.</p>
-      </div>
-
-      <!-- Box de alerta: quando não consolidar -->
-      <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-5">
-        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center">
-          <span class="mr-2">⚠️</span> Consolidar ≠ confiar cegamente
+<div class="space-y-2 text-sm">
+<div class="flex items-start space-x-2">
+<span class="text-red-400 mt-0.5">→</span>
+<span class="text-neutral-300">Opus 4.8: <code class="text-sky-300 text-xs">&lt;claude_prioritizes_copyright_compliance&gt;</code> — moldura de <em>obediência</em></span>
+</div>
+<div class="flex items-start space-x-2">
+<span class="text-emerald-400 mt-0.5">→</span>
+<span class="text-neutral-300">Fable 5: <code class="text-sky-300 text-xs">&lt;core_copyright_principle&gt;</code> — moldura de <em>valor</em></span>
+</div>
+</div>
+<p class="text-neutral-300 text-sm leading-relaxed mt-3">De "prioriza compliance" para "princípio central". <strong class="text-emerald-400">Consolidar também é renomear pela intenção</strong> — dois blocos viram um, sob um nome que carrega o porquê.</p>
+</div>
+<!-- Box de alerta: quando não consolidar -->
+<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-5">
+<h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center">
+<span class="mr-2">⚠️</span> Consolidar ≠ confiar cegamente
         </h3>
-        <p class="text-neutral-300 text-sm leading-relaxed">
+<p class="text-neutral-300 text-sm leading-relaxed">
           Limites duros de segurança e formato mantêm regras explícitas <strong>mesmo com princípio declarado</strong>. O Fable 5 mantém os limites numéricos de citação ao lado do princípio de copyright.
           O princípio substitui regras <strong class="text-emerald-400">redundantes</strong>, não as <strong class="text-red-400">inegociáveis</strong>. Teste de cheiro do prompt-cebola: se duas regras dizem quase a mesma coisa em lugares diferentes, a próxima edição vai dessincronizá-las.
         </p>
-      </div>
-
-      <!-- Tip box: ponte para Trilha 2 -->
-      <div class="bg-primary/10 border border-primary/40 rounded-xl p-4 mb-5">
-        <div class="flex items-start space-x-3">
-          <span class="text-primary text-lg flex-shrink-0">🌉</span>
-          <div>
-            <p class="text-sm font-semibold text-primary mb-1">Esta é a ponte para a Trilha 2</p>
-            <p class="text-sm text-neutral-300">O Fable 5 é a masterclass de consolidação: <strong>7 blocos removidos</strong>, micro-regras fundidas, saldo de apenas <strong>+56 linhas</strong> com muito conteúdo novo. Ver essa edição acontecer ao longo das versões — Opus 4.6 → 4.8 → Fable 5 — é exatamente o objeto da Trilha 2 (Evolução). O padrão "regra → princípio" é a régua que você levará para lá.</p>
-          </div>
+</div>
+<!-- Tip box: ponte para Trilha 2 -->
+<div class="bg-primary/10 border border-primary/40 rounded-xl p-4 mb-5">
+<div class="flex items-start space-x-3">
+<span class="text-primary text-lg flex-shrink-0">🌉</span>
+<div>
+<p class="text-sm font-semibold text-primary mb-1">Esta é a ponte para a Trilha 2</p>
+<p class="text-sm text-neutral-300">O Fable 5 é a masterclass de consolidação: <strong>7 blocos removidos</strong>, micro-regras fundidas, saldo de apenas <strong>+56 linhas</strong> com muito conteúdo novo. Ver essa edição acontecer ao longo das versões — Opus 4.6 → 4.8 → Fable 5 — é exatamente o objeto da Trilha 2 (Evolução). O padrão "regra → princípio" é a régua que você levará para lá.</p>
+</div>
+</div>
+</div>
+<!-- Conceitos-chave -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-red-400 text-lg mb-1">🧅</div>
+<div class="text-xs font-semibold text-neutral-200">Prompt-cebola</div>
+<div class="text-xs text-neutral-500 mt-1">só adiciona, nunca remove</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">🫡</div>
+<div class="text-xs font-semibold text-neutral-200">capable adult</div>
+<div class="text-xs text-neutral-500 mt-1">4 regras → 1 postura</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">🏷️</div>
+<div class="text-xs font-semibold text-neutral-200">Renomear p/ intenção</div>
+<div class="text-xs text-neutral-500 mt-1">obediência → valor</div>
+</div>
+<div class="bg-dark-700 rounded-lg p-3 text-center">
+<div class="text-emerald-400 text-lg mb-1">🌉</div>
+<div class="text-xs font-semibold text-neutral-200">Ponte p/ Trilha 2</div>
+<div class="text-xs text-neutral-500 mt-1">+56 linhas, 7 removidos</div>
+</div>
+</div>
+</section>
+<!-- RESUMO FINAL -->
+<div class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 rounded-2xl border border-emerald-500/30 p-6 mb-8">
+<h2 class="text-xl font-bold text-emerald-400 mb-4">Resumo do Módulo</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+<ul class="space-y-2 text-sm text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5 flex-shrink-0">✓</span><span>Comportamentais governam <em>como o modelo age e fala</em>, não onde a regra fica</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5 flex-shrink-0">✓</span><span>Regra com porquê: a justificativa é o "código-fonte" — generaliza para casos novos</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5 flex-shrink-0">✓</span><span>Contraste ALWAYS/NEVER: caps só no inegociável; inflação de ênfase mata a escala</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5 flex-shrink-0">✓</span><span>Regra por exemplo: schema inline elimina ambiguidade; cuidado com overfit</span></li>
+</ul>
+<ul class="space-y-2 text-sm text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5 flex-shrink-0">✓</span><span>Orçamento de concisão: brevidade como política; concisão ≠ compressão</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5 flex-shrink-0">✓</span><span>Contrato de ferramenta: gatilho, exclusão, encadeamento e batching paralelo</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5 flex-shrink-0">✓</span><span>Preservação de fonte: citação por arquitetura + limite de copyright (a exceção do porquê)</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5 flex-shrink-0">✓</span><span>Princípio consolidado: funde redundância num princípio — a ponte para a Trilha 2</span></li>
+</ul>
+</div>
+<div class="bg-dark-800/50 border border-emerald-500/20 rounded-lg p-4 mb-6">
+<h3 class="font-semibold text-emerald-400 mb-1 text-sm">Próximo Módulo: 1.4 — Antipadrões</h3>
+<p class="text-neutral-300 text-sm">Cada padrão deste módulo tem um irmão sombrio (proibição sem porquê, inflação de ênfase, overfit ao exemplo, formatação como muleta, prompt-cebola). Aprenda a reconhecê-los no acervo.</p>
+</div>
+<div class="flex flex-col sm:flex-row items-start sm:items-center space-y-3 sm:space-y-0 sm:space-x-4">
+<a class="inline-flex items-center justify-start space-x-2 text-neutral-400 hover:text-emerald-400 text-sm font-medium transition-colors" href="index.html">
+<span>← Voltar à Trilha 1</span>
+</a>
+<a class="inline-flex items-center justify-start space-x-2 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 text-emerald-400 font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors" href="modulo-1-4.html">
+<span>Próximo: 1.4 Antipadrões</span>
+<span>→</span>
+</a>
+</div>
+</div>
+</main>
+<!-- FOOTER -->
+<footer class="border-t border-dark-600 mt-8">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+<div class="flex flex-col sm:flex-row justify-between items-center space-y-3 sm:space-y-0">
+<div class="text-sm text-neutral-500">
+<span class="text-emerald-400 font-medium">System Prompts Leaks</span> · Módulo 1.3 · Trilha 1
         </div>
-      </div>
-
-      <!-- Conceitos-chave -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-red-400 text-lg mb-1">🧅</div>
-          <div class="text-xs font-semibold text-neutral-200">Prompt-cebola</div>
-          <div class="text-xs text-neutral-500 mt-1">só adiciona, nunca remove</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">🫡</div>
-          <div class="text-xs font-semibold text-neutral-200">capable adult</div>
-          <div class="text-xs text-neutral-500 mt-1">4 regras → 1 postura</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">🏷️</div>
-          <div class="text-xs font-semibold text-neutral-200">Renomear p/ intenção</div>
-          <div class="text-xs text-neutral-500 mt-1">obediência → valor</div>
-        </div>
-        <div class="bg-dark-700 rounded-lg p-3 text-center">
-          <div class="text-emerald-400 text-lg mb-1">🌉</div>
-          <div class="text-xs font-semibold text-neutral-200">Ponte p/ Trilha 2</div>
-          <div class="text-xs text-neutral-500 mt-1">+56 linhas, 7 removidos</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- RESUMO FINAL -->
-    <div class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 rounded-2xl border border-emerald-500/30 p-6 mb-8">
-      <h2 class="text-xl font-bold text-emerald-400 mb-4">Resumo do Módulo</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
-        <ul class="space-y-2 text-sm text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5 flex-shrink-0">✓</span><span>Comportamentais governam <em>como o modelo age e fala</em>, não onde a regra fica</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5 flex-shrink-0">✓</span><span>Regra com porquê: a justificativa é o "código-fonte" — generaliza para casos novos</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5 flex-shrink-0">✓</span><span>Contraste ALWAYS/NEVER: caps só no inegociável; inflação de ênfase mata a escala</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5 flex-shrink-0">✓</span><span>Regra por exemplo: schema inline elimina ambiguidade; cuidado com overfit</span></li>
-        </ul>
-        <ul class="space-y-2 text-sm text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5 flex-shrink-0">✓</span><span>Orçamento de concisão: brevidade como política; concisão ≠ compressão</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5 flex-shrink-0">✓</span><span>Contrato de ferramenta: gatilho, exclusão, encadeamento e batching paralelo</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5 flex-shrink-0">✓</span><span>Preservação de fonte: citação por arquitetura + limite de copyright (a exceção do porquê)</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5 flex-shrink-0">✓</span><span>Princípio consolidado: funde redundância num princípio — a ponte para a Trilha 2</span></li>
-        </ul>
-      </div>
-
-      <div class="bg-dark-800/50 border border-emerald-500/20 rounded-lg p-4 mb-6">
-        <h3 class="font-semibold text-emerald-400 mb-1 text-sm">Próximo Módulo: 1.4 — Antipadrões</h3>
-        <p class="text-neutral-300 text-sm">Cada padrão deste módulo tem um irmão sombrio (proibição sem porquê, inflação de ênfase, overfit ao exemplo, formatação como muleta, prompt-cebola). Aprenda a reconhecê-los no acervo.</p>
-      </div>
-
-      <div class="flex flex-col sm:flex-row items-start sm:items-center space-y-3 sm:space-y-0 sm:space-x-4">
-        <a href="index.html" class="inline-flex items-center justify-start space-x-2 text-neutral-400 hover:text-emerald-400 text-sm font-medium transition-colors">
-          <span>← Voltar à Trilha 1</span>
-        </a>
-        <a href="modulo-1-4.html" class="inline-flex items-center justify-start space-x-2 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 text-emerald-400 font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors">
-          <span>Próximo: 1.4 Antipadrões</span>
-          <span>→</span>
-        </a>
-      </div>
-    </div>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="border-t border-dark-600 mt-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      <div class="flex flex-col sm:flex-row justify-between items-center space-y-3 sm:space-y-0">
-        <div class="text-sm text-neutral-500">
-          <span class="text-emerald-400 font-medium">System Prompts Leaks</span> · Módulo 1.3 · Trilha 1
-        </div>
-        <a href="https://inema.club" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm transition-colors">INEMA.CLUB</a>
-      </div>
-    </div>
-  </footer>
-
-  <script>
+<a class="text-sky-400 hover:text-sky-300 text-sm transition-colors" href="https://inema.club" target="_blank">INEMA.CLUB</a>
+</div>
+</div>
+</footer>
+<script>
     // Theme toggle
     const themeToggle = document.getElementById('theme-toggle');
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
